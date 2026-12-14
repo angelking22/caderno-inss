@@ -1,0 +1,16 @@
+{
+  "name": "Caderno INSS · Técnico do Seguro Social",
+  "short_name": "Caderno INSS",
+  "description": "Plano de estudos, lei seca e questões Certo/Errado para o INSS, funcionando offline.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f6f2",
+  "theme_color": "#2c6a4e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
