@@ -514,6 +514,63 @@ h1.vt{font-size:30px;font-weight:700;letter-spacing:-.03em}
   #pnBox{display:flex;flex-direction:column;gap:14px}#pnBox .pn-sub{margin:-12px 0 0}#pnBox .pn-grid,#pnBox .pn-col{display:contents}
   #pnBox .pn-kpis{order:3;margin:0}#pnBox .pn-today{order:2}#pnBox .pn-seq-c{order:4}#pnBox .pn-chart-c{order:5}#pnBox .pn-subj-c{order:6}
   header.top .brand span{display:none}}
+
+/* ===== Provas anteriores, marcações e marca-texto ===== */
+.tag.t-hist{background:#e3f4e8;color:#1d6b3a;border:1px solid #b9e2c6;cursor:pointer}
+.tag.t-hist.h2{background:#fff1d6;color:#8a5300;border-color:#f0d39b}
+.tag.t-hist.h3{background:#7b4a22;color:#fff;border-color:#7b4a22}
+[data-theme="dark"] .tag.t-hist{background:#173524;color:#9fdcb4;border-color:#28553b}
+[data-theme="dark"] .tag.t-hist.h2{background:#3b2f15;color:#f3c56b;border-color:#5a4520}
+[data-theme="dark"] .tag.t-hist.h3{background:#e0ab62;color:#1f140b;border-color:#e0ab62}
+.histbox{font-size:13px;border:1px dashed var(--line-2);border-radius:10px;padding:8px 12px;margin:0 0 12px;display:none}
+.art.showhist .histbox{display:block}
+.histbox b{font-weight:700}.histbox .hy{display:block;margin:2px 0}
+.histbox .g{font-weight:700;font-size:11px;padding:0 4px;border-radius:4px}
+.histbox .g.C{background:#e3f4e8;color:#1d6b3a}.histbox .g.E{background:#fde4e4;color:#a4262c}.histbox .g.X{background:var(--surface-2);color:var(--muted)}
+.mk-dec{background:linear-gradient(transparent 55%,rgba(232,183,74,.55) 55%);color:inherit;padding:0 1px;font-weight:600}
+[data-theme="dark"] .mk-dec{background:linear-gradient(transparent 55%,rgba(224,171,98,.45) 55%)}
+.mk-peg{text-decoration:underline wavy #d0453a;text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:help;background:none;color:inherit}
+.mk-peg::after{content:'⚠';font-size:.7em;vertical-align:super;color:#d0453a;margin-left:1px}
+.no-mk .mk-dec{background:none;font-weight:inherit}.no-mk .mk-peg{text-decoration:none}.no-mk .mk-peg::after{content:none}.no-mk .mk-box{display:none}
+.u-hl{background:#fff27a;color:inherit;border-radius:2px}
+[data-theme="dark"] .u-hl{background:#6b5e12;color:#fff}
+.u-ul{background:none;color:inherit;text-decoration:underline;text-decoration-color:#2f5fa7;text-decoration-thickness:2.5px;text-underline-offset:3px}
+.u-peg{background:#fde4e4;color:#a4262c;border-radius:2px}
+[data-theme="dark"] .u-peg{background:#4a1f1b;color:#ffb3a8}
+.u-hl,.u-ul,.u-peg{cursor:pointer}
+.u-note::after{content:'✎';font-size:.7em;vertical-align:super;margin-left:1px;color:var(--accent)}
+.memo .mk-dec,.memo .u-hl,.memo .u-ul,.memo .u-peg{filter:blur(5px);cursor:pointer;transition:filter .2s}
+.memo .shown{filter:none!important}
+.mk-box{margin-top:12px;border-radius:12px;background:var(--surface-2);padding:10px 14px;font-size:13.5px}
+.mk-box summary{cursor:pointer;font-weight:600;list-style:none}
+.mk-box summary::-webkit-details-marker{display:none}
+.mk-box ul{margin:8px 0 2px;padding-left:18px}.mk-box li{margin:4px 0}
+.mk-box .tip{margin-top:6px}
+.unotes{margin-top:10px;font-size:13.5px;border-left:3px solid var(--accent);padding:4px 10px}
+.unotes div{margin:3px 0}
+#selBar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;display:none;gap:4px;background:var(--text);color:var(--bg);padding:6px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#selBar.on{display:flex}
+#selBar button{border:0;background:transparent;color:inherit;padding:9px 11px;border-radius:10px;font-size:14px;font-weight:600;white-space:nowrap}
+#selBar button:hover{background:rgba(255,255,255,.12)}
+@media (max-width:920px){#selBar{bottom:84px;max-width:96vw;overflow-x:auto}}
+#mkDlg{width:min(460px,94vw)}
+#mkDlg .db p{margin:0 0 10px}
+.rx-table{width:100%;border-collapse:collapse;font-size:14px}
+.rx-table th,.rx-table td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.rx-table th{font-size:12px;color:var(--muted);font-weight:600}
+.rx-table td.y{text-align:center;white-space:nowrap;width:68px}
+.rx-dot{display:inline-block;min-width:26px;padding:2px 6px;border-radius:99px;font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+.rx-dot.no{background:transparent;color:var(--faint);font-weight:400}
+.rx-n{font-weight:700}
+.rx-badge{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;background:#7b4a22;color:#fff;margin-left:6px}
+.rx-arts{font-size:12px;color:var(--muted);display:block;margin-top:2px}
+.rx-arts button{font-size:12px}
+.met-quick{border-left:4px solid var(--accent);margin-bottom:18px}
+.met-quick ol{margin:8px 0 6px;padding-left:22px}.met-quick li{margin:6px 0}
+.pn-how{margin-top:12px;font-size:14px}
+.pn-how summary{cursor:pointer;color:var(--accent);font-weight:600}
+.pn-how ol{margin:8px 0 0;padding-left:20px}.pn-how li{margin:4px 0}
+@media (max-width:620px){.rx-table td.y,.rx-table th.y{width:44px;padding:9px 3px}.rx-dot{min-width:22px;padding:2px 4px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#3a2418"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 </head>
@@ -543,6 +600,9 @@ h1.vt{font-size:30px;font-weight:700;letter-spacing:-.03em}
 </header>
 
 <main class="wrap">
+  <!-- RAIO-X -->
+  <section class="view" id="v-raiox"><div id="rxBox"></div></section>
+
   <!-- PAINEL -->
   <section class="view on" id="v-painel"><div id="pnBox"></div></section>
 
@@ -609,9 +669,11 @@ h1.vt{font-size:30px;font-weight:700;letter-spacing:-.03em}
           <select class="sel-inp" id="leiRel" title="Filtrar por importância">
             <option value="0">Toda importância</option><option value="5">Só 5 · Altíssima</option><option value="4">4 ou mais</option><option value="3">3 ou mais</option>
           </select>
+          <select class="sel-inp" id="leiHist" title="Filtrar pelo que caiu em provas"><option value="0">Todas as provas</option><option value="1">Caiu em alguma prova</option><option value="2">Caiu em 2 ou 3 provas</option><option value="3">Caiu nas 3 provas</option></select>
           <select class="sel-inp" id="leiRead" title="Filtrar por status"><option value="all">Todos</option><option value="unread">Não lidos</option><option value="read">Lidos</option></select>
           <div class="seg"><button id="fsDown" title="Diminuir fonte">A−</button><button id="fsUp" title="Aumentar fonte">A+</button></div>
           <div class="seg"><button id="hlBtn" class="on" title="Destaques automáticos">Destaques</button><button id="annBtn" class="on" title="Notas de alteração legislativa">Notas</button><button id="readMode" title="Modo de leitura limpa">Leitura limpa</button></div>
+          <div class="seg"><button id="mkBtn" class="on" title="Mostrar o que decorar e as pegadinhas">🎯 Decorar</button><button id="memBtn" title="Esconde os trechos marcados para você testar a memória">🙈 Testar memória</button></div>
           <button class="icon-btn" id="impBtn">Importar texto integral</button>
         </div>
         <div id="leiContent"></div>
@@ -733,6 +795,16 @@ h1.vt{font-size:30px;font-weight:700;letter-spacing:-.03em}
   <!-- COMO ESTUDAR -->
   <section class="view" id="v-metodo">
     <h1 class="vt">Como estudar</h1>
+    <div class="card pad met-quick"><b>Em 1 minuto: a sessão de 2h</b>
+     <ol>
+      <li><b>Leia a lei do dia</b> (25 min) na Lei Seca. Foque no que está <span class="mk-dec">grifado de amarelo</span> (decorar) e <span class="mk-peg">sublinhado em vermelho</span> (pegadinha). Use o marca-texto para marcar o que você achar importante.</li>
+      <li><b>Faça as questões do mesmo artigo</b> (20 min). Seja sincero no “🎲 Vou chutar”.</li>
+      <li><b>Revise cada erro</b> (5 min): volte ao artigo e entenda a pegadinha.</li>
+      <li><b>Repita</b> leitura (15), questões (12) e erros (3).</li>
+      <li><b>Matéria da P1</b> do dia (40 min).</li>
+     </ol>
+     <span class="muted">Não precisa decorar a ordem: toque em ▶ Iniciar sessão de 2h no Painel e o cronômetro guia cada fase. Domingo é simulado + revisão. Para testar a memória, use 🙈 Testar memória na Lei Seca: os trechos marcados ficam borrados e você tenta lembrar antes de tocar.</span>
+    </div>
     <p class="vs">Método para o Técnico do Seguro Social com base no edital 2022 e na pesquisa em psicologia cognitiva. O que funciona é testar a memória e espaçar as revisões. Reler e grifar quase não ajuda (Dunlosky et al., 2013).</p>
 
     <div class="met-grid">
@@ -868,9 +940,15 @@ h1.vt{font-size:30px;font-weight:700;letter-spacing:-.03em}
   <div class="df"><button class="icon-btn" id="impClear">Remover importação desta norma</button><button class="icon-btn" id="impCancel">Cancelar</button><button class="btn" id="impOk">Importar</button></div>
 </dialog>
 <div class="toast" id="toast"></div>
+<div id="selBar" role="toolbar" aria-label="Marcar trecho">
+  <button data-sel="hl">🖍 Destacar</button><button data-sel="ul">U̲ Sublinhar</button><button data-sel="peg">⚠️ Pegadinha</button><button data-sel="note">✎ Nota</button>
+</div>
+<dialog id="mkDlg"><div class="dh"><h3 id="mkDlgT">Marcação</h3></div><div class="db"><div id="mkDlgB"></div>
+  <div class="qf-actions"><button class="btn ghost" id="mkDlgDel">Remover marcação</button><button class="btn ghost" id="mkDlgEdit">Editar nota</button><button class="btn" onclick="this.closest('dialog').close()">Fechar</button></div></div></dialog>
 <dialog id="maisDlg"><div class="dh"><h3>Mais</h3></div><div class="mais-list">
   <button data-mv="calendario"><span class="mi">📅</span><span><b>Calendário</b><small>Distribuição das matérias por dia</small></span></button>
   <button data-mv="simulado"><span class="mi">📝</span><span><b>Simulado comentado</b><small>Múltipla escolha com gabarito comentado</small></span></button>
+  <button data-mv="raiox"><span class="mi">📊</span><span><b>Raio-X das provas</b><small>O que caiu em 2008, 2016 e 2022</small></span></button>
   <button data-mv="metodo"><span class="mi">💡</span><span><b>Como estudar</b><small>Método, revisões e dicas</small></span></button>
   <button data-mv="prova22"><span class="mi">🗂</span><span><b>Prova 2022</b><small>Gabarito oficial e correção</small></span></button>
   <button data-mv="dados"><span class="mi">💾</span><span><b>Backup</b><small>Levar o progresso entre PC e celular</small></span></button>
@@ -2149,18 +2227,21 @@ function artHTML(law,a,q){
   const f=a.t?detect(a.t):{};
   const tags=[a.r?`<span class="tag imp${a.r}" title="Importância baseada no histórico de provas">Importância ${a.r}/5 · ${IMP[a.r]}</span>`:'',
     f.prazo?'<span class="tag t-prazo">Prazo / idade</span>':'', f.pct?'<span class="tag t-pct">Percentual</span>':'', f.exc?'<span class="tag t-exc">Exceção / vedação</span>':'',
-    a.parcial?'<span class="tag t-parc">Texto parcial</span>':'', qArtBtn(law,a), a.p22?`<span class="tag t-p22" title="Prova Cebraspe INSS 2022, Técnico do Seguro Social">Caiu em 2022 · ${a.p22.length>1?'itens':'item'}&nbsp;${a.p22.join(', ')}</span>`:''].join('');
+    a.parcial?'<span class="tag t-parc">Texto parcial</span>':'', qArtBtn(law,a), histTag(law,a)].join('');
   let body=a.t?fmtArticle(a.t):`<div class="pending"><b>${law.resumo?'Tópico-chave (resumo, não literal):':'Texto integral pendente.'}</b> ${esc(a.assunto||'')}${law.resumo?'':` · Use <b>Importar texto integral</b> ou abra o <a href="${law.url}" target="_blank" rel="noopener">texto no Planalto</a>.`}</div>`;
   if(q&&q.length>=3&&a.t){const rx=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');body=body.replace(/(^|>)([^<]*)/g,(m,x,y)=>x+y.replace(rx,'<mark>$&</mark>'))}
   return `<article class="card art r${a.r||1} ${rd?'read':''}" id="a-${esc(id)}">
     <div class="art-top"><span class="an">${esc(label)}</span>${tags}<button class="readbtn ${rd?'on':''}" data-read="${esc(id)}">${rd?'✓ Lido / Estudado':'Marcar como lido'}</button></div>
     ${a.h?`<div class="hist"><b>Histórico de provas</b><span>${esc(a.h)}</span></div>`:''}
+    ${histBox(law,a)}
     <div class="lbody">${body}</div>
     ${a.parcial?`<div class="parcial">${esc(a.parcial)}</div>`:''}
+    ${mkBox(law,a)}<div class="unotes-slot"></div>
   </article>`;
 }
 function passFilters(law,a){
   if(S.minRel&&(a.r||0)<S.minRel)return false;
+  if(S.hf&&histYears(law,a).length<S.hf)return false;
   const rd=!!S.read[artId(law,a)];
   if(S.rf==='unread'&&rd)return false; if(S.rf==='read'&&!rd)return false;
   return true;
@@ -2191,6 +2272,7 @@ function renderLei(){
       if(hits.length){total+=hits.length;h+=`<div class="res-law">${esc(l.sigla)} · ${esc(l.nome)}</div>`+hits.map(a=>artHTML(l,a,m?'':q)).join('')}
     });
     $('#leiContent').innerHTML=`<p class="note">${total} resultado(s) para “${esc(q)}”${S.disc!=='all'?' em '+DISC[S.disc]:''}.</p>`+(h||'<div class="empty">Nada encontrado. Tente outro termo ou importe o texto integral das normas.</div>');
+    applyMarks();
     return;
   }
   const law=LAWS.find(l=>l.id===S.law)||LAWS[0], p=lawProgress(law);
@@ -2204,6 +2286,7 @@ function renderLei(){
   });
   if(!shown)h+='<div class="empty">Nenhum artigo com esses filtros.</div>';
   $('#leiContent').innerHTML=h;
+  applyMarks();
 }
 $('#discChips').addEventListener('click',e=>{const b=e.target.closest('[data-disc]');if(!b)return;S.disc=b.dataset.disc;const f=LAWS.find(l=>S.disc==='all'||l.disc===S.disc);if(f&&!(S.disc==='all'||LAWS.find(l=>l.id===S.law).disc===S.disc))S.law=f.id;renderLei()});
 $('#lawList').addEventListener('click',e=>{const b=e.target.closest('[data-law]');if(!b)return;S.law=b.dataset.law;LS.set('law',S.law);S.q='';$('#leiQ').value='';renderLei();window.scrollTo({top:0,behavior:'smooth'})});
@@ -4395,8 +4478,297 @@ $('#tmDlg').addEventListener('click',e=>{
 if(TM&&!TM.done){if(TM.run)tmRun();else tmRender()}else tmRender();
 
 
+/* ============================================================
+   PROVAS ANTERIORES (Cespe/Cebraspe, Técnico do Seguro Social)
+   Fontes oficiais: 2008 Caderno Branco + gabarito definitivo (cargo 18);
+   2016 Caderno Alga + gabarito definitivo (234INSS_002_01);
+   2022 Caderno 001/CB1 + gabaritos definitivos (760_INSS).
+   ============================================================ */
+const PROVAS={2008:{banca:'Cespe/UnB',data:'16/3/2008',cad:'cargo 18, caderno Branco'},2016:{banca:'Cespe/Cebraspe',data:'15/5/2016',cad:'cargo 2, caderno Alga'},2022:{banca:'Cebraspe',data:'27/11/2022',cad:'cadernos CB1 e 001'}};
+const GAB={2008:'ECCECEECCEEECCCEEEEEEEEECCEECCCECECECCECECECEEECECCCCCECCEEECECCCEECCEECEECECECCCEXEEECCECEECCEECCCCCCCEEEECEECECEECXCCECEEECCCCECECCEEECECEECCEECCECC',2016:'CECEECCEECEECCEECCCEECEECEEXEECXCEEECCXCCCEECECECECEXCCCECEEEECECCEEEECECEEECCXCCCCECECEEECEEECCCEEECECCEECECCECCCCCCEEE',2022:'ECEEECCCCEECEEECEECCEECEECCECCCEEEEECCCECECECECEXCCEEXECECECECCEXECXECCXEXECCEEECCCCEEECEECECEEECCCCCEEXEXECECEECECECECE'};
+const HIST={
+ 'cf-seg:194':{2008:[11,14],2016:[51,54,55,114,117]},
+ 'cf-seg:195':{2008:[12,15,91,92],2016:[73,80]},
+ 'cf-seg:201':{2008:[16,122]},
+ 'cf-seg:203':{2016:[97,104]},
+ 'l8213:11':{2008:[81,82,84,85,86,87,88,89,90,93],2016:[57,58,59,60,61,62,64,69,70,118]},
+ 'l8213:13':{2016:[63,116]},
+ 'l8213:15':{2008:[95,96,97],2016:[120]},
+ 'l8213:16':{2008:[94,108,109,110,111,112]},
+ 'l8213:25':{2008:[105,126,127],2016:[113]},
+ 'l8213:26':{2008:[106,113,114,123,140]},
+ 'l8213:29':{2008:[102,120]},
+ 'l8213:29-A':{2016:[68]},
+ 'l8213:42':{2008:[131]},
+ 'l8213:65':{2008:[115,116]},
+ 'l8213:71-A':{2008:[128,129]},
+ 'l8213:74':{2008:[138]},
+ 'l8213:77':{2008:[139]},
+ 'l8213:80':{2008:[145,146],2016:[119]},
+ 'l8213:86':{2008:[124,149,150]},
+ 'l8213:103':{2016:[94]},
+ 'l8213:124':{2008:[147,148]},
+ 'l8212:15':{2016:[71]},
+ 'l8212:20':{2016:[74,75]},
+ 'l8212:21':{2008:[119],2016:[74,95]},
+ 'l8212:22':{2016:[77]},
+ 'l8212:27':{2016:[78]},
+ 'l8212:28':{2008:[98,99,100,101,103,104],2016:[81,82,83,84]},
+ 'l8212:30':{2016:[85]},
+ 'l8212:33':{2008:[45],2016:[87]},
+ 'l8212:35':{2016:[89]},
+ 'l8742:2':{2016:[104]},
+ 'l8742:6-A':{2016:[105]},
+ 'l8742:20':{2016:[96,97,98,99,100]},
+ 'l8742:21':{2016:[101]},
+ 'd3048:11':{2016:[67]},
+ 'd3048:305':{2016:[92,93]},
+ 'cf-adm:37':{2016:[29,30,31]},
+ 'cf-fund:5':{2016:[33,34]},
+ 'd1171:XIV':{2016:[19]},
+ 'd1171:XXII':{2016:[16]},
+ 'd1171:XXIV':{2016:[17]},
+ 'd6029:3':{2016:[21]},
+ 'd6029:4':{2008:[33]},
+ 'd6029:11':{2016:[20]}
+};
+/* Raio-X por assunto: itens de cada prova (X = anulado não entra) */
+const RAIOX=[
+ ['prev','Princípios e conceito da seguridade (CF, art. 194)',{2008:[11,14],2016:[51,54,55,114,117],2022:[51,52,116]},['cf-seg:194']],
+ ['prev','Custeio: CF, art. 195 e fontes de receita',{2008:[12,15,91,92],2016:[72,73,77,78,80],2022:[63,64,65,66,117]},['cf-seg:195','l8212:22','l8212:27']],
+ ['prev','Segurados obrigatórios (Lei 8.213, art. 11)',{2008:[81,82,84,85,86,87,88,89,90,93],2016:[57,58,59,60,61,62,64,69,70,118],2022:[55,56,60]},['l8213:11']],
+ ['prev','Qualidade de segurado e prazos (art. 15)',{2008:[95,96,97],2016:[120],2022:[90]},['l8213:15']],
+ ['prev','Carência (arts. 24 a 27)',{2008:[105,106,107,113,114,123,126,127],2016:[113],2022:[82]},['l8213:25','l8213:26']],
+ ['prev','Salário de contribuição (Lei 8.212, art. 28)',{2008:[98,99,100,101,103,104],2016:[81,82,83,84],2022:[67,68,69,70,71,72]},['l8212:28']],
+ ['prev','Arrecadação, recolhimento, juros e multa',{2008:[45],2016:[85,86,87,88,89],2022:[73,74,75]},['l8212:30','l8212:33','l8212:35']],
+ ['prev','CNIS e prova de tempo de contribuição',{2008:[121],2016:[68],2022:[118,119,120]},['l8213:29-A']],
+ ['prev','Segurado facultativo',{2016:[63,116],2022:[57,87]},['l8213:13']],
+ ['prev','Filiação e inscrição',{2016:[65,66,67],2022:[59]},['d3048:11']],
+ ['prev','Empresa e empregador doméstico',{2016:[71],2022:[58,61,62]},['l8212:15']],
+ ['prev','Alíquotas e contribuição dos segurados',{2008:[119],2016:[74,75,76,95]},['l8212:20','l8212:21']],
+ ['prev','Crimes contra a seguridade',{2016:[90,91],2022:[85,86]},[]],
+ ['prev','Recursos (CRPS), prescrição e decadência',{2016:[92,93,94],2022:[83,84]},['d3048:305','l8213:103']],
+ ['prev','BPC (LOAS, art. 20)',{2016:[96,97,98,99,100,101],2022:[103,104,105]},['l8742:20','l8742:21']],
+ ['prev','Assistência social: objetivos, SUAS e conselhos',{2016:[102,103,104,105,106,107,108,109,110],2022:[100,102,114]},['l8742:2','l8742:6-A','cf-seg:203']],
+ ['prev','Previdência na CF (art. 201) e finalidade',{2008:[16,122],2022:[115]},['cf-seg:201']],
+ ['prev','Contagem recíproca e regimes próprios',{2008:[118],2022:[96,97,98,99,106,107]},[]],
+ ['prev','Aposentadorias (idade, tempo, invalidez, especial)',{2008:[130,131,133,134,135,136,137],2022:[89]},['l8213:42']],
+ ['prev','Salário-maternidade',{2008:[125,128,129],2022:[88]},['l8213:71-A']],
+ ['prev','Auxílio por incapacidade e acidente do trabalho',{2008:[141,142,143,144],2016:[111,112]},[]],
+ ['prev','Pensão por morte e auxílio-reclusão',{2008:[138,139,140,145,146],2016:[119]},['l8213:74','l8213:80']],
+ ['prev','Reabilitação profissional',{2008:[142],2022:[81,82]},[]],
+ ['prev','História, INSS e conselhos (CNPS)',{2008:[13,46,47],2016:[52,115]},[]],
+ ['prev','Dependentes (art. 16)',{2008:[94,108,109,110,111,112]},['l8213:16']],
+ ['prev','Salário-família',{2008:[115,116]},['l8213:65']],
+ ['prev','Acumulação de benefícios e auxílio-acidente',{2008:[124,147,148,149,150]},['l8213:86','l8213:124']],
+ ['prev','Cálculo do benefício (salário de benefício, renda)',{2008:[102,120,132]},['l8213:29']],
+ ['prev','Aposentadoria da pessoa com deficiência (LC 142)',{2022:[108,109,110,111,112]},['lc142:3']],
+ ['prev','Seguro-defeso, auxílio-inclusão e pensões especiais',{2022:[76,77,78,79,80,91,92,93,94,95,101]},[]],
+ ['prev','Aplicação das normas previdenciárias',{2022:[53,54]},[]],
+ ['etica','Ética: Decretos 1.171/1994 e 6.029/2007',{2008:[30,31,32,33],2016:[16,17,18,19,20,21],2022:[15,16,17,18,19,20]},['d1171:XXII','d1171:XXIV','d6029:11']],
+ ['adm','Lei 8.112/1990 (servidores)',{2008:[38,39,40,41],2016:[22,23,24,25,26,27],2022:[35]},['l8112:8']],
+ ['const','Administração pública na CF (art. 37 e seguintes)',{2016:[29,30,31],2022:[27,28,29,30]},['cf-adm:37']],
+ ['const','Direitos e garantias fundamentais',{2016:[33,34],2022:[21,22,23,24,25,26]},['cf-fund:5']],
+ ['adm','Atos, poderes e princípios administrativos',{2016:[35,36,37,38],2022:[36,37,38,39,40]},[]]
+];
+function histYears(law,a){
+  const k=law.id+':'+a.n, h=HIST[k]||{}, ys=Object.keys(h).filter(y=>h[y].length);
+  if(a.p22&&a.p22.length)ys.push('2022');
+  return [...new Set(ys)].sort();
+}
+function histItems(law,a){const h=Object.assign({},HIST[law.id+':'+a.n]||{});if(a.p22&&a.p22.length)h[2022]=a.p22;return h}
+function histTag(law,a){
+  const ys=histYears(law,a); if(!ys.length)return '';
+  return `<span class="tag t-hist h${ys.length}" data-hist="1" title="Toque para ver os itens">Caiu em ${ys.join(' · ')}${ys.length===3?' · nas 3 provas':''}</span>`;
+}
+function histBox(law,a){
+  const h=histItems(law,a), ys=Object.keys(h).sort(); if(!ys.length)return '';
+  return `<div class="histbox">${ys.map(y=>`<span class="hy"><b>${y}</b> · ${PROVAS[y].banca}, Técnico (${PROVAS[y].cad}): ${h[y].map(i=>{const g=GAB[y][i-1]||'?';return `item ${i} <span class="g ${g}">${g==='X'?'anulado':g==='C'?'Certo':'Errado'}</span>`}).join(', ')}</span>`).join('')}
+   ${ys.some(y=>y<2022)?'<span class="muted">Provas antigas mostram o que a banca gosta de cobrar. A lei pode ter mudado desde então: estude pela redação atual do artigo.</span>':''}</div>`;
+}
+$('#leiContent').addEventListener('click',e=>{const t=e.target.closest('[data-hist]');if(t)t.closest('.art').classList.toggle('showhist')});
+
+function renderRaiox(){
+  const rows=RAIOX.map(r=>{const ys=[2008,2016,2022].map(y=>(r[2][y]||[]).filter(i=>GAB[y][i-1]!=='X'));return{r,ys,n:ys.filter(x=>x.length).length,tot:ys.reduce((a,x)=>a+x.length,0)}})
+    .sort((a,b)=>b.n-a.n||b.tot-a.tot);
+  const nm={prev:'Seguridade',etica:'Ética',adm:'Administrativo',const:'Constitucional'};
+  const artLink=k=>{const[id,n]=k.split(':');const l=LAWS.find(x=>x.id===id);return l?`<button class="lnk" data-rxa="${esc(k)}">${esc(l.sigla.split(' ·')[0])} art. ${esc(n)}</button>`:''};
+  const tr=x=>`<tr><td><b>${esc(x.r[1])}</b>${x.n===3?'<span class="rx-badge">nas 3 provas</span>':''}<span class="rx-arts">${esc(nm[x.r[0]])}${x.r[3].length?' · '+x.r[3].map(artLink).join(' · '):''}</span></td>
+    ${x.ys.map(v=>`<td class="y"><span class="rx-dot ${v.length?'':'no'}" title="${v.length?'itens '+v.join(', '):'não caiu'}">${v.length||'–'}</span></td>`).join('')}<td class="y rx-n">${x.tot}</td></tr>`;
+  const prev=rows.filter(x=>x.r[0]==='prev'), outros=rows.filter(x=>x.r[0]!=='prev');
+  const head='<tr><th>Assunto</th><th class="y">2008</th><th class="y">2016</th><th class="y">2022</th><th class="y">Total</th></tr>';
+  $('#rxBox').innerHTML=`<h1 class="vt">Raio-X das provas</h1>
+  <p class="vs">Quantos itens de cada assunto caíram nas três últimas provas de Técnico do Seguro Social da mesma banca (Cespe/Cebraspe). Os números são itens Certo/Errado; itens anulados não entram.</p>
+  <div class="card pad" style="margin-bottom:14px"><b>Como usar:</b> o que caiu <b>nas 3 provas</b> é prioridade máxima. Na Lei Seca, os artigos têm a etiqueta <span class="tag t-hist h3">Caiu em 2008 · 2016 · 2022</span>; toque nela para ver os itens e o gabarito. Use o filtro <b>“Caiu nas 3 provas”</b> para revisar só o essencial.</div>
+  <div class="card pad"><h2 class="pn-h">Seguridade Social</h2><table class="rx-table">${head}${prev.map(tr).join('')}</table></div>
+  <div class="card pad" style="margin-top:14px"><h2 class="pn-h">Outras matérias com lei</h2><table class="rx-table">${head}${outros.map(tr).join('')}</table>
+   <p class="muted" style="margin-top:10px">Português, Raciocínio Lógico e Informática caíram nas 3 provas, mas não dependem de artigo de lei.</p></div>
+  <div class="card pad" style="margin-top:14px"><h2 class="pn-h">Fontes e cuidados</h2><ul class="pw-how">
+   <li><b>2008:</b> Cespe/UnB, aplicada em 16/3/2008, cargo 18 (caderno Branco), com o gabarito definitivo oficial. A prova tinha 150 itens e conteúdo um pouco diferente (Atendimento e Ética/Responsabilidade Social).</li>
+   <li><b>2016:</b> Cespe/Cebraspe, aplicada em 15/5/2016, cargo 2 (caderno Alga), com o gabarito definitivo oficial.</li>
+   <li><b>2022:</b> Cebraspe, aplicada em 27/11/2022, cadernos CB1 e 001, com os gabaritos definitivos oficiais.</li>
+   <li><b>Fora da análise:</b> a prova de 2012 foi de outra banca (FCC, múltipla escolha) e não tem arquivo oficial disponível; não entrou para não misturar estilos nem arriscar gabarito errado.</li>
+   <li><b>Lei que mudou:</b> várias regras de 2008 e 2016 foram alteradas (prazos da pensão, carência do auxílio-reclusão, salário-família da doméstica, EC 103/2019). Use as provas antigas para ver <i>o que</i> a banca cobra; estude sempre a redação atual.</li>
+   <li><b>Classificação:</b> cada item foi lido e ligado ao assunto pelo conteúdo. Itens que tocam dois assuntos contam só uma vez, no principal.</li></ul></div>`;
+}
+$('#rxBox').addEventListener('click',e=>{const b=e.target.closest('[data-rxa]');if(!b)return;const[id,n]=b.dataset.rxa.split(':');
+  S.q='';$('#leiQ').value='';S.law=id;LS.set('law',id);if(S.disc!=='all')S.disc='all';go('lei');renderLei();setTimeout(()=>{const el=document.getElementById('a-'+id+':'+n);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},80)});
+
+/* ============================================================
+   O QUE DECORAR E PEGADINHAS (marcações curadas)
+   dec: trechos para decorar · peg: [trecho, explicação] · tip: macete
+   ============================================================ */
+const LMARK={
+ 'cf-seg:194':{dec:['universalidade da cobertura e do atendimento','uniformidade e equivalência','seletividade e distributividade','irredutibilidade do valor dos benefícios','eqüidade na forma de participação no custeio','diversidade da base de financiamento','caráter democrático e descentralizado'],
+  peg:[['gestão quadripartite','São 4 participantes: trabalhadores, empregadores, aposentados e Governo. A banca troca por “tripartite” ou tira os aposentados (caiu em 2016 e 2022).'],
+       ['seletividade e distributividade','Seletividade é OBJETIVO (escolher quem mais precisa). Item dizendo que ela é “vedada” está ERRADO (2022, item 116).'],
+       ['Poderes Públicos e da sociedade','Iniciativa dos Poderes Públicos E da sociedade, não só do Estado (2016, item 54).']],
+  tip:'Macete dos 7 objetivos: UU-SI-EDD → Universalidade, Uniformidade, Seletividade, Irredutibilidade, Equidade, Diversidade, Democrático.'},
+ 'cf-seg:195':{dec:['toda a sociedade, de forma direta e indireta','a folha de salários','a receita ou o faturamento','o lucro','sobre a receita de concursos de prognósticos','do importador de bens ou serviços do exterior','entidades beneficentes de assistência social','sem empregados permanentes'],
+  peg:[['não incidindo contribuição sobre aposentadoria e pensão','No RGPS NÃO incide contribuição sobre aposentadoria e pensão (2008, item 12: ERRADO dizer que incide).'],
+       ['sem a correspondente fonte de custeio total','Vale para TODA a seguridade, inclusive assistência social (2008, item 91).'],
+       ['noventa dias','Noventena: só 90 dias. NÃO se aplica a anterioridade do exercício (pode cobrar no mesmo ano) (2008, item 92).'],
+       ['São isentas','A CF diz “isentas”, mas para o STF é imunidade. Fique atento ao termo usado no item.']]},
+ 'cf-seg:201':{dec:['caráter contributivo e de filiação obrigatória','equilíbrio financeiro e atuarial','desemprego involuntário','proventos do mês de dezembro'],
+  peg:[['salário-família e auxílio-reclusão para os dependentes dos segurados de baixa renda','Só esses dois exigem BAIXA RENDA. Pensão por morte, não.'],
+       ['Nenhum benefício que substitua o salário de contribuição','Piso de 1 salário mínimo só para benefício que SUBSTITUI a renda. Auxílio-acidente e salário-família podem ser menores.'],
+       ['na qualidade de segurado facultativo, de pessoa participante de regime próprio','Quem tem regime próprio NÃO pode ser facultativo no RGPS (2022, item 87).'],
+       ['preservar-lhes, em caráter permanente, o valor real','Reajuste preserva o valor REAL (art. 201, § 4º). A irredutibilidade do art. 194 protege o valor nominal.'],
+       ['65 (sessenta e cinco) anos de idade, se homem, e 62 (sessenta e dois) anos de idade, se mulher','Idade geral: 65 (H) / 62 (M). Rural: 60 (H) / 55 (M).']]},
+ 'cf-seg:203':{dec:['a quem dela necessitar','um salário mínimo de benefício mensal'],
+  peg:[['independentemente de contribuição','Assistência: sem contribuição. Previdência: contributiva. Saúde: direito de todos.'],
+       ['a promoção da integração ao mercado de trabalho','É objetivo da assistência social (2016, item 104).']]},
+ 'l8213:13':{dec:['maior de 14 (quatorze) anos'],
+  peg:[['maior de 14 (quatorze) anos','A Lei 8.213 diz 14 anos; o Decreto 3.048 diz 16. Veja qual norma o item cita.'],
+       ['desde que não incluído nas disposições do art. 11','Quem já é segurado obrigatório não pode ser facultativo. Dona de casa e estudante podem (2016, item 116).']]},
+ 'l8213:15':{dec:['sem limite de prazo','até 12 (doze) meses após a cessação das contribuições','até 12 (doze) meses após cessar a segregação','até 12 (doze) meses após o livramento','acrescidos de 12 (doze) meses'],
+  peg:[['exceto do auxílio-acidente','Quem recebe só auxílio-acidente NÃO mantém a qualidade “sem limite”.'],
+       ['até 3 (três) meses após o licenciamento','Serviço militar: 3 meses.'],
+       ['até 6 (seis) meses após a cessação das contribuições, o segurado facultativo','Facultativo: só 6 meses, não 12 (2008, item 96).'],
+       ['24 (vinte e quatro) meses','Vai a 24 meses só com MAIS de 120 contribuições sem perder a qualidade.'],
+       ['no dia seguinte ao do término do prazo','A perda é no dia seguinte ao vencimento da contribuição do mês seguinte ao fim do prazo, não no último dia do prazo.']],
+  tip:'Prazos: 12 (parou de contribuir, doença segregada, preso) · 3 (militar) · 6 (facultativo) · +12 (mais de 120 contribuições) · +12 (desempregado). Máximo: 36 meses.'},
+ 'l8213:16':{dec:['menor de 21 (vinte e um) anos ou inválido','os pais','o irmão não emancipado','não admitida a prova exclusivamente testemunhal'],
+  peg:[['exclui do direito às prestações os das classes seguintes','Classes não concorrem: havendo cônjuge ou filho, pais e irmãos ficam de fora (2008, itens 109 e 112).'],
+       ['O enteado e o menor tutelado','Só enteado e tutelado, com declaração e dependência comprovada. Menor SOB GUARDA não está na lista (2008, item 111).'],
+       ['é presumida','Presunção só para a classe I (cônjuge, companheiro, filhos). Pais e irmãos precisam comprovar.'],
+       ['24 (vinte e quatro) meses','Prova material de até 24 meses antes do óbito ou da prisão.']],
+  tip:'Classes: I cônjuge/companheiro/filhos · II pais · III irmãos. A existência de uma classe exclui as seguintes.'},
+ 'l8213:24':{dec:['número mínimo de contribuições mensais']},
+ 'l8213:25':{dec:['12 (doze) contribuições mensais','180 contribuições mensais','24 (vinte e quatro) contribuições mensais'],
+  peg:[['10 (dez) contribuições mensais','Salário-maternidade: 10 contribuições só para contribuinte individual, segurada especial e facultativa. Empregada, avulsa e doméstica: sem carência (art. 26, VI).'],
+       ['parto antecipado','Parto antecipado reduz a carência no mesmo número de meses.']],
+  tip:'Carências: 12 (incapacidade) · 180 (aposentadorias) · 10 (maternidade de CI, especial e facultativa) · 24 (auxílio-reclusão).'},
+ 'l8213:26':{dec:['serviço social','reabilitação profissional','salário-maternidade para as seguradas empregada, trabalhadora avulsa e empregada doméstica'],
+  peg:[['pensão por morte, salário-família e auxílio-acidente','Sem carência: Pensão, Salário-família e Auxílio-acidente (“PSA”). Auxílio-reclusão TEM carência de 24.'],
+       ['acidente de qualquer natureza ou causa','Qualquer acidente, não só de trabalho, dispensa carência do auxílio-doença e da invalidez (2008, item 106).']]},
+ 'l8213:27-A':{peg:[['metade dos períodos','Quem perdeu a qualidade e voltou: metade da carência (6, 5 e 12 contribuições).']]},
+ 'l8213:71':{dec:['120 (cento e vinte) dias'],
+  peg:[['28 (vinte e oito) dias antes do parto','Começa entre 28 dias antes do parto e o parto. A banca troca por 30 dias.']]},
+ 'l8213:71-A':{dec:['120 (cento e vinte) dias','diretamente pela Previdência Social'],
+  peg:[['a mais de um segurado','Só um adotante recebe, mesmo que o outro seja de regime próprio.']]},
+ 'l8213:74':{dec:['do requerimento','da decisão judicial, no caso de morte presumida'],
+  peg:[['180 (cento e oitenta) dias','Prazo atual: 180 dias (filho menor de 16) e 90 dias (demais). Em 2008 era 30 dias: cuidado com questões antigas.'],
+       ['aposentado ou não','A pensão é devida mesmo que o segurado não fosse aposentado.']]},
+ 'l8213:86':{dec:['cinqüenta por cento do salário-de-benefício'],
+  peg:[['como indenização','É indenização: pode ser menor que o salário mínimo e é pago junto com o salário.'],
+       ['vedada sua acumulação com qualquer aposentadoria','Não acumula com aposentadoria (2008, item 149). Acumula com salário e com auxílio-doença de outro evento (2008, item 150).']]},
+ 'l8213:103-A':{dec:['decai em dez anos','salvo comprovada má-fé'],
+  peg:[['dez anos','10 anos para o INSS anular ato favorável. Prescrição das parcelas: 5 anos (art. 103).']]},
+ 'l8742:20':{dec:['um salário-mínimo mensal','1/4 (um quarto) do salário-mínimo','sob o mesmo teto'],
+  peg:[['65 (sessenta e cinco) anos ou mais','Idade do BPC: 65, não 60 (2016, item 100).'],
+       ['não pode ser acumulado','Não acumula nem com seguro-desemprego (2016, item 98). Exceções: assistência médica e pensão especial indenizatória (2016, item 96).'],
+       ['2 (dois) anos','Impedimento de longo prazo: no mínimo 2 anos.']]},
+ 'ec103:15':{dec:['86 (oitenta e seis) pontos','96 (noventa e seis) pontos','100 (cem) pontos','105 (cento e cinco) pontos'],
+  peg:[['somatório da idade e do tempo de contribuição','Pontos = idade + tempo de contribuição. Começa em 86/96 (2019) e sobe 1 por ano até 100/105.']]},
+ 'ec103:17':{dec:['50% (cinquenta por cento)'],
+  peg:[['mais de 28 (vinte e oito) anos de contribuição, se mulher, e 33 (trinta e três) anos de contribuição, se homem','Pedágio de 50%: só para quem estava a menos de 2 anos de se aposentar em 13/11/2019. Sem idade mínima.']]},
+ 'ec103:20':{dec:['57 (cinquenta e sete) anos de idade, se mulher, e 60 (sessenta) anos de idade, se homem'],
+  peg:[['período adicional de contribuição correspondente ao tempo que','Pedágio de 100% + idade mínima 57/60. Não confundir com o art. 17 (50%, sem idade).']]},
+ 'lc142:3':{dec:['deficiência grave','deficiência moderada','deficiência leve','15 (quinze) anos'],
+  peg:[['independentemente do grau de deficiência','Por idade (60 H / 55 M): qualquer grau, com 15 anos de contribuição e deficiência no mesmo período.']],
+  tip:'Grave 25/20 · moderada 29/24 · leve 33/28 anos (homem/mulher) · idade 60/55 + 15 anos.'}
+};
+function mkBox(law,a){
+  const m=LMARK[law.id+':'+a.n]; if(!m||(!m.peg&&!m.tip))return '';
+  return `<details class="mk-box"><summary>⚠️ ${m.peg?m.peg.length+' pegadinha'+(m.peg.length>1?'s':''):''}${m.peg&&m.tip?' · ':''}${m.tip?'💡 macete':''}</summary>
+   ${m.peg?`<ul>${m.peg.map(x=>`<li><b>“${esc(x[0].length>60?x[0].slice(0,57)+'…':x[0])}”</b>: ${esc(x[1])}</li>`).join('')}</ul>`:''}
+   ${m.tip?`<div class="tip">💡 <b>${esc(m.tip)}</b></div>`:''}</details>`;
+}
+
+/* ---------- marcação de texto no DOM (sobrevive aos destaques automáticos) ---------- */
+function textNodes(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.ann')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const a=[];let n;while(n=w.nextNode())a.push(n);return a}
+function wrapText(root,needle,nth,mk){
+  if(!needle)return false;
+  const nodes=textNodes(root); let full='',map=[];
+  nodes.forEach(n=>{map.push([n,full.length]);full+=n.nodeValue});
+  let idx=-1,from=0;for(let i=0;i<=nth;i++){idx=full.indexOf(needle,from);if(idx<0)return false;from=idx+1}
+  const end=idx+needle.length;
+  map.forEach(([n,st])=>{const en=st+n.nodeValue.length;if(en<=idx||st>=end)return;
+    let node=n;const a=Math.max(idx,st)-st,b=Math.min(end,en)-st;
+    if(b<node.nodeValue.length)node.splitText(b);
+    if(a>0)node=node.splitText(a);
+    const el=mk();node.parentNode.insertBefore(el,node);el.appendChild(node)});
+  return true;
+}
+let UMK=LS.get('umk',{});
+function applyMarks(){
+  const root=$('#leiContent'); if(!root)return;
+  root.classList.toggle('no-mk',S.mk===false); root.classList.toggle('memo',!!S.memo);
+  root.querySelectorAll('.art').forEach(art=>{
+    const key=art.id.slice(2), body=art.querySelector('.lbody'); if(!body)return;
+    const m=LMARK[key];
+    if(m){(m.dec||[]).forEach(t=>wrapText(body,t,0,()=>{const e=document.createElement('mark');e.className='mk-dec';return e}));
+      (m.peg||[]).forEach(([t,n])=>wrapText(body,t,0,()=>{const e=document.createElement('mark');e.className='mk-peg';e.dataset.peg=n;e.title=n;return e}))}
+    const um=UMK[key]||[];
+    um.forEach((u,i)=>wrapText(body,u.t,u.n||0,()=>{const e=document.createElement('mark');e.className='u-'+u.k+(u.note?' u-note':'');e.dataset.umk=key+'|'+i;if(u.note)e.title=u.note;return e}));
+    const slot=art.querySelector('.unotes-slot'); const notes=um.filter(u=>u.note);
+    if(slot)slot.innerHTML=notes.length?`<div class="unotes"><b>✎ Minhas notas</b>${notes.map(u=>`<div><i>“${esc(u.t.length>50?u.t.slice(0,47)+'…':u.t)}”</i>: ${esc(u.note)}</div>`).join('')}</div>`:'';
+  });
+}
+function saveUMK(){LS.set('umk',UMK)}
+/* barra de seleção */
+let selInfo=null;
+function selInLei(){
+  const sel=window.getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount)return null;
+  const r=sel.getRangeAt(0), body=(r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentElement).closest('.lbody');
+  if(!body||!$('#v-lei').classList.contains('on'))return null;
+  const t=sel.toString().replace(/\s+/g,' ').trim(); if(t.length<2)return null;
+  const art=body.closest('.art'); const pre=document.createRange(); pre.setStart(body,0); pre.setEnd(r.startContainer,r.startOffset);
+  const full=textNodes(body).map(n=>n.nodeValue).join(''); const start=pre.toString().length;
+  const raw=sel.toString(); const lead=raw.length-raw.trimStart().length;
+  let s0=start+lead; let txt=full.substr(s0,raw.trim().length);
+  let n=0,i=-1;while((i=full.indexOf(txt,i+1))>=0&&i<s0)n++;
+  return{key:art.id.slice(2),t:txt,n};
+}
+document.addEventListener('selectionchange',()=>{const i=selInLei();selInfo=i||selInfo&&window.getSelection().isCollapsed?i:selInfo;$('#selBar').classList.toggle('on',!!i);if(i)selInfo=i});
+$('#selBar').addEventListener('pointerdown',e=>e.preventDefault());
+$('#selBar').addEventListener('click',e=>{
+  const b=e.target.closest('[data-sel]');if(!b||!selInfo)return;const k=b.dataset.sel,info=selInfo;
+  let note='';if(k==='note'){note=prompt('Sua nota para este trecho:','');if(!note)return}
+  (UMK[info.key]=UMK[info.key]||[]).push({t:info.t,n:info.n,k:k==='note'?'hl':k,note,ts:Date.now()});saveUMK();
+  window.getSelection().removeAllRanges();$('#selBar').classList.remove('on');selInfo=null;renderLei();toast(k==='note'?'Nota salva.':'Trecho marcado.');
+});
+let mkCur=null;
+$('#leiContent').addEventListener('click',e=>{
+  if(S.memo){const m=e.target.closest('.mk-dec,.u-hl,.u-ul,.u-peg');if(m&&!m.classList.contains('shown')){m.classList.add('shown');return}}
+  const u=e.target.closest('[data-umk]');
+  if(u&&window.getSelection().isCollapsed){const[key,i]=u.dataset.umk.split('|');const x=(UMK[key]||[])[+i];if(!x)return;mkCur=[key,+i];
+    $('#mkDlgT').textContent={hl:'Trecho destacado',ul:'Trecho sublinhado',peg:'Pegadinha marcada por você'}[x.k]||'Marcação';
+    $('#mkDlgB').innerHTML=`<p><i>“${esc(x.t)}”</i></p>${x.note?`<p>✎ ${esc(x.note)}</p>`:'<p class="muted">Sem nota.</p>'}`;$('#mkDlgDel').style.display='';$('#mkDlgEdit').style.display='';$('#mkDlg').showModal();return}
+  const p=e.target.closest('[data-peg]');
+  if(p){mkCur=null;$('#mkDlgT').textContent='⚠️ Pegadinha';$('#mkDlgB').innerHTML=`<p><i>“${esc(p.textContent)}”</i></p><p>${esc(p.dataset.peg)}</p>`;$('#mkDlgDel').style.display='none';$('#mkDlgEdit').style.display='none';$('#mkDlg').showModal()}
+});
+$('#mkDlgDel').onclick=()=>{if(!mkCur)return;const[key,i]=mkCur;UMK[key].splice(i,1);if(!UMK[key].length)delete UMK[key];saveUMK();$('#mkDlg').close();renderLei();toast('Marcação removida.')};
+$('#mkDlgEdit').onclick=()=>{if(!mkCur)return;const[key,i]=mkCur;const x=UMK[key][i];const n=prompt('Nota:',x.note||'');if(n===null)return;x.note=n;saveUMK();$('#mkDlg').close();renderLei()};
+S.mk=LS.get('mk',true); S.memo=false; S.hf=0;
+$('#mkBtn').classList.toggle('on',S.mk);
+$('#mkBtn').onclick=e=>{S.mk=!S.mk;LS.set('mk',S.mk);e.currentTarget.classList.toggle('on',S.mk);renderLei()};
+$('#memBtn').onclick=e=>{S.memo=!S.memo;e.currentTarget.classList.toggle('on',S.memo);renderLei();if(S.memo)toast('Trechos marcados escondidos. Tente lembrar e toque para conferir.')};
+$('#leiHist').onchange=e=>{S.hf=+e.target.value;renderLei()};
+
 /* ---------- Painel ---------- */
-const MAIS_V=['calendario','simulado','metodo'];
+const MAIS_V=['calendario','simulado','metodo','raiox'];
 function pwWeekDays(){
   const t=iso(today), mon=mondayOf(today), all=[...Array(7)].map((_,i)=>iso(addDays(mon,i)));
   return all.map(ds=>{
@@ -4427,6 +4799,12 @@ function renderPainel(){
     hoje=`<div class="pn-blk"><div class="pn-bi" style="--c:var(--c-prev)">⚖️</div><div><b>Seguridade · 80 min${D.part?' (continuação)':''}</b><span>${esc(D.B[0])}</span></div></div>
     <div class="pn-blk"><div class="pn-bi" style="--c:${D.P.cor}">📚</div><div><b>${esc(D.P.nome)} · 40 min</b><span>${esc(D.p1Topic)}</span></div></div>
     ${done?`<button class="btn ghost pn-go" data-pn="done">✓ Dia concluído · desfazer</button>`:`<button class="btn pn-go" data-pn="tm">▶ Iniciar sessão de 2h</button>`}
+    <details class="pn-how"><summary>Como fazer a sessão?</summary><ol>
+      <li><b>Leia a lei</b> do bloco (amarelo = decorar, vermelho = pegadinha).</li>
+      <li><b>Faça as questões</b> do mesmo bloco.</li>
+      <li><b>Revise os erros</b> voltando ao artigo.</li>
+      <li><b>Repita</b> e termine com a matéria da P1.</li></ol>
+      <span class="muted">O cronômetro guia cada fase sozinho.</span></details>
     <div class="pn-links"><button class="lnk" data-pn="lei">📖 Abrir a lei de hoje</button>${nq?`<button class="lnk" data-pn="q">✓ ${nq} questões do bloco</button>`:''}${done?'':`<button class="lnk" data-pn="done">Marcar dia como feito</button>`}</div>`;
   }
   // gráfico: 6 semanas
@@ -4475,6 +4853,7 @@ $('#qMoreBtn').addEventListener('click',()=>$('#qTabs').classList.toggle('more')
 function go(v){if(v==='mais'){$('#maisDlg').showModal();return}
   if(!document.getElementById('v-'+v))v='painel';
   if(v==='painel')renderPainel();
+  if(v==='raiox')renderRaiox();
   $$('#mainNav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(b.dataset.v==='mais'&&MAIS_V.includes(v))));$$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));LS.set('view2',v);window.scrollTo({top:0});const nb=$('#mainNav button.on');if(nb&&nb.parentElement.scrollWidth>nb.parentElement.clientWidth)nb.parentElement.scrollTo({left:nb.offsetLeft-nb.parentElement.clientWidth/2+nb.offsetWidth/2,behavior:'smooth'})}
 $('#mainNav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)});
 

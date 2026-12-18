@@ -1,6 +1,6 @@
 /* Service worker: guarda o app no aparelho para funcionar sem internet.
    Ao publicar uma versão nova do index.html, aumente o número de VERSAO. */
-const VERSAO = 'caderno-inss-v202612181154';
+const VERSAO = 'caderno-inss-v202612181222';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
