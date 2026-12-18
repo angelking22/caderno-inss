@@ -451,8 +451,9 @@ h1.vt{font-size:30px;font-weight:700;letter-spacing:-.03em}
   .top-row{justify-content:flex-end}
 }
 @media (max-width:920px){
-  nav.main{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:var(--surface);border-top:1px solid var(--line);padding:6px 2px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(60,35,10,.06)}
-  nav.main button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;padding:6px 2px;border-radius:10px;color:var(--muted)}
+  nav.main{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:var(--surface);border-top:1px solid var(--line);padding:6px 2px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(60,35,10,.06)}
+  nav.main button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;padding:6px 0;border-radius:10px;color:var(--muted);min-width:0;overflow:hidden}
+  nav.main button span:not(.ni){max-width:100%;overflow:hidden;text-overflow:ellipsis}
   nav.main button .ni{font-size:20px;width:auto}
   nav.main button.on{background:transparent;color:var(--accent);font-weight:700}
   nav.main button:hover{background:transparent}
@@ -571,6 +572,60 @@ h1.vt{font-size:30px;font-weight:700;letter-spacing:-.03em}
 .pn-how summary{cursor:pointer;color:var(--accent);font-weight:600}
 .pn-how ol{margin:8px 0 0;padding-left:20px}.pn-how li{margin:4px 0}
 @media (max-width:620px){.rx-table td.y,.rx-table th.y{width:44px;padding:9px 3px}.rx-dot{min-width:22px;padding:2px 4px}}
+
+/* ===== Aulas ===== */
+.au-chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 16px}
+.au-chips button{border:1px solid var(--line-2);background:var(--surface);border-radius:99px;padding:7px 12px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.au-chips button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.au-chips em{font-style:normal;font-weight:500;opacity:.75;margin-left:4px}
+.au-grp{margin:18px 0 8px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.au-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.au-card{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:14px;cursor:pointer;color:inherit;width:100%}
+.au-card:hover{border-color:var(--accent)}
+.au-card .au-ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);font-weight:800;font-size:14px}
+.au-card.done .au-ic{background:#1d6b3a;color:#fff}
+.au-card b{display:block;font-size:15px;line-height:1.35}
+.au-card small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.au-weak{color:#a4262c;font-weight:700}
+[data-theme="dark"] .au-weak{color:#ff9b8f}
+.au-prog{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:14px}
+.au-prog .bar{flex:1;max-width:320px}
+.au-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.au-body{font-size:16px;line-height:1.7;max-width:820px}
+.au-body h4{margin:22px 0 8px;font-size:17px}
+.au-body p{margin:0 0 10px}.au-body ul,.au-body ol{margin:0 0 12px;padding-left:22px}.au-body li{margin:5px 0}
+.au-body .lead{font-size:17px}
+.au-body .ex{background:var(--surface-2);border-left:4px solid var(--gold);padding:10px 14px;border-radius:8px;font-size:15px}
+.au-body .peg{color:#a4262c;font-weight:700}
+[data-theme="dark"] .au-body .peg{color:#ff9b8f}
+.au-body .peg-box{background:#fdecea;border:1px solid #f3c3bd;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:15px}
+[data-theme="dark"] .au-body .peg-box{background:#3a1d1a;border-color:#5c2c27}
+.au-body .peg-box ul{margin:6px 0 0}
+.au-body .dica{background:#e9f3ff;border:1px solid #c5dcf5;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:15px}
+[data-theme="dark"] .au-body .dica{background:#16273b;border-color:#26405e}
+.au-body .tt{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:14.5px;display:block;overflow-x:auto}
+.au-body .tt th,.au-body .tt td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.au-body .tt th{background:var(--surface-2);font-size:13px}
+.au-body .tv{display:table;width:auto}.au-body .tv td,.au-body .tv th{text-align:center;min-width:42px}
+.au-quiz{margin-top:24px;max-width:820px}
+.au-q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--surface)}
+.au-q p{margin:0 0 10px;font-size:15.5px;line-height:1.55}
+.au-q .au-bt{display:flex;gap:8px}
+.au-q .au-bt button{border:1px solid var(--line-2);background:var(--surface-2);border-radius:10px;padding:8px 18px;font-weight:700;color:var(--text)}
+.au-q .au-res{margin-top:8px;font-size:14.5px}
+.au-q.ok{border-color:#7cc596}.au-q.err{border-color:#e39a92}
+.au-q .au-res b.ok{color:#1d6b3a}.au-q .au-res b.err{color:#a4262c}
+[data-theme="dark"] .au-q .au-res b.ok{color:#8fdcab}[data-theme="dark"] .au-q .au-res b.err{color:#ff9b8f}
+.au-acts{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 6px}
+.au-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;max-width:820px}
+.au-nav button{max-width:48%;text-align:left;white-space:normal;min-width:0;line-height:1.35}
+.au-acts .btn{white-space:normal}
+.au-lnk{display:inline-block;margin-top:8px;font-weight:600}
+.pn-ment{list-style:none;margin:0;padding:0}
+.pn-ment li{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.pn-ment li:first-child{border-top:0;padding-top:2px}
+.pn-ment .lnk{margin-right:10px;font-size:13.5px}
+@media (max-width:520px){#pnBox .pn-mentor{order:2}.au-body{font-size:15.5px}.au-list{grid-template-columns:1fr}.au-nav{flex-direction:column}.au-nav button{max-width:100%}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#3a2418"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 </head>
@@ -580,6 +635,7 @@ h1.vt{font-size:30px;font-weight:700;letter-spacing:-.03em}
   <nav class="main" id="mainNav">
     <button data-v="painel" class="on"><span class="ni">⌂</span><span>Painel</span></button>
     <button data-v="plano"><span class="ni">☰</span><span>Plano</span></button>
+    <button data-v="aulas"><span class="ni">📘</span><span>Aulas</span></button>
     <button data-v="questoes"><span class="ni">✓</span><span>Questões <span class="qbadge" id="navQBadge"></span></span></button>
     <button data-v="lei"><span class="ni">📖</span><span>Lei seca</span></button>
     <button data-v="mais"><span class="ni">⋯</span><span>Mais</span></button>
@@ -600,6 +656,9 @@ h1.vt{font-size:30px;font-weight:700;letter-spacing:-.03em}
 </header>
 
 <main class="wrap">
+  <!-- AULAS -->
+  <section class="view" id="v-aulas"><div id="auBox"></div></section>
+
   <!-- RAIO-X -->
   <section class="view" id="v-raiox"><div id="rxBox"></div></section>
 
@@ -801,7 +860,7 @@ h1.vt{font-size:30px;font-weight:700;letter-spacing:-.03em}
       <li><b>Faça as questões do mesmo artigo</b> (20 min). Seja sincero no “🎲 Vou chutar”.</li>
       <li><b>Revise cada erro</b> (5 min): volte ao artigo e entenda a pegadinha.</li>
       <li><b>Repita</b> leitura (15), questões (12) e erros (3).</li>
-      <li><b>Matéria da P1</b> do dia (40 min).</li>
+      <li><b>Matéria da P1</b> do dia (40 min): leia a <b>aula</b> do tópico na aba 📘 Aulas, faça o teste rápido e depois as questões.</li>
      </ol>
      <span class="muted">Não precisa decorar a ordem: toque em ▶ Iniciar sessão de 2h no Painel e o cronômetro guia cada fase. Domingo é simulado + revisão. Para testar a memória, use 🙈 Testar memória na Lei Seca: os trechos marcados ficam borrados e você tenta lembrar antes de tocar.</span>
     </div>
@@ -3712,6 +3771,1139 @@ FATOS.forEach(F=>F.p.forEach((p,pi)=>[F.v,...F.w].forEach((val,wi)=>{const t=p.r
   if(_bankT.has(norm(t)))return; _bankT.add(norm(t));
   QB.push({id:`${F.id}.${pi}${wi}`,s:F.s,tema:F.tema,t:t.charAt(0).toUpperCase()+t.slice(1),g:wi?'E':'C',
     c:wi?`O correto é “${F.v}”, e não “${val}”. ${F.c}`:F.c,f:F.f,fam:F.id,vr:1})})));
+
+/* ============================================================
+   AULAS (teoria direta ao ponto) + teste rápido que entra no banco
+   ============================================================ */
+const TEO=[
+/* ===== ÉTICA ===== */
+{id:'etica-mapa',s:'etica',temas:['Decreto 1.171/1994','Decreto 6.029/2007'],top:[0,1],t:'Ética no serviço público: o mapa dos dois decretos',min:15,h:`
+<h4>Decreto 1.171/1994 (Código de Ética)</h4>
+<ul><li>Dividido em <b>regras deontológicas</b> (valores), <b>deveres</b> (inciso XIV) e <b>vedações</b> (inciso XV), e na parte das <b>comissões de ética</b>.</li>
+<li><b>Única pena</b> que a comissão de ética aplica: <b>censura</b> (XXII), com parecer assinado por todos os integrantes e ciência do faltoso. Advertência e suspensão são da Lei 8.112, não da comissão.</li>
+<li>Conceito amplo de <b>servidor</b> (XXIV): quem presta serviço de natureza <b>permanente, temporária ou excepcional</b>, ainda que <b>sem remuneração</b>, ligado a qualquer órgão do poder estatal (inclusive estatais).</li>
+<li>Os atos do servidor fora do trabalho também contam: a conduta privada reflete no serviço (I e VI).</li>
+<li>O servidor deve <b>representar</b> contra atos ilegais ou imorais, inclusive de superiores; o dever de obediência não alcança ordens manifestamente ilegais.</li>
+<li>O servidor que se deixa levar por <b>pressões</b> de superiores ou interessados comete falta. A <b>cortesia</b>, a urbanidade e a presteza no atendimento são deveres; deixar o usuário esperando em fila sem necessidade é dano moral ao usuário.</li></ul>
+<h4>Decreto 6.029/2007 (Sistema de Gestão da Ética)</h4>
+<table class="tt"><tr><th></th><th>Comissão de Ética Pública (CEP)</th><th>Comissões de ética dos órgãos</th></tr>
+<tr><td>Composição</td><td><b>7 brasileiros</b> de idoneidade moral, reputação ilibada e notória experiência em administração pública</td><td><b>3 titulares + 3 suplentes</b>, servidores do quadro permanente</td></tr>
+<tr><td>Quem designa</td><td><b>Presidente da República</b></td><td><b>Dirigente máximo</b> do órgão ou entidade</td></tr>
+<tr><td>Mandato</td><td><b>3 anos</b>, não coincidentes, <b>uma recondução</b></td><td><b>3 anos</b>, não coincidentes</td></tr>
+<tr><td>Vinculação</td><td>Ao Presidente da República; é instância <b>consultiva</b> do Presidente e dos ministros em ética pública</td><td>Ao órgão</td></tr></table>
+<ul><li>O presidente da CEP tem <b>voto de qualidade</b> (desempate).</li>
+<li>Atuar nas comissões é <b>prestação de relevante serviço público</b>, <b>sem remuneração</b>; não há mandato vitalício.</li>
+<li><b>Quem pode provocar</b> a CEP ou as comissões: <b>qualquer cidadão</b>, agente público, pessoa jurídica de direito privado, associação ou entidade de classe (art. 11). Também podem agir de ofício.</li>
+<li>O procedimento é <b>reservado</b> (sigiloso) <b>até a conclusão</b> (art. 13). Ao final, qualquer pessoa pode ter acesso, observadas as restrições legais.</li>
+<li>O investigado é notificado para se manifestar por escrito em <b>10 dias</b>, com direito a defesa e proteção à honra e à imagem.</li>
+<li>Concluindo pela falta ética, a comissão pode sugerir <b>exoneração</b> de cargo em comissão ou função de confiança, encaminhar à CGU e recomendar abertura de <b>procedimento administrativo</b> (art. 12, § 5º). Também pode celebrar <b>acordo de conduta pessoal e profissional</b>.</li></ul>`,
+q:[['A pena aplicável ao servidor pela comissão de ética, segundo o Decreto 1.171/1994, é a de censura.','C','Inciso XXII: única pena aplicável pela comissão.'],
+['Para fins de apuração ética, não se considera servidor público quem presta serviço de natureza temporária, sem remuneração.','E','O conceito do inciso XXIV abrange serviço permanente, temporário ou excepcional, ainda que sem retribuição.'],
+['A Comissão de Ética Pública é composta por sete brasileiros designados pelo Presidente da República para mandatos de três anos, não coincidentes, permitida uma única recondução.','C','Decreto 6.029/2007, art. 3º.'],
+['Apenas agentes públicos podem provocar a atuação da Comissão de Ética Pública.','E','Qualquer cidadão, agente público, pessoa jurídica de direito privado, associação ou entidade de classe pode provocar (art. 11).'],
+['O procedimento de apuração de infração ética tramita com a chancela de “reservado” até que esteja concluído.','C','Art. 13.']]},
+
+/* ===== SEGURIDADE: QUADROS-RESUMO ===== */
+{id:'prev-segurados',s:'prev',temas:['Segurados','Segurado especial','Filiação e inscrição'],top:[2,3],t:'Quadro dos segurados do RGPS',min:20,h:`
+<p class="lead">É o assunto que <b>mais caiu nas 3 provas</b> (23 itens). Aprenda a enquadrar o trabalhador pela <b>forma</b> como trabalha.</p>
+<table class="tt"><tr><th>Segurado</th><th>Quem é</th><th>Exemplos que caem</th></tr>
+<tr><td><b>Empregado</b></td><td>Presta serviço <b>urbano ou rural</b> à empresa, com <b>subordinação</b>, habitualidade e salário.</td><td>Trabalhador temporário; diretor empregado; ocupante de <b>cargo em comissão</b> sem vínculo efetivo; servidor sem regime próprio; <b>exercente de mandato eletivo</b> sem regime próprio; brasileiro ou estrangeiro domiciliado e contratado no Brasil para trabalhar no exterior em empresa brasileira (ou filial); brasileiro civil que trabalha <b>para a União</b> no exterior, em organismos oficiais brasileiros ou internacionais dos quais o Brasil seja membro, ainda que lá domiciliado e contratado, salvo se coberto por regime próprio.</td></tr>
+<tr><td><b>Empregado doméstico</b></td><td>Presta serviço contínuo a <b>pessoa ou família</b>, no âmbito residencial, em atividade <b>sem fins lucrativos</b>, mais de 2 dias por semana (LC 150/2015).</td><td>Cozinheira, motorista e caseiro de família. Se a casa explora atividade lucrativa com o serviço, deixa de ser doméstico.</td></tr>
+<tr><td><b>Contribuinte individual</b></td><td>Trabalha <b>por conta própria</b> ou presta serviço <b>eventual</b>, sem vínculo de emprego.</td><td>Autônomo; empresário e sócio com pró-labore; <b>síndico remunerado</b> (inclusive com isenção da taxa); <b>ministro de confissão religiosa</b>; diarista (até 2 dias por semana); produtor rural com empregados permanentes; associado eleito para direção de cooperativa ou associação, <b>se remunerado</b>; <b>MEI</b>; brasileiro civil que trabalha no exterior <b>para organismo oficial internacional</b> do qual o Brasil é membro (ONU, OMS), ainda que lá domiciliado e contratado, salvo se coberto por regime próprio.</td></tr>
+<tr><td><b>Trabalhador avulso</b></td><td>Presta serviço a várias empresas, <b>sem vínculo</b>, com intermediação obrigatória do <b>sindicato</b> ou do <b>órgão gestor de mão de obra (OGMO)</b>.</td><td>Estivador, conferente de carga portuária, amarrador.</td></tr>
+<tr><td><b>Segurado especial</b></td><td>Produtor rural, pescador artesanal e assemelhados que trabalham <b>individualmente ou em regime de economia familiar</b>, com até <b>4 módulos fiscais</b>, podendo ter empregados <b>por até 120 pessoas/dia por ano</b>.</td><td>Cônjuge e filhos maiores de 16 que trabalham com o grupo; índio; marisqueiro. Não perde a condição: programa assistencial oficial, turismo rural até 120 dias, artesanato, mandato de vereador, dirigente sindical.</td></tr>
+<tr><td><b>Facultativo</b></td><td>Maior de <b>14 anos</b> (Lei 8.213; o Decreto 3.048 fala em <b>16</b>) que <b>não</b> exerce atividade de filiação obrigatória e se inscreve.</td><td>Dona de casa, estudante, síndico <b>não remunerado</b>, desempregado, bolsista de pesquisa, presidiário sem trabalho remunerado.</td></tr></table>
+<div class="peg-box">⚠️ <b>As 5 pegadinhas que mais aparecem</b>
+<ul><li>Quem participa de <b>regime próprio</b> não pode ser <b>facultativo</b> no RGPS (CF, art. 201, § 5º), salvo afastado sem remuneração.</li>
+<li>O <b>pastor</b> que atua só na atividade religiosa é <b>contribuinte individual</b>, não facultativo.</li>
+<li>Quem exerce duas atividades é segurado obrigatório <b>em cada uma</b> (professor empregado + consultor = empregado e contribuinte individual).</li>
+<li><b>Filiação</b> do obrigatório é automática com o trabalho; a do facultativo ocorre com a <b>inscrição + 1º pagamento</b> e <b>não retroage</b>.</li>
+<li>O <b>aposentado</b> que volta a trabalhar é segurado obrigatório e contribui.</li></ul></div>`,
+q:[['O síndico de condomínio que recebe remuneração pela atividade é segurado obrigatório do RGPS na qualidade de empregado.','E','É contribuinte individual. Se não remunerado, pode ser facultativo.'],
+['O ministro de confissão religiosa é segurado obrigatório na qualidade de contribuinte individual.','C','Lei 8.213/1991, art. 11, V, c.'],
+['O servidor efetivo vinculado a regime próprio pode filiar-se ao RGPS como segurado facultativo, desde que contribua regularmente.','E','É vedada a filiação como facultativo de quem participa de regime próprio.'],
+['O trabalhador avulso presta serviços a diversas empresas, sem vínculo empregatício, com a intermediação obrigatória do sindicato ou do órgão gestor de mão de obra.','C','Art. 11, VI.'],
+['O recebimento de benefício de programa assistencial oficial descaracteriza a condição de segurado especial.','E','Não descaracteriza (art. 11, § 8º, IV, e § 9º).']]},
+
+{id:'prev-beneficios',s:'prev',temas:['Benefícios','Carência','Pensão por morte'],top:[12,13,14,15,16,17],t:'Quadro dos benefícios: carência, valor e regras-chave',min:25,h:`
+<p class="lead">Regras pela lei vigente na data de corte do edital 2022 (já com a EC 103/2019). Benefícios marcados com * têm novidades posteriores na seção Pós-edital.</p>
+<table class="tt"><tr><th>Benefício</th><th>Carência</th><th>Valor (RMI)</th><th>O que cai</th></tr>
+<tr><td><b>Aposentadoria programada</b> (regra permanente)</td><td>180</td><td>60% da média + 2% por ano acima de 20 (H) ou 15 (M) de contribuição</td><td>65 anos (H) / 62 (M). Tempo mínimo 20 anos (H) e 15 (M).</td></tr>
+<tr><td><b>Aposentadoria por incapacidade permanente</b></td><td>12</td><td>60% + 2%/ano; <b>100%</b> se acidente do trabalho, doença profissional ou do trabalho</td><td>Adicional de <b>25%</b> se precisar de ajuda permanente de outra pessoa, mesmo acima do teto. Cessa com o retorno voluntário ao trabalho.</td></tr>
+<tr><td><b>Aposentadoria especial</b></td><td>180</td><td>60% + 2%/ano</td><td>Exposição a agentes nocivos por 15, 20 ou 25 anos (idade mínima de 55, 58 ou 60 anos na regra permanente da EC 103). Prova pelo PPP.</td></tr>
+<tr><td><b>Auxílio por incapacidade temporária</b></td><td>12</td><td><b>91%</b> do salário de benefício, limitado à média dos 12 últimos salários de contribuição</td><td>Empregado: a empresa paga os 15 primeiros dias; o INSS, a partir do <b>16º</b>.</td></tr>
+<tr><td><b>Auxílio-acidente</b></td><td>Não tem</td><td><b>50%</b> do salário de benefício</td><td>Indenização por sequela que reduz a capacidade. Pode ser menor que o mínimo. Não acumula com aposentadoria. Só para empregado, doméstico, avulso e segurado especial.</td></tr>
+<tr><td><b>Salário-maternidade*</b></td><td>Não tem (empregada, doméstica, avulsa); <b>10</b> (contribuinte individual, facultativa, segurada especial)</td><td>Empregada: remuneração integral</td><td><b>120 dias</b>. Início até 28 dias antes do parto. Adoção ou guarda para adoção de criança até 12 anos: 120 dias, para um só adotante.</td></tr>
+<tr><td><b>Salário-família</b></td><td>Não tem</td><td>Cota por filho</td><td>Segurado de <b>baixa renda</b>, filho até <b>14 anos</b> ou inválido. Empregado, doméstico, avulso e aposentados.</td></tr>
+<tr><td><b>Pensão por morte</b></td><td>Não tem</td><td>Cota familiar de <b>50%</b> + <b>10%</b> por dependente, até 100%</td><td>Data de início: óbito, se pedida em até 180 dias (filhos menores de 16) ou 90 dias (demais); depois, a partir do pedido.</td></tr>
+<tr><td><b>Auxílio-reclusão</b></td><td><b>24</b></td><td>Calculado como a pensão, limitado a <b>1 salário mínimo</b></td><td>Só para dependentes do segurado de <b>baixa renda</b> recolhido em regime <b>fechado</b>.</td></tr></table>
+<h4>Carência dispensada (art. 26)</h4>
+<p>Pensão, salário-família, auxílio-acidente (<b>PSA</b>); serviço social e reabilitação profissional; auxílio por incapacidade e aposentadoria por incapacidade em caso de <b>acidente de qualquer natureza</b>, doença profissional ou do trabalho e doenças graves da lista; salário-maternidade da empregada, doméstica e avulsa.</p>
+<h4>Duração da pensão para cônjuge ou companheiro</h4>
+<ul><li>Menos de <b>18 contribuições</b> ou casamento/união com menos de <b>2 anos</b>: só <b>4 meses</b> (salvo morte por acidente ou doença do trabalho).</li>
+<li>Do contrário, conforme a idade do dependente na data do óbito: menos de 22 anos → 3 anos; 22 a 27 → 6; 28 a 30 → 10; 31 a 41 → 15; 42 a 44 → 20; <b>45 ou mais → vitalícia</b> (idades atualizadas por portaria em 2021).</li></ul>
+<div class="peg-box">⚠️ O <b>BPC/LOAS</b> não é benefício previdenciário: é assistencial, sem contribuição, de 1 salário mínimo, para idoso de 65 anos ou pessoa com deficiência com renda familiar por pessoa de até 1/4 do salário mínimo.</div>`,
+q:[['O auxílio-acidente independe de carência e corresponde a 50% do salário de benefício.','C','Lei 8.213/1991, arts. 26, I, e 86, § 1º.'],
+['O auxílio-reclusão é devido aos dependentes do segurado de baixa renda recolhido em regime fechado, exigida a carência de 24 contribuições mensais.','C','Art. 25, IV, e art. 80.'],
+['A aposentadoria por incapacidade permanente decorrente de acidente do trabalho corresponde a 60% do salário de benefício, acrescido de 2% por ano de contribuição que exceder vinte anos.','E','Nesse caso, o valor é de 100% da média (EC 103, art. 26, § 3º, II).'],
+['A pensão por morte será devida a partir do óbito quando requerida em até 90 dias depois deste, para os dependentes em geral.','C','Art. 74, I.'],
+['O salário-família é devido ao segurado de baixa renda por filho de até 16 anos de idade.','E','Até 14 anos ou inválido de qualquer idade.']]},
+
+{id:'prev-custeio',s:'prev',temas:['Custeio','Salário de contribuição','Arrecadação'],top:[4,5,6,7,8],t:'Quadro do custeio: quem paga quanto e quando',min:20,h:`
+<h4>Contribuição dos segurados</h4>
+<table class="tt"><tr><th>Segurado</th><th>Alíquota</th></tr>
+<tr><td><b>Empregado, doméstico e avulso</b></td><td><b>Progressiva</b> por faixas (EC 103, art. 28): 7,5%, 9%, 12% e 14%, aplicadas como no imposto de renda, até o teto.</td></tr>
+<tr><td><b>Contribuinte individual e facultativo</b></td><td><b>20%</b> do salário de contribuição. Plano simplificado: <b>11%</b> sobre o salário mínimo (sem aposentadoria por tempo de contribuição). <b>5%</b> para MEI e facultativo de baixa renda (dona de casa de família de baixa renda inscrita no CadÚnico).</td></tr>
+<tr><td><b>Contribuinte individual que presta serviço a empresa</b></td><td>11% descontados pela empresa, que é obrigada a reter e recolher.</td></tr>
+<tr><td><b>Segurado especial</b></td><td>1,2% da receita bruta da comercialização + 0,1% (RAT). Pode contribuir também como facultativo.</td></tr></table>
+<h4>Contribuição das empresas</h4>
+<table class="tt"><tr><td><b>Folha de empregados e avulsos</b></td><td><b>20%</b> + RAT de <b>1%, 2% ou 3%</b> conforme o risco (pode ser ajustado pelo FAP).</td></tr>
+<tr><td><b>Remuneração de contribuintes individuais</b></td><td><b>20%</b>.</td></tr>
+<tr><td><b>Instituições financeiras</b></td><td>Adicional de 2,5% sobre a folha.</td></tr>
+<tr><td><b>Empregador doméstico</b></td><td><b>8%</b> + 0,8% (seguro de acidente) sobre o salário do doméstico.</td></tr>
+<tr><td><b>Clube de futebol profissional</b></td><td><b>5% da receita bruta</b> dos espetáculos e de patrocínio, publicidade e transmissão, no lugar da contribuição sobre a folha.</td></tr>
+<tr><td><b>Produtor rural pessoa física</b></td><td>1,2% + 0,1% sobre a receita da comercialização.</td></tr></table>
+<h4>Outras receitas (art. 27 da Lei 8.212)</h4>
+<p>Multas, atualização monetária e juros; receitas de serviços prestados a terceiros; 50% dos bens apreendidos do tráfico; 40% dos leilões de bens da Receita; 50% do prêmio do DPVAT destinado ao SUS; receita dos <b>concursos de prognósticos</b> (loterias).</p>
+<h4>Salário de contribuição: o que entra e o que não entra</h4>
+<table class="tt"><tr><th>Integra</th><th>Não integra</th></tr>
+<tr><td>Salário, horas extras, adicionais, gorjetas, comissões, <b>13º salário</b> (separado), <b>salário-maternidade</b>, férias gozadas.</td><td>Benefícios previdenciários (exceto salário-maternidade), <b>férias indenizadas</b> e seu terço, <b>vale-transporte</b> na forma da lei, ajuda de custo por mudança, PLR paga conforme a lei, diárias, previdência complementar extensiva a todos.</td></tr></table>
+<ul><li><b>Limite mínimo:</b> salário mínimo (ou piso da categoria). <b>Máximo:</b> o teto do RGPS, reajustado junto com os benefícios.</li>
+<li>O 13º integra o salário de contribuição, mas <b>não</b> entra no cálculo do salário de benefício.</li>
+<li>Se a remuneração mensal ficar abaixo do mínimo, o segurado pode <b>complementar</b> a contribuição (EC 103).</li></ul>
+<h4>Arrecadação e prazos</h4>
+<ul><li>A <b>Receita Federal</b> arrecada, fiscaliza e cobra as contribuições (Lei 11.457/2007). O INSS concede e paga benefícios.</li>
+<li>Empresa: recolhe até o dia <b>20</b> do mês seguinte (antecipa se não for dia útil).</li>
+<li>Contribuinte individual e facultativo: até o dia <b>15</b> do mês seguinte (prorroga se não for dia útil).</li>
+<li>Doméstico: até o dia 7 do mês seguinte, no DAE (Simples Doméstico).</li>
+<li>Contribuição descontada e não repassada é <b>apropriação indébita previdenciária</b> (CP, art. 168-A).</li></ul>`,
+q:[['As férias indenizadas e o respectivo adicional de um terço não integram o salário de contribuição.','C','Lei 8.212/1991, art. 28, § 9º, d.'],
+['O salário-maternidade é o único benefício previdenciário que integra o salário de contribuição.','C','Art. 28, § 2º e § 9º, a.'],
+['A associação desportiva que mantém equipe de futebol profissional contribui sobre a receita bruta dos espetáculos, em substituição à contribuição sobre a folha de salários.','C','Art. 22, § 6º.'],
+['Compete ao INSS arrecadar e fiscalizar as contribuições sociais incidentes sobre a folha de salários.','E','Desde a Lei 11.457/2007, a competência é da Receita Federal.'],
+['O contribuinte individual que trabalha por conta própria recolhe sua contribuição até o dia 15 do mês seguinte ao da competência.','C','Art. 30, II.']]},
+
+{id:'prev-ec103',s:'prev',temas:['EC 103/2019'],top:22,t:'EC 103/2019: as regras de transição lado a lado',min:20,h:`
+<p class="lead">Valem para quem já era filiado ao RGPS em <b>13/11/2019</b>. Quem se filiou depois só tem a regra permanente (65/62 anos).</p>
+<table class="tt"><tr><th>Regra</th><th>Requisitos (mulher / homem)</th><th>Valor</th></tr>
+<tr><td><b>Art. 15 — Pontos</b></td><td>30 / 35 anos de contribuição + pontos (idade + tempo): <b>86 / 96</b> em 2019, subindo <b>1 ponto por ano</b> até <b>100 / 105</b>.</td><td>60% + 2%/ano acima de 15 (M) / 20 (H)</td></tr>
+<tr><td><b>Art. 16 — Idade mínima progressiva</b></td><td>30 / 35 anos de contribuição + idade de <b>56 / 61</b> em 2019, subindo <b>6 meses por ano</b> até <b>62 / 65</b>.</td><td>60% + 2%/ano</td></tr>
+<tr><td><b>Art. 17 — Pedágio de 50%</b></td><td>Só para quem, em 13/11/2019, tinha <b>mais de 28 / 33 anos</b> de contribuição (faltavam menos de 2 anos). Cumpre 30 / 35 + pedágio de 50% do que faltava. <b>Sem idade mínima.</b></td><td>Média × <b>fator previdenciário</b></td></tr>
+<tr><td><b>Art. 18 — Idade (antiga aposentadoria por idade)</b></td><td><b>60 / 65</b> anos (a idade da mulher sobe 6 meses por ano até 62) + <b>15 anos</b> de contribuição.</td><td>60% + 2%/ano acima de 15 (M) / 20 (H)</td></tr>
+<tr><td><b>Art. 20 — Pedágio de 100%</b></td><td>Idade de <b>57 / 60</b> + 30 / 35 anos de contribuição + pedágio de <b>100%</b> do tempo que faltava em 13/11/2019.</td><td><b>100%</b> da média</td></tr></table>
+<h4>Cálculo (art. 26)</h4>
+<ul><li>Salário de benefício = média de <b>100%</b> dos salários de contribuição desde julho de 1994 (acabou o descarte dos 20% menores).</li>
+<li>Regra geral: 60% + 2% por ano acima de 20 anos (homem) ou 15 anos (mulher).</li>
+<li>100% da média: pedágio de 100% (art. 20) e incapacidade permanente por acidente do trabalho ou doença profissional.</li></ul>
+<h4>Professor (educação infantil, ensino fundamental e médio)</h4>
+<p>Regra permanente: 57 (M) / 60 (H) anos e 25 anos de efetivo exercício no magistério. Nas transições, idade e tempo reduzidos em 5 anos.</p>
+<h4>Pensão e acumulação (arts. 23 e 24)</h4>
+<ul><li>Pensão: cota familiar de 50% + 10% por dependente; 100% se houver dependente inválido ou com deficiência grave (até o teto).</li>
+<li>Acumulação de pensão com aposentadoria: recebe o maior benefício integral e uma <b>parte</b> do outro, por faixas (80% até 1 salário mínimo, 60% de 1 a 2, 40% de 2 a 3, 20% de 3 a 4 e 10% acima de 4).</li></ul>
+<div class="dica">💡 Macete: pontos sobem <b>1 por ano</b>; idade progressiva sobe <b>meio ano por ano</b>; pedágio de 50% não tem idade; pedágio de 100% tem idade (57/60) e paga 100%.</div>`,
+q:[['A regra de transição do pedágio de 50% exige idade mínima de 57 anos, se mulher, e 60 anos, se homem.','E','Idade mínima é exigida no pedágio de 100% (art. 20). O de 50% (art. 17) não exige idade.'],
+['Na regra de transição por pontos, a pontuação exigida aumenta um ponto a cada ano até alcançar 100 pontos para a mulher e 105 para o homem.','C','EC 103/2019, art. 15.'],
+['Na regra de transição do pedágio de 100%, o valor da aposentadoria corresponde a 100% da média dos salários de contribuição.','C','Art. 20, § 2º, II.'],
+['Após a EC 103/2019, o salário de benefício passou a corresponder à média dos 80% maiores salários de contribuição.','E','Passou a ser a média de 100% dos salários desde julho de 1994 (art. 26).']]},
+/* ===== LÍNGUA PORTUGUESA ===== */
+{id:'port-interp',s:'port',temas:['Interpretação'],top:0,t:'Interpretação de texto no estilo Cebraspe',min:15,h:`
+<p class="lead">Na Cebraspe, quase todo item de interpretação pergunta uma coisa só: <b>o texto autoriza essa afirmação?</b> Não é sua opinião nem o que é verdade no mundo. É o que está no texto.</p>
+<h4>As três armadilhas</h4>
+<table class="tt"><tr><th>Armadilha</th><th>O que o item faz</th><th>Exemplo</th></tr>
+<tr><td><b>Extrapolação</b></td><td>Vai além do texto e acrescenta algo que ele não disse.</td><td>O texto diz que o desemprego subiu; o item diz que subiu <i>por causa</i> da crise.</td></tr>
+<tr><td><b>Redução</b></td><td>Diz que o texto trata <i>apenas</i> de uma parte.</td><td>“O texto se limita a criticar…”, quando ele também elogia.</td></tr>
+<tr><td><b>Contradição</b></td><td>Afirma o oposto do texto, às vezes com uma palavra trocada.</td><td>Troca “mais rápido” por “mais lento”.</td></tr></table>
+<h4>Palavras que costumam tornar o item errado</h4>
+<p><span class="peg">sempre, nunca, somente, apenas, exclusivamente, todos, nenhum, necessariamente, única</span>. Elas generalizam. Se o texto disse “muitos” ou “em geral”, o item com “todos” está errado.</p>
+<h4>Os verbos do comando</h4>
+<ul><li><b>“Depreende-se”, “infere-se”, “conclui-se”:</b> pode ir um pouco além do que está escrito, mas só com base segura no texto.</li>
+<li><b>“O autor afirma”, “segundo o texto”:</b> precisa estar escrito, ainda que com outras palavras.</li>
+<li><b>“Sugere”, “dá a entender”:</b> aceita leitura nas entrelinhas, mas ela tem de ser a mais natural.</li></ul>
+<h4>Método em 4 passos</h4>
+<ol><li>Leia o <b>item primeiro</b> e veja qual trecho ele cita (as linhas costumam vir indicadas).</li>
+<li>Volte ao trecho e leia <b>a frase antes e a frase depois</b>.</li>
+<li>Compare palavra por palavra: quem faz, o quê, quanto, quando, por quê.</li>
+<li>Na dúvida entre “o texto quase diz isso” e “o texto diz isso”, fique com <b>Errado</b> ou deixe em branco.</li></ol>
+<div class="dica">💡 <b>Tese</b> é a opinião central do autor; <b>argumento</b> é o que ele usa para sustentá-la. Item comum: “o argumento X sustenta a tese Y”. Confira se o texto liga as duas coisas.</div>`,
+q:[['Se o texto afirma que “parte dos aposentados continua trabalhando”, é correto inferir que a maioria dos aposentados continua trabalhando.','E','“Parte” não autoriza concluir “a maioria”. Generalização indevida: extrapolação.'],
+['Em itens de compreensão, o candidato deve julgar se a afirmação é autorizada pelo texto, e não se ela é verdadeira no mundo real.','C','Esse é o critério da banca: o texto é a única referência.'],
+['Palavras como “somente” e “exclusivamente” em um item de interpretação costumam restringir o alcance do texto e, por isso, merecem atenção redobrada.','C','Termos absolutos são a pegadinha mais comum da banca.'],
+['A tese de um texto argumentativo é o dado estatístico que o autor apresenta para convencer o leitor.','E','O dado é argumento (prova). A tese é a opinião defendida.']]},
+
+{id:'port-tipo',s:'port',temas:['Tipologia'],top:1,t:'Tipos e gêneros textuais',min:8,h:`
+<p class="lead"><b>Tipo</b> é o modo de organizar o texto (são poucos). <b>Gênero</b> é o texto concreto do dia a dia (são infinitos).</p>
+<table class="tt"><tr><th>Tipo</th><th>Marca principal</th><th>Gêneros comuns</th></tr>
+<tr><td><b>Narrativo</b></td><td>Fatos em sequência no tempo, personagens, verbos no passado.</td><td>Conto, crônica, notícia, relato.</td></tr>
+<tr><td><b>Descritivo</b></td><td>Retrato de algo parado no tempo, adjetivos, verbos de estado.</td><td>Laudo, anúncio, retrato.</td></tr>
+<tr><td><b>Dissertativo-argumentativo</b></td><td>Defende uma tese com argumentos.</td><td>Artigo de opinião, editorial, resenha crítica.</td></tr>
+<tr><td><b>Dissertativo-expositivo</b></td><td>Explica um tema sem tomar partido.</td><td>Verbete, texto didático, reportagem informativa.</td></tr>
+<tr><td><b>Injuntivo (instrucional)</b></td><td>Orienta o leitor, verbos no imperativo.</td><td>Manual, receita, bula, edital.</td></tr></table>
+<div class="peg-box">⚠️ Um texto pode misturar tipos. A banca pergunta o <b>predominante</b>. Uma notícia é narrativa, mesmo com trechos descritivos. Um artigo de opinião é argumentativo, mesmo que conte um caso no começo.</div>
+<div class="dica">💡 Na prova do INSS os textos costumam ser dissertativos (expositivos ou argumentativos) sobre envelhecimento, trabalho e previdência.</div>`,
+q:[['Texto que apresenta a opinião do autor sobre a reforma da previdência e a defende com dados e exemplos classifica-se como predominantemente dissertativo-argumentativo.','C','Tese mais argumentos = dissertativo-argumentativo.'],
+['A presença de um trecho narrativo em um artigo de opinião faz com que ele deixe de ser predominantemente argumentativo.','E','A banca cobra o tipo predominante; a narração pode servir de argumento.'],
+['Bulas de remédio e manuais de instrução são gêneros em que predomina o tipo injuntivo.','C','Orientam o leitor a fazer algo, muitas vezes no imperativo.']]},
+
+{id:'port-orto',s:'port',temas:['Ortografia'],top:2,t:'Ortografia, acentuação e hífen',min:15,h:`
+<h4>Acentuação: as regras que caem</h4>
+<table class="tt"><tr><th>Palavra</th><th>Regra</th><th>Exemplos</th></tr>
+<tr><td><b>Proparoxítona</b></td><td>Todas são acentuadas.</td><td><b>pú</b>blico, <b>cál</b>culo, <b>mé</b>dico, <b>ín</b>dice, <b>úl</b>timo.</td></tr>
+<tr><td><b>Paroxítona</b></td><td>Acentua as terminadas em <b>ditongo</b> (com ou sem s), <b>l, n, r, x, ps, ã(s), ão(s), i(s), us, um, uns</b>. As terminadas em a, e, o, em, ens <b>não</b> levam acento.</td><td>benefício, previdência, fácil, hífen, caráter, tórax, bíceps, órfã, júri, vírus, álbum. Sem acento: contrato, item, itens, hifens.</td></tr>
+<tr><td><b>Oxítona</b></td><td>Acentua as terminadas em <b>a(s), e(s), o(s), em, ens</b>.</td><td>será, você, após, também, parabéns.</td></tr>
+<tr><td><b>Monossílabo tônico</b></td><td>Terminados em a(s), e(s), o(s).</td><td>já, pé, nó, três.</td></tr>
+<tr><td><b>Hiato i/u</b></td><td>Acentua i ou u tônico sozinho na sílaba (ou com s).</td><td>saída, saúde, país, baú. Sem acento: ra-iz, ju-iz (seguido de z), rain-ha (nh).</td></tr></table>
+<div class="peg-box">⚠️ <b>Por que “benefício” e “previdência” têm acento?</b> São paroxítonas terminadas em ditongo (ci-o, ci-a). A banca adora pedir a justificativa do acento: “acentuam-se pela mesma regra”.</div>
+<h4>O que o Acordo de 1990 mudou</h4>
+<ul><li>Sem acento nos ditongos abertos <b>éi, ói</b> das paroxítonas: ideia, assembleia, heroico, jiboia. (Oxítonas mantêm: herói, papéis, anéis.)</li>
+<li>Sem acento em <b>êe, ôo</b>: creem, leem, veem, voo, enjoo.</li>
+<li>Sem trema: frequência, consequência.</li>
+<li>Acento diferencial que <b>continua</b>: pôr (verbo) × por; pôde (passado) × pode; têm/vêm (plural) × tem/vem. Caiu: pára, pêlo, pólo.</li></ul>
+<h4>Hífen (o básico)</h4>
+<ul><li>Prefixo terminado na <b>mesma vogal</b> que inicia a palavra: micro-ondas, anti-inflamatório. Vogais diferentes: autoescola, infraestrutura.</li>
+<li>Prefixo + <b>h</b>: anti-higiênico, super-homem.</li>
+<li>Prefixo terminado em vogal + <b>r ou s</b>: dobra a letra, sem hífen: antirrugas, contrassenso.</li>
+<li>Sempre com hífen: <b>ex-, vice-, pós-, pré-, pró-</b> (tônicos): ex-diretor, vice-presidente, pós-graduação.</li></ul>
+<h4>Pares que confundem</h4>
+<table class="tt"><tr><td><b>mal</b> × <b>mau</b></td><td>mal opõe-se a bem; mau opõe-se a bom.</td></tr>
+<tr><td><b>há</b> × <b>a</b></td><td>há = tempo passado (há dois anos); a = futuro ou distância (daqui a dois anos).</td></tr>
+<tr><td><b>por que / porque / por quê / porquê</b></td><td>pergunta ou “pelo qual” = por que; resposta = porque; final de frase = por quê; substantivo = o porquê.</td></tr>
+<tr><td><b>senão</b> × <b>se não</b></td><td>senão = caso contrário, mas sim; se não = caso não.</td></tr>
+<tr><td><b>onde</b> × <b>aonde</b></td><td>onde = lugar em que se está; aonde = para onde (verbos de movimento).</td></tr></table>`,
+q:[['As palavras “benefício” e “previdência” são acentuadas por serem paroxítonas terminadas em ditongo.','C','Be-ne-fí-cio e pre-vi-dên-cia: paroxítonas terminadas em ditongo crescente.'],
+['Após o Acordo Ortográfico de 1990, a palavra “ideia” deixou de ser acentuada, ao passo que “herói” manteve o acento.','C','Perdem o acento os ditongos abertos éi/ói das paroxítonas; as oxítonas mantêm.'],
+['Em “Ele pode sair agora, mas ontem não pôde”, o acento em “pôde” é diferencial e obrigatório.','C','Pôde (pretérito perfeito) × pode (presente): acento diferencial mantido.'],
+['A grafia “anti-inflamatório” está correta porque o prefixo termina com a mesma vogal que inicia a palavra seguinte.','C','Vogais iguais: usa-se hífen.'],
+['Na frase “Daqui há dois anos o servidor se aposentará”, a forma “há” está correta, pois indica tempo.','E','Tempo futuro usa “a”: daqui a dois anos. “Há” indica tempo passado.']]},
+
+{id:'port-coesao',s:'port',temas:['Coesão'],top:3,t:'Coesão referencial: a quem o pronome se refere?',min:12,h:`
+<p class="lead">Item típico: “O pronome <i>ele</i> (linha 5) retoma <i>o segurado</i>”. Você precisa achar o <b>referente</b> de pronomes e expressões.</p>
+<h4>Como resolver</h4>
+<ol><li>Leia a frase com o pronome e pergunte: “ele quem?”, “isso o quê?”.</li>
+<li>Substitua o pronome pelo referente proposto. Se a frase continua com sentido e com concordância certa (gênero e número), o item está certo.</li>
+<li>Desconfie quando há <b>dois candidatos</b> do mesmo gênero e número: a banca escolhe o errado.</li></ol>
+<h4>Ferramentas de coesão</h4>
+<table class="tt"><tr><th>Recurso</th><th>Exemplo</th></tr>
+<tr><td>Pronome pessoal e oblíquo (ele, o, a, lhe)</td><td>O INSS analisou o pedido e <b>o</b> deferiu. (o = o pedido)</td></tr>
+<tr><td>Pronome relativo (que, o qual, cujo, onde)</td><td>A lei <b>que</b> criou o benefício… (que = a lei)</td></tr>
+<tr><td>Demonstrativo (este, esse, aquele, isso)</td><td>Reformas e cortes: <b>estes</b> preocupam mais que <b>aquelas</b>. (estes = cortes, o mais perto; aquelas = reformas, o mais longe)</td></tr>
+<tr><td>Sinônimo ou hiperônimo</td><td>O <b>auxílio-reclusão</b> foi pago. <b>O benefício</b> é devido aos dependentes.</td></tr>
+<tr><td>Elipse (omissão)</td><td>Os segurados chegaram cedo e Ø aguardaram a perícia.</td></tr></table>
+<h4>Este × esse</h4>
+<ul><li><b>Este/isto:</b> o que <b>ainda vai</b> ser dito (catáfora) ou o mais próximo. “Meu pedido é <b>este</b>: revisem o cálculo.”</li>
+<li><b>Esse/isso:</b> o que <b>já foi</b> dito (anáfora). “Revisem o cálculo. <b>Esse</b> é meu pedido.”</li></ul>
+<h4>Cujo</h4>
+<p>Indica posse e concorda com o <b>possuído</b>: “o segurado <b>cuja</b> pensão foi suspensa”. Nunca leva artigo depois: <span class="peg">cujo o</span> está errado.</p>`,
+q:[['Em “O servidor recebeu o requerimento e analisou-o no mesmo dia”, o pronome “o” retoma “o servidor”.','E','Quem é analisado é o requerimento. O pronome “o” retoma “o requerimento”.'],
+['Em “Meu conselho é este: estude a lei seca todos os dias”, o pronome “este” anuncia uma informação que ainda será apresentada.','C','“Este” com valor catafórico, retomando o que vem depois dos dois-pontos.'],
+['A frase “A segurada cuja a filha nasceu prematura pediu prorrogação” está gramaticalmente correta.','E','Após “cujo/cuja” não se usa artigo: “cuja filha”.'],
+['Na frase “Os técnicos e as analistas reuniram-se; estas votaram contra, aqueles a favor”, “estas” refere-se às analistas.','C','“Estas” retoma o termo mais próximo (as analistas) e concorda em gênero.']]},
+
+{id:'port-conect',s:'port',temas:['Conectores'],top:3,t:'Conectores: o sentido que cada um dá',min:12,h:`
+<p class="lead">O item mais comum: “A substituição de <i>X</i> por <i>Y</i> preservaria o sentido do texto”. Basta saber o <b>valor</b> de cada conector.</p>
+<table class="tt"><tr><th>Valor</th><th>Conectores</th></tr>
+<tr><td><b>Adversidade</b> (oposição)</td><td>mas, porém, contudo, todavia, entretanto, no entanto, não obstante</td></tr>
+<tr><td><b>Concessão</b> (fato contrário que não impede)</td><td>embora, ainda que, mesmo que, conquanto, apesar de, se bem que, posto que*</td></tr>
+<tr><td><b>Causa</b></td><td>porque, pois (antes do verbo), visto que, uma vez que, já que, como (no início)</td></tr>
+<tr><td><b>Conclusão</b></td><td>logo, portanto, por isso, assim, pois (depois do verbo, entre vírgulas), por conseguinte</td></tr>
+<tr><td><b>Consequência</b></td><td>tão… que, tanto… que, de modo que, de forma que</td></tr>
+<tr><td><b>Condição</b></td><td>se, caso, desde que, contanto que, a menos que, salvo se</td></tr>
+<tr><td><b>Finalidade</b></td><td>para que, a fim de que</td></tr>
+<tr><td><b>Proporção</b></td><td>à medida que, à proporção que, quanto mais… mais</td></tr>
+<tr><td><b>Tempo</b></td><td>quando, enquanto, assim que, logo que, desde que (= a partir de quando)</td></tr>
+<tr><td><b>Conformidade</b></td><td>conforme, segundo, consoante, como (= conforme)</td></tr>
+<tr><td><b>Adição</b></td><td>e, nem, não só… mas também, além disso</td></tr>
+<tr><td><b>Alternância</b></td><td>ou… ou, ora… ora, quer… quer</td></tr></table>
+<div class="peg-box">⚠️ <b>Pegadinhas clássicas:</b>
+<ul><li><b>“Posto que”</b> é concessivo (= embora), não causal.</li>
+<li><b>“Desde que”</b> pode ser condição (desde que pague) ou tempo (desde que chegou).</li>
+<li><b>“Pois”</b> antes do verbo explica (causa); deslocado depois do verbo conclui. “Estudou; passará, <b>pois</b>, na prova.”</li>
+<li><b>“À medida que”</b> é proporção; <b>“na medida em que”</b> é causa. “À medida em que” não existe.</li>
+<li><b>Adversativa × concessiva:</b> o sentido de oposição se mantém, mas a estrutura muda. “Estudou, <b>mas</b> não passou” = “<b>Embora</b> tenha estudado, não passou” (o verbo vai para o subjuntivo).</li></ul></div>
+<div class="dica">💡 Para julgar uma troca, confira duas coisas: o <b>sentido</b> é o mesmo? E a <b>gramática</b> continua certa (modo verbal, pontuação)? Se uma falhar, o item está errado.</div>`,
+q:[['Na frase “O segurado não compareceu à perícia, porém justificou a ausência”, a substituição de “porém” por “todavia” preservaria o sentido e a correção gramatical.','C','Ambos são adversativos.'],
+['A conjunção “posto que” tem valor causal, equivalendo a “uma vez que”.','E','“Posto que” é concessiva, equivale a “embora”.'],
+['Em “Embora o pedido estivesse completo, a análise demorou”, a troca de “Embora” por “Mas” manteria a correção gramatical do período sem outras alterações.','E','“Mas” não pode iniciar a oração subordinada com verbo no subjuntivo; seria preciso reestruturar o período.'],
+['A expressão “à medida que” estabelece relação de proporção entre as orações.','C','“À medida que” = proporção. “Na medida em que” = causa.'],
+['Em “Ele cumpriu a carência; tem, pois, direito ao benefício”, a conjunção “pois” tem valor conclusivo.','C','“Pois” posposto ao verbo e entre vírgulas é conclusivo (= portanto).']]},
+
+{id:'port-classes',s:'port',temas:['Classes de palavras'],top:4,t:'Classes de palavras, “que” e “se”, coordenação e subordinação',min:15,h:`
+<h4>As classes que mais caem</h4>
+<table class="tt"><tr><td><b>Substantivo</b></td><td>nomeia: segurado, direito, aposentadoria.</td></tr>
+<tr><td><b>Adjetivo</b></td><td>caracteriza o substantivo: benefício <b>mensal</b>.</td></tr>
+<tr><td><b>Advérbio</b></td><td>modifica verbo, adjetivo ou outro advérbio; é invariável: <b>muito</b> cedo, chegou <b>tarde</b>.</td></tr>
+<tr><td><b>Pronome</b></td><td>substitui ou acompanha o nome: ele, seu, este, que (relativo).</td></tr>
+<tr><td><b>Preposição</b></td><td>liga termos: a, de, em, por, para, com, sem, sobre.</td></tr>
+<tr><td><b>Conjunção</b></td><td>liga orações: mas, porque, embora, que (integrante).</td></tr></table>
+<h4>As funções do “que”</h4>
+<ul><li><b>Pronome relativo:</b> troca por “o qual/a qual”. “A lei <b>que</b> (a qual) mudou…”. Inicia oração adjetiva.</li>
+<li><b>Conjunção integrante:</b> troca a oração por “isso”. “Sabe <b>que</b> perdeu o prazo” → sabe isso. Inicia oração substantiva.</li>
+<li><b>Conjunção causal/explicativa:</b> = porque. “Corra, <b>que</b> o prazo acaba.”</li>
+<li><b>Conjunção comparativa:</b> “mais alto <b>(do) que</b> o teto”.</li>
+<li><b>Conjunção consecutiva:</b> “tão alto <b>que</b>…”.</li></ul>
+<h4>As funções do “se”</h4>
+<ul><li><b>Partícula apassivadora</b> (verbo transitivo direto): “Vende<b>m-se</b> casas” = casas são vendidas. O verbo <b>concorda</b> com o sujeito.</li>
+<li><b>Índice de indeterminação do sujeito</b> (verbo intransitivo, transitivo indireto ou de ligação): “Precisa-<b>se</b> de técnicos”. Verbo fica no <b>singular</b>.</li>
+<li><b>Pronome reflexivo:</b> “Ele se feriu” (a si mesmo).</li>
+<li><b>Conjunção condicional:</b> “<b>Se</b> cumprir a carência…”. <b>Integrante:</b> “Perguntou <b>se</b> havia vaga”.</li></ul>
+<h4>Coordenação × subordinação</h4>
+<p><b>Coordenadas</b> são independentes na estrutura (aditivas, adversativas, alternativas, conclusivas, explicativas). <b>Subordinadas</b> dependem da principal e exercem uma função nela:</p>
+<ul><li><b>Substantivas:</b> funcionam como substantivo (sujeito, objeto). “É necessário <b>que você estude</b>.”</li>
+<li><b>Adjetivas:</b> funcionam como adjetivo, começam por relativo. <b>Restritiva</b> sem vírgula (limita), <b>explicativa</b> entre vírgulas (generaliza).</li>
+<li><b>Adverbiais:</b> causa, concessão, condição, tempo, finalidade, consequência, proporção, conformidade, comparação.</li></ul>`,
+q:[['Em “Analisaram-se os requerimentos”, o “se” é partícula apassivadora, e o verbo concorda com “os requerimentos”.','C','Verbo transitivo direto + se = voz passiva sintética; o sujeito é “os requerimentos”.'],
+['A frase “Precisam-se de técnicos qualificados” está de acordo com a norma-padrão.','E','“Precisar de” é transitivo indireto; o “se” indetermina o sujeito, e o verbo fica no singular: “Precisa-se de técnicos”.'],
+['Em “O servidor afirmou que o sistema estava fora do ar”, o “que” é pronome relativo.','E','É conjunção integrante: a oração pode ser trocada por “isso” (afirmou isso).'],
+['Advérbios são palavras invariáveis, razão pela qual “Elas estavam meio cansadas” está correta.','C','“Meio” = um pouco, advérbio, não varia.']]},
+
+{id:'port-pont',s:'port',temas:['Pontuação'],top:7,t:'Pontuação: a vírgula que a Cebraspe cobra',min:15,h:`
+<h4>Regra de ouro</h4>
+<p class="lead">A ordem direta é <b>sujeito + verbo + complementos + adjuntos</b>. <span class="peg">Não se separa por vírgula</span> sujeito do verbo, nem verbo do complemento, mesmo que o sujeito seja longo.</p>
+<p class="ex">❌ “Os segurados que não compareceram à perícia, terão o benefício suspenso.”<br>✅ “Os segurados que não compareceram à perícia terão o benefício suspenso.”</p>
+<h4>Quando a vírgula é obrigatória</h4>
+<ul><li><b>Aposto explicativo:</b> “O INSS, autarquia federal, paga os benefícios.”</li>
+<li><b>Vocativo:</b> “Senhor Diretor, informo que…”</li>
+<li><b>Oração adjetiva explicativa:</b> “Os idosos, que são vulneráveis, têm prioridade.” (todos os idosos)</li>
+<li><b>Expressões explicativas:</b> isto é, ou seja, por exemplo, aliás.</li>
+<li><b>Conjunções deslocadas:</b> “O pedido, porém, foi negado.” (vírgula antes e depois)</li>
+<li><b>Termo ou oração deslocados</b> com mais de três palavras, ou oração adverbial antes da principal: “Quando o prazo acabar, o pedido será arquivado.”</li>
+<li><b>Elipse do verbo:</b> “Uns pediram aposentadoria; outros, pensão.”</li></ul>
+<h4>Quando a vírgula é facultativa</h4>
+<ul><li><b>Adjunto adverbial curto</b> deslocado: “Ontem(,) o sistema caiu.” A banca diz que retirar a vírgula <b>mantém a correção</b>.</li>
+<li>Oração adverbial depois da principal, em geral.</li></ul>
+<h4>Restritiva × explicativa: muda o sentido</h4>
+<p class="ex">“Os segurados <b>que contribuíram</b> receberão.” → só os que contribuíram.<br>“Os segurados, <b>que contribuíram</b>, receberão.” → todos contribuíram e todos receberão.</p>
+<div class="peg-box">⚠️ Item clássico: “a inserção de vírgula após <i>segurados</i> manteria o sentido”. Errado: transforma restritiva em explicativa.</div>
+<h4>Vírgula antes de “e”</h4>
+<p>Em regra não se usa. Usa-se quando os <b>sujeitos são diferentes</b> (“O técnico analisou o pedido, e o chefe aprovou”), quando o “e” tem valor adversativo (“Estudou muito, e não passou”) ou quando se repete (polissíndeto).</p>
+<h4>Outros sinais</h4>
+<ul><li><b>Ponto e vírgula:</b> separa orações coordenadas longas ou itens de enumeração; pode substituir a vírgula antes de conjunção adversativa deslocada.</li>
+<li><b>Dois-pontos:</b> anunciam explicação, enumeração, citação ou consequência.</li>
+<li><b>Travessão duplo</b> e <b>parênteses</b>: podem substituir o par de vírgulas de um aposto ou de uma intercalação, mantendo a correção.</li></ul>`,
+q:[['No período “Os servidores que trabalham no atendimento, recebem treinamento anual”, a vírgula após “atendimento” está correta, pois separa o sujeito longo do verbo.','E','Nunca se separa o sujeito do verbo por vírgula, por mais longo que seja.'],
+['Em “Os idosos que vivem sozinhos precisam de atenção”, a inserção de vírgulas isolando “que vivem sozinhos” alteraria o sentido original do período.','C','A oração passaria de restritiva (só esses idosos) a explicativa (todos os idosos vivem sozinhos).'],
+['Em “Ontem, o sistema ficou fora do ar”, a supressão da vírgula prejudicaria a correção gramatical do texto.','E','Adjunto adverbial curto deslocado: vírgula facultativa.'],
+['No trecho “O INSS, autarquia federal, foi criado em 1990”, as vírgulas poderiam ser substituídas por travessões sem prejuízo da correção.','C','O aposto explicativo pode ser isolado por vírgulas, travessões ou parênteses.'],
+['Na frase “O técnico conferiu os documentos, e o perito avaliou a incapacidade”, a vírgula antes de “e” é justificada pela presença de sujeitos diferentes.','C','Orações coordenadas com sujeitos distintos admitem vírgula antes de “e”.']]},
+
+{id:'port-conc',s:'port',temas:['Concordância'],top:8,t:'Concordância verbal e nominal',min:15,h:`
+<h4>O segredo: ache o sujeito</h4>
+<p class="lead">Pergunte ao verbo “quem?” ou “o quê?”. O sujeito pode estar <b>depois do verbo</b> ou longe dele. É aí que a banca pega.</p>
+<p class="ex">“<b>Foram</b> analisados os <b>pedidos</b>.” “<b>Falta</b>m dois <b>documentos</b>.” “<b>Existem</b> <b>falhas</b> no sistema.”</p>
+<h4>Casos especiais que caem</h4>
+<table class="tt"><tr><th>Caso</th><th>Regra</th></tr>
+<tr><td><b>Haver</b> = existir ou tempo passado</td><td>Impessoal, sempre no singular: “<b>Havia</b> muitos pedidos”, “<b>Deve haver</b> erros”. Já <b>existir</b> concorda: “<b>Existiam</b> muitos pedidos”.</td></tr>
+<tr><td><b>Fazer</b> (tempo)</td><td>Singular: “<b>Faz</b> dez anos que contribuo”.</td></tr>
+<tr><td><b>Voz passiva sintética</b> (VTD + se)</td><td>Concorda: “<b>Publicaram-se</b> os editais”.</td></tr>
+<tr><td><b>Índice de indeterminação</b> (VTI + se)</td><td>Singular: “<b>Trata-se</b> de casos graves”, “<b>Precisa-se</b> de técnicos”.</td></tr>
+<tr><td><b>Pronome relativo “que”</b></td><td>O verbo concorda com o antecedente: “Fui <b>eu que paguei</b>”, “os segurados <b>que contribuíram</b>”.</td></tr>
+<tr><td><b>“Quem”</b></td><td>Verbo na 3ª pessoa do singular (ou concorda com o antecedente): “Fui eu <b>quem pagou</b>”.</td></tr>
+<tr><td><b>Expressão partitiva</b> (a maioria de, parte de, metade de) + plural</td><td>Singular ou plural: “A maioria dos segurados <b>votou/votaram</b>”.</td></tr>
+<tr><td><b>Sujeito oracional</b></td><td>Verbo no singular: “<b>Falta</b> analisar os recursos”.</td></tr>
+<tr><td><b>Um dos que</b></td><td>Plural preferido: “É um dos servidores que mais <b>trabalham</b>”.</td></tr>
+<tr><td><b>Porcentagem</b></td><td>Concorda com o número ou com o termo seguinte: “30% dos segurados <b>votaram</b>”; “1% votou”.</td></tr></table>
+<h4>Concordância nominal</h4>
+<ul><li><b>Anexo, incluso, obrigado, mesmo, próprio, quite:</b> concordam. “Seguem <b>anexas</b> as certidões”; “Ela disse: <b>obrigada</b>”.</li>
+<li><b>Em anexo:</b> invariável. <b>Menos, alerta, pseudo:</b> invariáveis.</li>
+<li><b>Meio</b> = um pouco (advérbio): invariável. <b>Meio</b> = metade (adjetivo): varia (“meia hora”).</li>
+<li><b>Bastante</b> = muitos (adjetivo): varia (“bastantes pedidos”); = muito (advérbio): não varia.</li>
+<li><b>É proibido / é necessário / é bom:</b> sem artigo, invariável (“É proibido entrada”); com artigo, concorda (“É proibida <b>a</b> entrada”).</li>
+<li>Adjetivo depois de dois substantivos: concorda com o mais próximo ou vai ao plural (masculino prevalece).</li></ul>`,
+q:[['A frase “Haviam muitos segurados na fila da agência” está de acordo com a norma-padrão.','E','“Haver” no sentido de existir é impessoal: “Havia muitos segurados”.'],
+['Em “Foram analisados, ontem, todos os recursos pendentes”, a concordância do verbo está correta, pois o sujeito é “todos os recursos pendentes”.','C','Sujeito posposto no plural; a locução verbal concorda com ele.'],
+['A frase “Seguem anexo os documentos solicitados” está correta, pois “anexo” é invariável.','E','“Anexo” concorda com o substantivo: “Seguem anexos os documentos”. Invariável é “em anexo”.'],
+['Em “A maioria dos servidores aprovou a proposta”, seria igualmente correto empregar “aprovaram”.','C','Expressão partitiva seguida de plural admite as duas concordâncias.'],
+['A frase “Deve existir outras soluções para o problema” está correta.','E','“Existir” concorda com o sujeito: “Devem existir outras soluções”. Só “haver” seria impessoal.']]},
+
+{id:'port-reg',s:'port',temas:['Regência e crase'],top:[5,9],t:'Regência e crase',min:18,h:`
+<h4>Regência: a preposição que o verbo pede</h4>
+<table class="tt"><tr><th>Verbo</th><th>Regência e sentido</th></tr>
+<tr><td><b>Assistir</b></td><td>= ver: assistir <b>a</b> algo (“assistiu ao vídeo”). = ajudar: assistir alguém (direto). = caber: assistir a alguém (“o direito assiste ao segurado”).</td></tr>
+<tr><td><b>Visar</b></td><td>= almejar: visar <b>a</b> algo (“visa ao bem-estar”). = mirar ou dar visto: direto.</td></tr>
+<tr><td><b>Aspirar</b></td><td>= desejar: aspirar <b>a</b> (“aspira ao cargo”). = respirar: direto.</td></tr>
+<tr><td><b>Obedecer / desobedecer</b></td><td>Indiretos: obedecer <b>às</b> normas.</td></tr>
+<tr><td><b>Preferir</b></td><td>Preferir uma coisa <b>a</b> outra. Errado: “preferir mais… do que”.</td></tr>
+<tr><td><b>Implicar</b></td><td>= acarretar: direto (“implica <b>riscos</b>”, sem “em”).</td></tr>
+<tr><td><b>Chegar, ir</b></td><td>Preposição <b>a</b>: “chegou <b>à</b> agência”. (“Chegar em” é coloquial.)</td></tr>
+<tr><td><b>Atender</b></td><td>Pode ser direto ou indireto: atender o/ao pedido, o/ao segurado.</td></tr>
+<tr><td><b>Pagar, perdoar</b></td><td>Direto para coisa, indireto para pessoa: pagou <b>a conta</b> <b>ao</b> banco.</td></tr>
+<tr><td><b>Informar, avisar, comunicar</b></td><td>Informar alguém <b>de</b> algo, ou informar algo <b>a</b> alguém.</td></tr>
+<tr><td><b>Lembrar, esquecer</b></td><td>Sem pronome: direto (“esqueceu o prazo”). Com pronome: com “de” (“esqueceu-<b>se do</b> prazo”).</td></tr></table>
+<h4>Crase = preposição “a” + artigo “a”</h4>
+<p class="lead">Teste rápido: troque a palavra feminina por uma <b>masculina</b>. Se virar “<b>ao</b>”, tem crase.</p>
+<p class="ex">“Fui <b>à</b> agência” → “Fui <b>ao</b> posto”. ✓ crase.<br>“Conheço <b>a</b> agência” → “Conheço <b>o</b> posto”. ✗ sem crase.</p>
+<table class="tt"><tr><th>Nunca há crase</th><th>Sempre há crase</th></tr>
+<tr><td>Antes de <b>masculino</b> (a pé, a prazo)<br>Antes de <b>verbo</b> (a partir de, começou a estudar)<br>Antes de pronomes pessoais e de tratamento (a ela, a Vossa Senhoria)<br>Antes de “uma” (indefinido), “esta”, “essa”, “cada”, “toda”<br><b>“a” singular antes de plural</b> (a pessoas, a segurados)<br>Entre palavras repetidas (cara a cara, gota a gota)</td>
+<td>Na indicação de <b>hora</b> exata (às 8h, à meia-noite)<br>Em locuções femininas (à medida que, às vezes, à noite, à vista, às pressas)<br>“À moda de” (bife à milanesa)<br>Antes de “aquele/aquela/aquilo” quando o verbo pede “a” (refiro-me <b>àquele</b> caso)</td></tr></table>
+<h4>Casos facultativos</h4>
+<ul><li>Antes de <b>pronome possessivo</b> feminino singular: “Refiro-me a/à sua proposta”.</li>
+<li>Antes de <b>nome de mulher</b>: “Entreguei a/à Maria”.</li>
+<li>Depois de <b>até</b>: “Foi até a/à agência”.</li></ul>
+<div class="peg-box">⚠️ <b>Cidades e países:</b> “Vou <b>a</b> Brasília, volto <b>de</b> Brasília” (sem crase). “Vou <b>à</b> Bahia, volto <b>da</b> Bahia” (crase). Truque: “vou a, volto da, crase há; vou a, volto de, crase pra quê?”.</div>`,
+q:[['Na frase “O técnico assistiu ao treinamento sobre o novo sistema”, a preposição “a” é exigida porque “assistir”, no sentido de ver, é transitivo indireto.','C','Assistir = ver pede a preposição “a”.'],
+['A frase “A decisão implica em novos custos para o órgão” está de acordo com a norma-padrão.','E','“Implicar” (acarretar) é transitivo direto: “implica novos custos”.'],
+['Em “O atendimento começa às 7h”, o acento indicativo de crase é obrigatório.','C','Hora determinada: crase obrigatória.'],
+['A frase “Os documentos foram entregues à pessoas idosas” está correta quanto ao uso da crase.','E','“A” singular antes de palavra no plural é só preposição: “a pessoas idosas” (ou “às pessoas idosas”, com artigo plural).'],
+['Na frase “Encaminhei o processo à sua chefia”, o acento indicativo de crase é facultativo.','C','Antes de pronome possessivo feminino singular, a crase é facultativa.'],
+['Em “O servidor começou a analisar os pedidos”, deveria haver acento grave no “a”, por anteceder verbo.','E','Antes de verbo nunca há crase.']]},
+
+{id:'port-coloc',s:'port',temas:['Colocação pronominal'],top:6,t:'Colocação dos pronomes átonos',min:8,h:`
+<p class="lead">Pronomes átonos: <b>me, te, se, o, a, lhe, nos, vos, os, as, lhes</b>. Podem vir antes (próclise), no meio (mesóclise) ou depois (ênclise) do verbo.</p>
+<h4>Próclise obrigatória (pronome antes): as “palavras atrativas”</h4>
+<ul><li><b>Palavras negativas:</b> não, nunca, jamais, ninguém, nada. “<b>Não se</b> esqueça.”</li>
+<li><b>Pronomes relativos:</b> que, quem, o qual, cujo, onde. “O pedido <b>que lhe</b> enviei.”</li>
+<li><b>Conjunções subordinativas:</b> quando, se, porque, embora, que. “<b>Quando o</b> encontrei…”</li>
+<li><b>Advérbios</b> sem vírgula depois: aqui, hoje, sempre, já, talvez. “<b>Sempre me</b> ajudou.” (Com vírgula, volta a ênclise: “Hoje, ajudou-me.”)</li>
+<li><b>Pronomes indefinidos e demonstrativos:</b> tudo, todos, alguém, isso. “<b>Tudo se</b> resolve.”</li>
+<li>Frases <b>exclamativas</b>, <b>interrogativas</b> e <b>optativas</b>: “Deus <b>o</b> abençoe!”</li></ul>
+<h4>Ênclise obrigatória (pronome depois)</h4>
+<ul><li><b>Início de frase:</b> nunca se começa frase com pronome átono na norma-padrão. “<b>Diga-me</b> a verdade.” (❌ “Me diga…”)</li>
+<li>Depois de vírgula ou pausa, sem palavra atrativa.</li>
+<li>Com verbo no <b>imperativo afirmativo</b> e no <b>gerúndio</b> sem preposição “em”.</li></ul>
+<h4>Mesóclise</h4>
+<p>Só com <b>futuro do presente</b> e <b>futuro do pretérito</b>, em início de frase ou sem palavra atrativa: “Analisar-<b>se</b>-á o recurso.” “Dir-<b>lhe</b>-ia a verdade.” Com palavra atrativa, volta a próclise: “Não <b>se</b> analisará.”</p>
+<h4>Locução verbal</h4>
+<p>Com infinitivo ou gerúndio, o pronome pode ir depois do principal ou do auxiliar (com hífen), ou antes do auxiliar se houver atrativa: “Quero ajudá-lo”, “Quero-o ajudar”, “Não o quero ajudar”.</p>
+<div class="dica">💡 Sem palavra atrativa e sem início de frase, a colocação costuma ser <b>facultativa</b>, e a banca considera as duas corretas.</div>`,
+q:[['A frase “Me informaram que o prazo foi prorrogado” está de acordo com a norma-padrão quanto à colocação pronominal.','E','Não se inicia frase com pronome átono: “Informaram-me…”.'],
+['Em “O servidor não se manifestou no processo”, a próclise é obrigatória em razão da palavra negativa.','C','“Não” é palavra atrativa.'],
+['A forma “Analisar-se-á o pedido na próxima semana” exemplifica mesóclise, possível com verbo no futuro do presente.','C','Mesóclise só ocorre com futuro do presente e do pretérito.'],
+['Em “Os documentos que lhe enviei estão incompletos”, seria correto deslocar o pronome para depois do verbo: “que enviei-lhe”.','E','O pronome relativo “que” exige próclise.']]},
+
+{id:'port-reesc',s:'port',temas:['Reescrita'],top:10,t:'Reescrita de frases: como julgar a troca',min:12,h:`
+<p class="lead">O item de reescrita pergunta se a nova versão <b>(1) continua correta</b> e <b>(2) mantém o sentido</b>. Se falhar em qualquer um, está errado.</p>
+<h4>Checklist em 6 perguntas</h4>
+<ol><li><b>Concordância:</b> o verbo e os adjetivos continuam concordando com o novo sujeito?</li>
+<li><b>Regência e crase:</b> a nova palavra pede outra preposição? (“visar ao” × “almejar o”)</li>
+<li><b>Pontuação:</b> a troca separou sujeito e verbo? Transformou restritiva em explicativa?</li>
+<li><b>Conector:</b> o novo conector tem o mesmo valor? (mas × embora; logo × pois)</li>
+<li><b>Tempo e modo verbal:</b> “se tivesse” (subjuntivo) × “se tem” mudam o sentido.</li>
+<li><b>Sinônimo:</b> a palavra nova cabe nesse contexto? “Acerca de” (sobre) × “a cerca de” (a uma distância de) × “há cerca de” (faz aproximadamente).</li></ol>
+<h4>Transformações que caem muito</h4>
+<ul><li><b>Voz ativa → passiva:</b> “O INSS concedeu o benefício” → “O benefício <b>foi concedido</b> pelo INSS”. O tempo verbal deve ser mantido (concedeu → foi concedido; concedia → era concedido).</li>
+<li><b>Passiva analítica → sintética:</b> “Foram publicados os editais” → “Publicaram-se os editais” (verbo no plural).</li>
+<li><b>Oração reduzida → desenvolvida:</b> “Ao chegar, assinou o ponto” → “Quando chegou, assinou o ponto”.</li>
+<li><b>Deslocamento</b> de termos: confira a pontuação e se o termo não passou a modificar outra palavra.</li>
+<li><b>Nível de formalidade:</b> a banca pede trocar coloquial (“a gente”, “pra”) por formal (“nós”, “para”).</li></ul>
+<div class="peg-box">⚠️ Mudança mínima pode mudar tudo: “<b>só</b> o técnico analisou” (ninguém mais) × “o técnico <b>só</b> analisou” (não fez mais nada).</div>`,
+q:[['A reescrita de “O perito avaliou o segurado” como “O segurado foi avaliado pelo perito” mantém o sentido e a correção gramatical.','C','Passagem correta da voz ativa para a passiva analítica, mantendo o tempo verbal.'],
+['A substituição de “Ao receber o ofício, o diretor respondeu-o” por “Quando recebeu o ofício, o diretor respondeu-o” altera o sentido original.','E','A oração reduzida de infinitivo foi desenvolvida com o mesmo valor temporal.'],
+['As frases “Só o técnico analisou o processo” e “O técnico só analisou o processo” têm o mesmo sentido.','E','No primeiro caso, ninguém mais analisou; no segundo, o técnico apenas analisou, sem fazer mais nada.'],
+['A substituição de “Foram publicados os resultados” por “Publicou-se os resultados” mantém a correção gramatical.','E','Na passiva sintética o verbo concorda com o sujeito: “Publicaram-se os resultados”.']]},
+
+{id:'port-redof',s:'port',temas:['Redação oficial'],top:11,t:'Redação oficial (Manual da Presidência, 3ª ed., 2018)',min:12,h:`
+<h4>Atributos da redação oficial</h4>
+<p class="lead">Clareza e precisão, objetividade, concisão, coesão e coerência, impessoalidade, formalidade e padronização, e uso do padrão culto da língua.</p>
+<ul><li><b>Impessoalidade:</b> quem comunica é o órgão, não a pessoa; sem impressões pessoais.</li>
+<li><b>Concisão:</b> dizer o máximo com o mínimo de palavras, <b>sem</b> sacrificar a clareza.</li>
+<li>Jargão técnico e estrangeirismos: evitar, salvo quando indispensáveis (e então explicar).</li></ul>
+<h4>Padrão ofício</h4>
+<p>Desde a 3ª edição (2018), <b>ofício, aviso e memorando</b> seguem um só formato, o <b>padrão ofício</b>. O nome “memorando” deixou de ser documento distinto: é a mesma diagramação. O <b>aviso</b> é o ofício entre ministros de Estado. Partes: cabeçalho, identificação do expediente (tipo, número, ano, sigla), local e data, endereçamento, assunto, texto, fecho, assinatura e identificação do signatário.</p>
+<h4>Pronomes de tratamento</h4>
+<table class="tt"><tr><th>Para</th><th>Tratamento</th><th>Vocativo</th></tr>
+<tr><td>Presidente da República, do Congresso e do STF</td><td>Vossa Excelência</td><td><b>Excelentíssimo Senhor</b> Presidente da República</td></tr>
+<tr><td>Demais autoridades (ministros, senadores, juízes, governadores…)</td><td>Vossa Excelência</td><td><b>Senhor</b> Ministro, Senhor Senador</td></tr>
+<tr><td>Demais autoridades e particulares</td><td>Vossa Senhoria</td><td>Senhor Fulano / Senhora Fulana</td></tr>
+<tr><td>Reitores de universidade</td><td>Vossa Magnificência</td><td>Magnífico Reitor</td></tr></table>
+<div class="peg-box">⚠️ <b>Regras que a banca cobra:</b>
+<ul><li>O verbo e os possessivos vão para a <b>3ª pessoa</b>: “Vossa Excelência <b>decidiu</b> sobre <b>seu</b> pedido” (nunca “vosso”).</li>
+<li><b>Vossa</b> = falando <b>com</b> a autoridade. <b>Sua</b> = falando <b>sobre</b> ela (“Sua Excelência, o Ministro, chegou”).</li>
+<li>O adjetivo concorda com o <b>sexo da pessoa</b>: “Vossa Excelência está <b>ocupado</b>” (se for homem).</li>
+<li><b>“Digníssimo”</b> e <b>“DD”</b> foram abolidos. <b>“Doutor”</b> não é forma de tratamento: só para quem tem doutorado (e evitar em comunicação oficial).</li>
+<li>No endereçamento de envelope a autoridades de Excelência usa-se “A Sua Excelência o Senhor”.</li></ul></div>
+<h4>Fechos</h4>
+<p>Só dois: <b>“Respeitosamente,”</b> para autoridades de hierarquia <b>superior</b> (inclusive o Presidente da República) e <b>“Atenciosamente,”</b> para autoridades de <b>mesma hierarquia ou inferior</b> e para particulares.</p>`,
+q:[['Segundo o Manual de Redação da Presidência da República (2018), ofício, aviso e memorando passaram a seguir um mesmo formato, denominado padrão ofício.','C','A 3ª edição unificou a diagramação dos expedientes.'],
+['Em comunicação dirigida a um senador, a concordância correta é “Vossa Excelência está convidado para vossa reunião”.','E','Possessivo na 3ª pessoa: “sua reunião”. Vossa Excelência leva verbo e possessivos na 3ª pessoa.'],
+['O fecho “Respeitosamente” é empregado nas comunicações dirigidas a autoridades de hierarquia superior à do remetente.','C','“Atenciosamente” é para mesma hierarquia, inferior ou particulares.'],
+['De acordo com o Manual, o vocativo adequado para um ministro de Estado é “Excelentíssimo Senhor Ministro”.','E','“Excelentíssimo” é reservado aos chefes de Poder. Para ministro: “Senhor Ministro”.'],
+['O tratamento “Digníssimo” continua previsto no Manual para autoridades do Poder Judiciário.','E','“Digníssimo” (DD) foi abolido.']]},
+/* ===== DIREITO CONSTITUCIONAL ===== */
+{id:'const-dir',s:'const',temas:['Direitos individuais'],top:0,t:'Direitos e deveres individuais (art. 5º): o que cai',min:15,h:`
+<h4>Características dos direitos fundamentais</h4>
+<p class="lead">Universais, históricos, <b>relativos</b> (nenhum é absoluto, nem a vida: há pena de morte em guerra declarada), irrenunciáveis, inalienáveis e imprescritíveis. Valem também para <b>estrangeiros</b> no país, mesmo os não residentes, e para pessoas jurídicas no que couber.</p>
+<h4>Incisos que mais caem</h4>
+<table class="tt"><tr><td><b>Casa</b> (XI)</td><td>Asilo inviolável. Pode entrar sem consentimento: <b>flagrante delito, desastre, prestar socorro</b> (a qualquer hora) ou <b>ordem judicial</b> (só durante o <b>dia</b>).</td></tr>
+<tr><td><b>Sigilo</b> (XII)</td><td>Correspondência e comunicações telegráficas, de dados e telefônicas. Só a <b>telefônica</b> pode ser quebrada, por <b>ordem judicial</b>, para investigação criminal ou instrução processual penal.</td></tr>
+<tr><td><b>Reunião</b> (XVI)</td><td>Pacífica, sem armas, em locais abertos, <b>sem autorização</b>, exigido só <b>aviso prévio</b> à autoridade.</td></tr>
+<tr><td><b>Associação</b> (XVII a XXI)</td><td>Plena para fins lícitos; vedada a de caráter paramilitar. Criação independe de autorização. Dissolução compulsória só por <b>decisão judicial transitada em julgado</b>; suspensão das atividades, por decisão judicial (sem trânsito). Ninguém é obrigado a se associar.</td></tr>
+<tr><td><b>Manifestação do pensamento</b> (IV)</td><td>Livre, vedado o <b>anonimato</b>.</td></tr>
+<tr><td><b>Propriedade</b> (XXII a XXV)</td><td>Garantida, com função social. Desapropriação com indenização prévia, justa e em dinheiro (regra). <b>Requisição</b> em perigo iminente: indenização ulterior, se houver dano.</td></tr>
+<tr><td><b>Extradição</b> (LI e LII)</td><td>Brasileiro <b>nato nunca</b>. Naturalizado: crime comum anterior à naturalização ou tráfico de drogas a qualquer tempo. Estrangeiro: não por crime político ou de opinião.</td></tr>
+<tr><td><b>Penas proibidas</b> (XLVII)</td><td>Morte (salvo guerra declarada), perpétua, trabalhos forçados, banimento e cruéis.</td></tr>
+<tr><td><b>Crimes inafiançáveis</b></td><td>Racismo e ação de grupos armados contra a ordem constitucional: inafiançáveis e <b>imprescritíveis</b>. Tortura, tráfico, terrorismo e hediondos (3TH): inafiançáveis e <b>insuscetíveis de graça ou anistia</b>.</td></tr>
+<tr><td><b>Prisão civil por dívida</b> (LXVII)</td><td>Só a do devedor de <b>pensão alimentícia</b>. A do depositário infiel é ilícita (SV 25).</td></tr></table>
+<div class="dica">💡 Tratados de direitos humanos aprovados em cada Casa do Congresso, em <b>dois turnos</b>, por <b>três quintos</b> dos votos, equivalem a emendas constitucionais (§ 3º).</div>`,
+q:[['A casa é asilo inviolável do indivíduo, podendo nela se penetrar sem consentimento do morador, durante a noite, por determinação judicial.','E','Por ordem judicial, só durante o dia. À noite, apenas flagrante, desastre ou socorro.'],
+['O direito de reunião pacífica em locais abertos ao público depende de prévia autorização da autoridade competente.','E','Exige apenas aviso prévio.'],
+['O brasileiro nato não será extraditado em nenhuma hipótese.','C','Art. 5º, LI.'],
+['A dissolução compulsória de associação exige decisão judicial transitada em julgado.','C','Art. 5º, XIX.'],
+['O racismo constitui crime inafiançável e imprescritível.','C','Art. 5º, XLII.']]},
+
+{id:'const-rem',s:'const',temas:['Remédios constitucionais'],top:[1,5],t:'Remédios constitucionais',min:12,h:`
+<table class="tt"><tr><th>Remédio</th><th>Protege</th><th>Detalhes que caem</th></tr>
+<tr><td><b>Habeas corpus</b></td><td>Liberdade de <b>locomoção</b> (ameaçada ou violada).</td><td><b>Gratuito</b>. Qualquer pessoa pode impetrar, sem advogado, em favor de si ou de outro. Não cabe para punições disciplinares militares (quanto ao mérito).</td></tr>
+<tr><td><b>Habeas data</b></td><td>Conhecer ou <b>retificar informações pessoais</b> em bancos de dados públicos ou de caráter público.</td><td><b>Gratuito</b>. Só para dados do <b>próprio impetrante</b>. Exige recusa administrativa prévia.</td></tr>
+<tr><td><b>Mandado de segurança</b></td><td>Direito <b>líquido e certo</b> não amparado por HC nem HD, contra ilegalidade ou abuso de autoridade.</td><td>Prazo de <b>120 dias</b> (lei). <b>Coletivo:</b> partido com representação no Congresso, organização sindical, entidade de classe ou associação em funcionamento há <b>1 ano</b>.</td></tr>
+<tr><td><b>Mandado de injunção</b></td><td>Falta de <b>norma regulamentadora</b> que torna inviável um direito constitucional.</td><td>Pode ser individual ou coletivo.</td></tr>
+<tr><td><b>Ação popular</b></td><td>Anular ato lesivo ao <b>patrimônio público</b>, à moralidade administrativa, ao meio ambiente e ao patrimônio histórico e cultural.</td><td>Autor: <b>qualquer cidadão</b> (eleitor). Pessoa jurídica não pode (Súmula 365 do STF). Isento de custas, salvo <b>má-fé</b>.</td></tr></table>
+<div class="peg-box">⚠️ São <b>gratuitos</b>: HC, HD e, na forma da lei, os atos necessários ao exercício da cidadania (LXXVII). A ação popular é isenta salvo má-fé. Associação para mandado de segurança coletivo precisa de 1 ano de funcionamento; <b>sindicato</b> e <b>partido</b>, não.</div>`,
+q:[['O habeas data pode ser impetrado para obter informações relativas a terceiros constantes de bancos de dados públicos.','E','Só para informações relativas à pessoa do impetrante.'],
+['Pessoa jurídica tem legitimidade para propor ação popular.','E','Súmula 365 do STF: só o cidadão.'],
+['O mandado de injunção é cabível sempre que a falta de norma regulamentadora tornar inviável o exercício de direitos e liberdades constitucionais.','C','Art. 5º, LXXI.'],
+['A associação legalmente constituída e em funcionamento há pelo menos um ano pode impetrar mandado de segurança coletivo em defesa de seus membros.','C','Art. 5º, LXX, b.']]},
+
+{id:'const-soc',s:'const',temas:['Direitos sociais'],top:2,t:'Direitos sociais (arts. 6º a 11)',min:12,h:`
+<h4>Art. 6º: a lista</h4>
+<p class="lead">Educação, saúde, alimentação, trabalho, moradia, transporte, lazer, segurança, <b>previdência social</b>, proteção à maternidade e à infância e assistência aos desamparados. A banca costuma tirar ou acrescentar um item (ex.: incluir “cultura” ou “pleno emprego”, que não estão no art. 6º), então leia a lista algumas vezes.</p>
+<h4>Art. 7º: os números que caem</h4>
+<table class="tt"><tr><td>Jornada</td><td>8 horas diárias e <b>44 semanais</b>; turno ininterrupto de revezamento: <b>6 horas</b>.</td></tr>
+<tr><td>Hora extra</td><td>No mínimo <b>50%</b> a mais.</td></tr>
+<tr><td>Férias</td><td>Com pelo menos <b>1/3</b> a mais.</td></tr>
+<tr><td>Licença-gestante</td><td><b>120 dias</b>, sem prejuízo do emprego e do salário.</td></tr>
+<tr><td>Aviso prévio</td><td>Proporcional, no mínimo <b>30 dias</b>.</td></tr>
+<tr><td>Prescrição trabalhista</td><td><b>5 anos</b>, até o limite de <b>2 anos</b> após o fim do contrato.</td></tr>
+<tr><td>Trabalho do menor</td><td>Proibido noturno, perigoso ou insalubre a menores de <b>18</b>; qualquer trabalho a menores de <b>16</b>, salvo aprendiz a partir de <b>14</b>.</td></tr>
+<tr><td>Assistência gratuita</td><td>Filhos e dependentes até <b>5 anos</b> em creches e pré-escolas.</td></tr></table>
+<h4>Arts. 8º a 11</h4>
+<ul><li><b>Unicidade sindical:</b> só um sindicato da mesma categoria na mesma base territorial, que não pode ser menor que <b>um município</b>.</li>
+<li>Ninguém é obrigado a se filiar ou a se manter filiado. O aposentado filiado vota e pode ser votado.</li>
+<li>Dirigente sindical: estabilidade do <b>registro da candidatura</b> até <b>1 ano</b> após o fim do mandato, salvo falta grave.</li>
+<li><b>Greve</b> assegurada (art. 9º); serviços essenciais definidos em lei.</li>
+<li>Empresas com mais de <b>200 empregados</b>: eleição de um representante dos trabalhadores (art. 11).</li></ul>`,
+q:[['A previdência social está incluída entre os direitos sociais previstos no art. 6º da Constituição.','C','Correto.'],
+['A Constituição assegura a remuneração do serviço extraordinário superior, no mínimo, em 50% à do normal.','C','Art. 7º, XVI.'],
+['É permitido o trabalho de menores de dezesseis anos na condição de aprendiz, a partir dos doze anos.','E','Aprendiz a partir de 14 anos.'],
+['A base territorial de uma organização sindical não pode ser inferior à área de um município.','C','Art. 8º, II.']]},
+
+{id:'const-nac',s:'const',temas:['Nacionalidade'],top:3,t:'Nacionalidade (arts. 12 e 13)',min:12,h:`
+<h4>Brasileiro nato (art. 12, I)</h4>
+<ul><li><b>a)</b> Nascido no Brasil, ainda que de pais estrangeiros, <b>desde que estes não estejam a serviço de seu país</b>.</li>
+<li><b>b)</b> Nascido no estrangeiro, de pai ou mãe brasileiros, se qualquer deles estiver <b>a serviço do Brasil</b>.</li>
+<li><b>c)</b> Nascido no estrangeiro, de pai ou mãe brasileiros, <b>registrado em repartição brasileira competente</b> ou que venha a <b>residir no Brasil e opte</b>, a qualquer tempo depois da maioridade, pela nacionalidade brasileira.</li></ul>
+<h4>Naturalizado (art. 12, II)</h4>
+<ul><li>Originários de países de <b>língua portuguesa</b>: <b>1 ano</b> ininterrupto de residência e idoneidade moral.</li>
+<li>Demais estrangeiros: <b>15 anos</b> ininterruptos de residência e sem condenação penal, desde que requeiram.</li></ul>
+<h4>Cargos privativos de brasileiro nato (§ 3º): MP3.COM</h4>
+<p class="lead"><b>M</b>inistro do STF, <b>P</b>residente e Vice-Presidente da República, <b>P</b>residente da Câmara, <b>P</b>residente do Senado, carreira <b>d</b>iplomática, <b>O</b>ficial das Forças Armadas e <b>M</b>inistro de Estado da Defesa.</p>
+<div class="peg-box">⚠️ Senador e deputado podem ser naturalizados; só os <b>presidentes</b> das Casas precisam ser natos. Ministro do STJ ou do TCU pode ser naturalizado.</div>
+<h4>Perda (§ 4º)</h4>
+<ul><li>Cancelamento da naturalização por <b>sentença judicial</b>, em razão de <b>fraude</b> no processo de naturalização ou de <b>atentado contra a ordem constitucional e o Estado democrático</b> (redação da EC 131/2023).</li>
+<li>Pedido expresso de perda dirigido à autoridade brasileira, ressalvadas situações de apatridia.</li></ul>
+<p>A lei não pode distinguir natos e naturalizados, salvo os casos previstos na própria Constituição. Português com residência permanente tem os direitos de brasileiro, havendo reciprocidade (quase nacionalidade).</p>
+<p class="muted">Atenção: o edital de 2022 é anterior à EC 131/2023. Na prova daquele edital, a regra era a antiga (perda por aquisição de outra nacionalidade, com exceções). Num edital novo, vale a redação atual.</p>`,
+q:[['É brasileiro nato o nascido no Brasil de pais estrangeiros que estejam a serviço de seu país.','E','A exceção da alínea a exclui justamente quem tem pais estrangeiros a serviço de seu país.'],
+['O cargo de presidente do Senado Federal é privativo de brasileiro nato.','C','Art. 12, § 3º, III.'],
+['O cargo de senador da República é privativo de brasileiro nato.','E','Senador pode ser naturalizado; só a presidência da Casa exige nato.'],
+['Aos originários de países de língua portuguesa exige-se apenas residência por um ano ininterrupto e idoneidade moral para a naturalização.','C','Art. 12, II, a.']]},
+
+{id:'const-pol',s:'const',temas:['Direitos políticos'],top:4,t:'Direitos políticos e partidos (arts. 14 a 17)',min:15,h:`
+<h4>Alistamento e voto</h4>
+<table class="tt"><tr><td><b>Obrigatórios</b></td><td>Maiores de 18 anos.</td></tr>
+<tr><td><b>Facultativos</b></td><td><b>Analfabetos</b>, maiores de <b>70 anos</b> e maiores de <b>16</b> e menores de 18.</td></tr>
+<tr><td><b>Inalistáveis</b></td><td><b>Estrangeiros</b> e, durante o serviço militar obrigatório, os <b>conscritos</b>.</td></tr></table>
+<h4>Idade mínima para se candidatar (na data da posse; vereador, na data do registro)</h4>
+<table class="tt"><tr><td><b>35 anos</b></td><td>Presidente, Vice-Presidente e senador.</td></tr>
+<tr><td><b>30 anos</b></td><td>Governador e vice.</td></tr>
+<tr><td><b>21 anos</b></td><td>Deputado federal, estadual ou distrital, prefeito, vice-prefeito e juiz de paz.</td></tr>
+<tr><td><b>18 anos</b></td><td>Vereador.</td></tr></table>
+<h4>Inelegibilidades</h4>
+<ul><li><b>Inelegíveis absolutos:</b> inalistáveis e <b>analfabetos</b> (votam, mas não podem ser votados).</li>
+<li><b>Reeleição:</b> chefes do Executivo, para <b>um único</b> período subsequente.</li>
+<li><b>Desincompatibilização:</b> para concorrer a <b>outros cargos</b>, os chefes do Executivo renunciam <b>até 6 meses</b> antes do pleito.</li>
+<li><b>Inelegibilidade reflexa:</b> cônjuge e parentes até o <b>2º grau</b> do chefe do Executivo são inelegíveis no território de jurisdição do titular, <b>salvo se já titular de mandato eletivo e candidato à reeleição</b>.</li>
+<li><b>Militar alistável:</b> com menos de 10 anos de serviço, afasta-se; com mais de 10, é agregado e, se eleito, passa à inatividade.</li></ul>
+<h4>Perda ou suspensão (art. 15) — cassação é vedada</h4>
+<p>Cancelamento da naturalização por sentença transitada em julgado; incapacidade civil absoluta; <b>condenação criminal transitada em julgado</b>, enquanto durarem seus efeitos; recusa de cumprir obrigação a todos imposta ou prestação alternativa; <b>improbidade</b> administrativa.</p>
+<h4>Anterioridade eleitoral (art. 16)</h4>
+<p>Lei que altera o processo eleitoral entra em vigor <b>na data de publicação</b>, mas <b>não se aplica</b> à eleição que ocorra até <b>1 ano</b> da data de sua vigência.</p>
+<h4>Partidos (art. 17)</h4>
+<p>Livre criação; caráter nacional; proibido receber recursos de entidade ou governo estrangeiros; prestação de contas à Justiça Eleitoral. Adquirem personalidade jurídica na forma da <b>lei civil</b> e registram o estatuto no <b>TSE</b>. Têm autonomia para definir estrutura interna e coligações nas eleições majoritárias (vedadas nas proporcionais).</p>`,
+q:[['O alistamento eleitoral e o voto são facultativos para os analfabetos, que, no entanto, são inelegíveis.','C','Art. 14, § 1º, II, a, e § 4º.'],
+['A idade mínima de trinta anos é condição de elegibilidade para senador.','E','Senador: 35 anos. 30 anos é para governador e vice.'],
+['A lei que alterar o processo eleitoral não se aplicará à eleição que ocorra até um ano da data de sua vigência.','C','Art. 16.'],
+['A Constituição admite a cassação de direitos políticos em caso de condenação por improbidade administrativa.','E','A cassação é vedada; a improbidade gera suspensão.']]},
+
+{id:'const-adm',s:'const',temas:['Administração pública (CF)','Servidores (CF)'],top:[6,7],t:'Administração pública e servidores na CF (arts. 37 a 41)',min:20,h:`
+<h4>Art. 37: os incisos que mais caem</h4>
+<table class="tt"><tr><td><b>Acesso</b> (I)</td><td>Cargos acessíveis a brasileiros e, <b>na forma da lei</b>, a estrangeiros.</td></tr>
+<tr><td><b>Concurso</b> (II e III)</td><td>Obrigatório para cargo ou emprego efetivo. Validade de <b>até 2 anos</b>, prorrogável <b>uma vez</b> por igual período. Exceção: cargos em comissão.</td></tr>
+<tr><td><b>Prioridade</b> (IV)</td><td>Aprovado em concurso anterior, dentro da validade, tem prioridade sobre novos concursados.</td></tr>
+<tr><td><b>Funções de confiança × cargos em comissão</b> (V)</td><td>Funções de confiança: <b>exclusivamente</b> por servidores efetivos. Cargos em comissão: por qualquer pessoa, com percentuais mínimos para efetivos. Ambos só para <b>direção, chefia e assessoramento</b>.</td></tr>
+<tr><td><b>Greve</b> (VII)</td><td>Nos termos de lei específica (ainda não editada; aplica-se por analogia a lei do setor privado).</td></tr>
+<tr><td><b>Teto</b> (XI)</td><td>Subsídio dos <b>ministros do STF</b>. Não entram no teto as parcelas <b>indenizatórias</b>.</td></tr>
+<tr><td><b>Acumulação</b> (XVI)</td><td>Vedada, salvo, com compatibilidade de horários: <b>dois de professor</b>; <b>um de professor + um técnico ou científico</b>; <b>dois de profissionais de saúde</b> com profissão regulamentada.</td></tr>
+<tr><td><b>Entidades</b> (XIX)</td><td>Autarquia: criada por lei. Empresa pública, sociedade de economia mista e fundação: criação autorizada por lei.</td></tr>
+<tr><td><b>Improbidade</b> (§ 4º)</td><td>Suspensão dos direitos políticos, perda da função, indisponibilidade dos bens e ressarcimento, sem prejuízo da ação penal.</td></tr></table>
+<h4>Art. 38: servidor com mandato eletivo</h4>
+<table class="tt"><tr><td>Federal, estadual ou distrital</td><td>Afasta-se do cargo.</td></tr>
+<tr><td>Prefeito</td><td>Afasta-se e pode <b>optar</b> pela remuneração.</td></tr>
+<tr><td>Vereador</td><td>Com compatibilidade de horários, <b>acumula</b> (cargo e vereança, com as duas remunerações). Sem compatibilidade, afasta-se e opta.</td></tr></table>
+<p>O tempo de afastamento conta para todos os efeitos, exceto promoção por merecimento.</p>
+<h4>Art. 41: estabilidade</h4>
+<ul><li>Após <b>3 anos</b> de efetivo exercício, para servidor nomeado em cargo efetivo por concurso. Condição: <b>avaliação especial de desempenho</b> por comissão.</li>
+<li><b>Perda do cargo do estável:</b> sentença judicial transitada em julgado; processo administrativo com ampla defesa; avaliação periódica de desempenho (na forma de lei complementar); e excesso de despesa com pessoal (art. 169).</li>
+<li>Cargo extinto ou declarado desnecessário: o estável fica em <b>disponibilidade</b>, com remuneração <b>proporcional</b> ao tempo de serviço, até ser aproveitado.</li>
+<li>Invalidada a demissão: o servidor é <b>reintegrado</b>, e quem ocupava a vaga, se estável, é reconduzido ao cargo de origem (sem indenização), aproveitado em outro ou posto em disponibilidade.</li></ul>`,
+q:[['O prazo de validade do concurso público será de até dois anos, prorrogável uma vez, por igual período.','C','Art. 37, III.'],
+['As funções de confiança podem ser exercidas por pessoas sem vínculo com a administração, desde que se destinem a atribuições de direção, chefia e assessoramento.','E','Funções de confiança são exclusivas de servidores ocupantes de cargo efetivo.'],
+['É permitida a acumulação remunerada de dois cargos de técnico, desde que haja compatibilidade de horários.','E','As hipóteses são: dois de professor; professor com técnico ou científico; dois de saúde com profissão regulamentada.'],
+['O servidor público investido no mandato de vereador, havendo compatibilidade de horários, perceberá as vantagens de seu cargo sem prejuízo da remuneração do cargo eletivo.','C','Art. 38, III.'],
+['São estáveis após três anos de efetivo exercício os servidores nomeados para cargo de provimento efetivo em virtude de concurso público.','C','Art. 41, caput.']]},
+/* ===== DIREITO ADMINISTRATIVO ===== */
+{id:'adm-princ',s:'adm',temas:['Administração pública'],top:[0,1],t:'Estado, administração e princípios',min:15,h:`
+<h4>Conceitos de base</h4>
+<ul><li><b>Estado:</b> povo, território e governo soberano. Poderes: Legislativo, Executivo e Judiciário, com funções típicas e atípicas.</li>
+<li><b>Governo:</b> comando político, fixa diretrizes. <b>Administração pública:</b> executa, de forma técnica e neutra.</li>
+<li><b>Sentido subjetivo (orgânico):</b> quem exerce (órgãos, entidades, agentes). Escreve-se com maiúscula: Administração Pública. <b>Sentido objetivo (material):</b> a atividade em si (serviço público, polícia administrativa, fomento, intervenção).</li></ul>
+<h4>Princípios expressos (CF, art. 37): LIMPE</h4>
+<table class="tt"><tr><td><b>L</b>egalidade</td><td>O administrador só pode fazer o que a lei <b>permite</b> (o particular pode tudo o que a lei não proíbe).</td></tr>
+<tr><td><b>I</b>mpessoalidade</td><td>Finalidade pública, sem favorecimentos; os atos são imputados ao órgão, não ao agente. Veda promoção pessoal em publicidade (art. 37, § 1º).</td></tr>
+<tr><td><b>M</b>oralidade</td><td>Ética, boa-fé e probidade. Nepotismo é vedado (Súmula Vinculante 13).</td></tr>
+<tr><td><b>P</b>ublicidade</td><td>Transparência; condição de eficácia dos atos. Exceções: segurança da sociedade e do Estado, intimidade.</td></tr>
+<tr><td><b>E</b>ficiência</td><td>Melhor resultado com menor custo. Incluído pela <b>EC 19/1998</b>.</td></tr></table>
+<h4>Princípios implícitos (reconhecidos)</h4>
+<ul><li><b>Supremacia do interesse público</b> sobre o privado e <b>indisponibilidade</b> do interesse público (a base de todo o regime administrativo).</li>
+<li><b>Autotutela:</b> a administração <b>anula</b> seus atos ilegais e pode <b>revogar</b> os inconvenientes (Súmula 473 do STF).</li>
+<li><b>Razoabilidade e proporcionalidade</b>, <b>motivação</b>, <b>segurança jurídica</b>, <b>continuidade</b> do serviço público, <b>especialidade</b> e <b>tutela</b> (controle sobre a indireta).</li></ul>
+<div class="peg-box">⚠️ Moralidade se avalia pela conduta objetiva; não é preciso provar a intenção do agente. E todos os princípios valem para os <b>três Poderes</b> e para a administração direta e indireta de todos os entes.</div>`,
+q:[['Pelo princípio da legalidade, o administrador público pode praticar todos os atos que a lei não proíba expressamente.','E','Isso vale para o particular. A administração só faz o que a lei autoriza.'],
+['O princípio da eficiência foi inserido expressamente no caput do art. 37 da Constituição pela Emenda Constitucional 19/1998.','C','Reforma administrativa de 1998.'],
+['Em razão do princípio da autotutela, a administração pode anular seus próprios atos ilegais, independentemente de provocação do Poder Judiciário.','C','Súmula 473 do STF.'],
+['Os princípios do art. 37 da Constituição aplicam-se apenas ao Poder Executivo.','E','Aplicam-se à administração de qualquer dos Poderes da União, dos estados, do DF e dos municípios.']]},
+
+{id:'adm-org',s:'adm',temas:['Organização administrativa'],top:[2,3],t:'Organização administrativa: direta e indireta',min:15,h:`
+<h4>Desconcentração × descentralização</h4>
+<table class="tt"><tr><th></th><th>Desconcentração</th><th>Descentralização</th></tr>
+<tr><td>O que é</td><td>Distribuição interna, dentro da <b>mesma pessoa jurídica</b>, criando <b>órgãos</b>.</td><td>Transferência para <b>outra pessoa</b> (jurídica ou física).</td></tr>
+<tr><td>Relação</td><td><b>Hierarquia</b>.</td><td><b>Sem hierarquia</b>: há vinculação e controle finalístico (tutela).</td></tr>
+<tr><td>Exemplo</td><td>Ministério → secretarias; INSS → gerências executivas e agências.</td><td>União → INSS (autarquia).</td></tr></table>
+<p><b>Órgãos</b> não têm personalidade jurídica (teoria do órgão: o agente age em nome do ente).</p>
+<h4>Administração indireta (DL 200/1967; CF, art. 37, XIX)</h4>
+<table class="tt"><tr><th>Entidade</th><th>Personalidade</th><th>Criação</th><th>Exemplo</th></tr>
+<tr><td><b>Autarquia</b></td><td>Direito <b>público</b></td><td><b>Criada por lei</b> específica</td><td><b>INSS</b>, Banco Central, agências reguladoras</td></tr>
+<tr><td><b>Fundação pública</b></td><td>Pública ou privada</td><td>Lei autoriza (de direito público, a lei cria); lei complementar define as áreas</td><td>IBGE, Funai</td></tr>
+<tr><td><b>Empresa pública</b></td><td>Direito <b>privado</b></td><td>Lei <b>autoriza</b> a criação</td><td>Caixa, Correios</td></tr>
+<tr><td><b>Sociedade de economia mista</b></td><td>Direito <b>privado</b></td><td>Lei <b>autoriza</b></td><td>Banco do Brasil, Petrobras</td></tr></table>
+<table class="tt"><tr><th>Empresa pública</th><th>Sociedade de economia mista</th></tr>
+<tr><td>Capital <b>100% público</b>. Qualquer forma societária.</td><td>Capital público e privado, com maioria do voto do Estado. Sempre <b>sociedade anônima</b>.</td></tr>
+<tr><td>Federal: causas na <b>Justiça Federal</b>.</td><td>Causas na <b>Justiça Estadual</b>, mesmo sendo federal (Súmula 556 do STF).</td></tr></table>
+<div class="dica">💡 O INSS é <b>autarquia federal</b> vinculada ao Ministério da Previdência Social, criada pela fusão do IAPAS com o INPS (Lei 8.029/1990, autorizada a criação; Decreto 99.350/1990).</div>
+<div class="peg-box">⚠️ Autarquia é <b>criada</b> pela lei; empresa pública e sociedade de economia mista têm a criação <b>autorizada</b> por lei (nascem com o registro dos atos constitutivos).</div>`,
+q:[['A criação de autarquia depende de lei específica, ao passo que a criação de empresa pública e de sociedade de economia mista depende de autorização legislativa.','C','CF, art. 37, XIX.'],
+['A desconcentração pressupõe a transferência de atribuições para outra pessoa jurídica, sem vínculo hierárquico.','E','Isso é descentralização. Desconcentração ocorre dentro da mesma pessoa jurídica, com hierarquia.'],
+['A sociedade de economia mista federal tem suas causas julgadas pela Justiça Federal.','E','Súmula 556 do STF: competência da Justiça comum estadual.'],
+['O INSS é uma autarquia federal, pessoa jurídica de direito público integrante da administração indireta.','C','Correto.']]},
+
+{id:'adm-poderes',s:'adm',temas:['Poderes'],top:7,t:'Poderes administrativos e abuso de poder',min:12,h:`
+<table class="tt"><tr><th>Poder</th><th>O que permite</th><th>Exemplo</th></tr>
+<tr><td><b>Hierárquico</b></td><td>Ordenar, coordenar, controlar, rever atos de subordinados, <b>delegar e avocar</b> competências. Só dentro da mesma pessoa jurídica.</td><td>Chefe revisa decisão do servidor.</td></tr>
+<tr><td><b>Disciplinar</b></td><td>Apurar infrações e punir <b>servidores</b> e <b>particulares com vínculo especial</b> (contratados). Discricionário na escolha da pena, vinculado no dever de apurar.</td><td>Suspensão de servidor; multa a empresa contratada.</td></tr>
+<tr><td><b>Regulamentar (normativo)</b></td><td>Editar decretos e regulamentos para a <b>fiel execução</b> da lei. Não pode inovar. Exceção: decreto autônomo (CF, art. 84, VI).</td><td>Decreto 3.048/1999 regulamenta as Leis 8.212 e 8.213.</td></tr>
+<tr><td><b>De polícia</b></td><td>Limitar liberdades e propriedade em favor do interesse público (CTN, art. 78). Atributos: <b>discricionariedade, autoexecutoriedade e coercibilidade</b>.</td><td>Vigilância sanitária, multa de trânsito, interdição.</td></tr></table>
+<h4>Abuso de poder</h4>
+<ul><li><b>Excesso de poder:</b> o agente vai <b>além da competência</b> (vício de competência).</li>
+<li><b>Desvio de poder (de finalidade):</b> age dentro da competência, mas com <b>finalidade diferente</b> do interesse público ou da prevista em lei (vício de finalidade). Ex.: remover servidor para puni-lo.</li>
+<li>O abuso pode ocorrer por <b>ação ou omissão</b>.</li></ul>
+<div class="peg-box">⚠️ O poder de polícia <b>não</b> é delegável a particulares em seu núcleo (legislar e sancionar), mas atos materiais de apoio podem ser. A autoexecutoriedade não está presente em todos os atos (a cobrança de multa, por exemplo, exige execução judicial).</div>`,
+q:[['O poder disciplinar alcança os servidores públicos e os particulares que mantêm vínculo específico com a administração, como os contratados.','C','Particulares sem vínculo especial ficam sujeitos ao poder de polícia, não ao disciplinar.'],
+['Ocorre desvio de poder quando o agente público pratica ato fora dos limites de sua competência.','E','Isso é excesso de poder. Desvio é finalidade diversa do interesse público.'],
+['O poder regulamentar permite ao chefe do Executivo editar decretos para a fiel execução das leis, sem inovar no ordenamento jurídico.','C','Regra geral; o decreto autônomo é exceção prevista no art. 84, VI.'],
+['A delegação e a avocação de competências decorrem do poder hierárquico.','C','Correto.']]},
+
+{id:'adm-ato',s:'adm',temas:['Ato administrativo'],top:8,t:'Ato administrativo',min:20,h:`
+<h4>Elementos (requisitos): COM-FI-FOR-M-OB</h4>
+<table class="tt"><tr><td><b>Competência</b></td><td>Quem pode praticar. Sempre <b>vinculada</b>. Pode ser delegada e avocada, salvo exceções.</td></tr>
+<tr><td><b>Finalidade</b></td><td>Interesse público (genérica) e o fim previsto em lei (específica). Sempre <b>vinculada</b>.</td></tr>
+<tr><td><b>Forma</b></td><td>Como se exterioriza (em regra, escrita). <b>Vinculada</b>.</td></tr>
+<tr><td><b>Motivo</b></td><td>Fato e fundamento que levam ao ato. Pode ser vinculado ou <b>discricionário</b>.</td></tr>
+<tr><td><b>Objeto</b></td><td>O efeito, o conteúdo do ato. Pode ser vinculado ou <b>discricionário</b>.</td></tr></table>
+<p><b>Mérito administrativo</b> = conveniência e oportunidade, que ficam no motivo e no objeto dos atos discricionários. O Judiciário controla a <b>legalidade</b>, não o mérito.</p>
+<div class="peg-box">⚠️ <b>Teoria dos motivos determinantes:</b> se o agente declarou um motivo, o ato fica vinculado a ele. Motivo falso ou inexistente = ato inválido, mesmo que a motivação fosse dispensável (ex.: exoneração de cargo em comissão).</div>
+<h4>Atributos: PATI</h4>
+<ul><li><b>P</b>resunção de legitimidade e veracidade (relativa: admite prova em contrário).</li>
+<li><b>A</b>utoexecutoriedade (executa sem ordem judicial; não existe em todos os atos).</li>
+<li><b>T</b>ipicidade (corresponde a figuras previstas em lei).</li>
+<li><b>I</b>mperatividade (impõe obrigações independentemente de concordância; não existe nos atos enunciativos e negociais, como certidões e licenças).</li></ul>
+<h4>Extinção</h4>
+<table class="tt"><tr><th>Forma</th><th>Motivo</th><th>Efeitos</th></tr>
+<tr><td><b>Anulação</b></td><td><b>Ilegalidade</b>. Pela administração (de ofício) ou pelo Judiciário.</td><td><b>Ex tunc</b> (retroage). Prazo de <b>5 anos</b> para atos favoráveis, salvo má-fé (Lei 9.784, art. 54).</td></tr>
+<tr><td><b>Revogação</b></td><td><b>Conveniência e oportunidade</b>. Só pela própria administração.</td><td><b>Ex nunc</b> (daqui para frente). Respeita direitos adquiridos. Não cabe para atos vinculados.</td></tr>
+<tr><td><b>Cassação</b></td><td>O beneficiário <b>descumpriu</b> condições.</td><td>Ex.: cassação de licença.</td></tr>
+<tr><td><b>Caducidade</b></td><td>Lei nova tornou o ato incompatível.</td><td>–</td></tr>
+<tr><td><b>Contraposição</b></td><td>Ato novo com efeito oposto.</td><td>Ex.: exoneração extingue a nomeação.</td></tr></table>
+<h4>Convalidação</h4>
+<p>Corrige ato com <b>vício sanável</b>, com efeitos retroativos: vício de <b>competência</b> (salvo competência exclusiva) e de <b>forma</b> (salvo forma essencial). Vícios de finalidade, motivo e objeto <b>não</b> se convalidam. Exige que não haja lesão ao interesse público nem a terceiros (Lei 9.784, art. 55).</p>`,
+q:[['A competência, a finalidade e a forma são elementos sempre vinculados do ato administrativo.','C','Motivo e objeto podem ser discricionários.'],
+['A revogação do ato administrativo produz efeitos retroativos e pode ser realizada pelo Poder Judiciário no exercício da função jurisdicional.','E','Revogação tem efeitos ex nunc e só a própria administração revoga seus atos.'],
+['Pela teoria dos motivos determinantes, a validade do ato fica vinculada aos motivos declarados, ainda que a motivação não fosse obrigatória.','C','Motivo declarado falso invalida o ato.'],
+['O ato praticado com vício de finalidade pode ser convalidado pela autoridade competente.','E','Só são convalidáveis vícios de competência (não exclusiva) e de forma (não essencial).'],
+['O direito da administração de anular atos de que decorram efeitos favoráveis aos destinatários decai em cinco anos, salvo comprovada má-fé.','C','Lei 9.784/1999, art. 54.']]},
+
+{id:'adm-serv',s:'adm',temas:['Serviços públicos'],top:9,t:'Serviços públicos e concessões',min:12,h:`
+<h4>Princípios do serviço adequado (Lei 8.987/1995, art. 6º)</h4>
+<p class="lead">Regularidade, <b>continuidade</b>, eficiência, segurança, atualidade, generalidade, cortesia e <b>modicidade das tarifas</b>.</p>
+<p>Não fere a continuidade a interrupção em <b>emergência</b> ou, <b>após aviso prévio</b>, por razões técnicas de segurança ou por <b>inadimplemento</b> do usuário, considerado o interesse da coletividade.</p>
+<h4>Formas de delegação</h4>
+<table class="tt"><tr><th></th><th>Concessão</th><th>Permissão</th><th>Autorização</th></tr>
+<tr><td>Natureza</td><td><b>Contrato</b> administrativo</td><td><b>Contrato de adesão</b>, precário</td><td>Ato unilateral, precário e discricionário</td></tr>
+<tr><td>Licitação</td><td>Sempre, na modalidade <b>concorrência</b> (ou diálogo competitivo)</td><td>Sim, em qualquer modalidade cabível</td><td>Não</td></tr>
+<tr><td>Delegatário</td><td><b>Pessoa jurídica ou consórcio</b> de empresas</td><td>Pessoa <b>física ou jurídica</b></td><td>–</td></tr></table>
+<h4>Extinção da concessão</h4>
+<table class="tt"><tr><td><b>Advento do termo</b></td><td>Fim do prazo.</td></tr>
+<tr><td><b>Encampação</b></td><td>Retomada por <b>interesse público</b>, durante o prazo, com <b>lei autorizativa</b> e <b>indenização prévia</b>.</td></tr>
+<tr><td><b>Caducidade</b></td><td>Por <b>inexecução</b> (culpa) da concessionária, após processo administrativo com ampla defesa.</td></tr>
+<tr><td><b>Rescisão</b></td><td>Iniciativa da <b>concessionária</b>, por descumprimento do poder concedente, só por <b>ação judicial</b>.</td></tr>
+<tr><td><b>Anulação</b></td><td>Ilegalidade.</td></tr>
+<tr><td><b>Falência</b> ou extinção da empresa</td><td>–</td></tr></table>
+<p><b>Reversão:</b> ao fim da concessão, os bens vinculados ao serviço passam ao poder concedente.</p>`,
+q:[['A encampação é a retomada do serviço pelo poder concedente durante o prazo da concessão, por motivo de interesse público, mediante lei autorizativa específica e após prévio pagamento de indenização.','C','Lei 8.987/1995, art. 37.'],
+['A caducidade da concessão decorre de razões de conveniência e oportunidade do poder concedente.','E','Caducidade decorre de inexecução pela concessionária; interesse público é encampação.'],
+['A interrupção do serviço por inadimplemento do usuário, após aviso prévio, não caracteriza descontinuidade do serviço.','C','Art. 6º, § 3º, II.'],
+['A concessão de serviço público pode ser feita a pessoa física, desde que demonstre capacidade para o desempenho.','E','Concessão: pessoa jurídica ou consórcio. Pessoa física só na permissão.']]},
+
+{id:'adm-resp',s:'adm',temas:['Responsabilidade civil'],top:[10,11],t:'Controle e responsabilidade civil do Estado',min:12,h:`
+<h4>Responsabilidade civil (CF, art. 37, § 6º)</h4>
+<p class="lead">As pessoas jurídicas de direito público e as de direito privado <b>prestadoras de serviço público</b> respondem pelos danos que seus agentes, <b>nessa qualidade</b>, causarem a terceiros, assegurado o <b>direito de regresso</b> contra o responsável nos casos de <b>dolo ou culpa</b>.</p>
+<table class="tt"><tr><th>Situação</th><th>Responsabilidade</th></tr>
+<tr><td>Ação (ato comissivo) do agente</td><td><b>Objetiva</b> (teoria do <b>risco administrativo</b>): basta provar conduta, dano e nexo causal. Não precisa provar culpa.</td></tr>
+<tr><td>Omissão do Estado</td><td>Em regra, <b>subjetiva</b> (culpa do serviço: não funcionou, funcionou mal ou atrasou). Omissão específica, quando o Estado tinha dever de agir e estava em posição de garante (preso, aluno), tende a ser objetiva.</td></tr>
+<tr><td>Ação regressiva contra o agente</td><td><b>Subjetiva</b>: depende de dolo ou culpa.</td></tr></table>
+<h4>Excludentes e atenuantes</h4>
+<p>Risco <b>administrativo</b> admite excludentes: <b>culpa exclusiva da vítima</b>, <b>caso fortuito ou força maior</b> e <b>fato exclusivo de terceiro</b>. Culpa concorrente atenua. O <b>risco integral</b> (sem excludentes) é exceção: dano nuclear, dano ambiental, atentados terroristas em aeronaves.</p>
+<div class="peg-box">⚠️ A vítima processa o <b>Estado</b> (ou a prestadora), não o agente diretamente (STF, Tema 940: teoria da dupla garantia). A prestadora de serviço público responde objetivamente também perante <b>não usuários</b> (STF, RE 591.874).</div>
+<h4>Controle da administração</h4>
+<ul><li><b>Administrativo:</b> a própria administração (autotutela, recursos, supervisão ministerial).</li>
+<li><b>Legislativo:</b> pelo Congresso, com auxílio do <b>Tribunal de Contas da União</b> (controle externo, CF, arts. 70 e 71).</li>
+<li><b>Judicial:</b> só a <b>legalidade</b> (não o mérito), mediante provocação. Inclui razoabilidade e proporcionalidade.</li></ul>`,
+q:[['A responsabilidade civil do Estado por atos comissivos de seus agentes é objetiva, fundada na teoria do risco administrativo, que admite excludentes como a culpa exclusiva da vítima.','C','Correto.'],
+['A ação regressiva do Estado contra o agente causador do dano independe de dolo ou culpa do servidor.','E','O regresso exige dolo ou culpa (responsabilidade subjetiva do agente).'],
+['Segundo o STF, a vítima de dano causado por agente público pode escolher ajuizar a ação diretamente contra o servidor, sem incluir o Estado.','E','Tema 940: a ação deve ser proposta contra o Estado ou a prestadora; o agente responde em regresso.'],
+['O controle judicial dos atos administrativos alcança a legalidade, mas não o mérito administrativo.','C','O Judiciário não substitui o juízo de conveniência e oportunidade.']]},
+
+{id:'adm-8112',s:'adm',temas:['Lei 8.112/1990'],top:[4,5,6],t:'Lei 8.112/1990: o mapa dos prazos e das penas',min:20,h:`
+<p class="lead">A 8.112 é a matéria de Administrativo com mais questões no banco. Ela vive de <b>prazos e listas</b>. Este quadro junta tudo; o texto completo está na Lei Seca.</p>
+<h4>Ingresso</h4>
+<table class="tt"><tr><td><b>Provimento</b> (art. 8º)</td><td>Nomeação, promoção, readaptação, reversão, aproveitamento, reintegração e recondução. (Ascensão e transferência foram revogadas.)</td></tr>
+<tr><td><b>Posse</b></td><td><b>30 dias</b> da publicação do ato de provimento. Pode ser por procuração específica. Só há posse na nomeação.</td></tr>
+<tr><td><b>Exercício</b></td><td><b>15 dias</b> da posse. Se não entrar em exercício, é <b>exonerado</b>.</td></tr>
+<tr><td><b>Estágio probatório</b></td><td>A lei diz 24 meses, mas a CF fixa <b>3 anos</b> para a estabilidade (art. 41).</td></tr>
+<tr><td><b>Idade mínima</b></td><td>18 anos.</td></tr></table>
+<h4>Formas de provimento derivado</h4>
+<table class="tt"><tr><td><b>Readaptação</b></td><td>Cargo compatível com limitação física ou mental.</td></tr>
+<tr><td><b>Reversão</b></td><td>Retorno do <b>aposentado</b> (por invalidez cessada ou no interesse da administração).</td></tr>
+<tr><td><b>Reintegração</b></td><td>Retorno do servidor estável cuja <b>demissão foi invalidada</b>, com ressarcimento das vantagens.</td></tr>
+<tr><td><b>Recondução</b></td><td>Retorno ao cargo anterior por <b>inabilitação em estágio</b> de outro cargo ou por reintegração do anterior ocupante.</td></tr>
+<tr><td><b>Aproveitamento</b></td><td>Retorno do servidor em <b>disponibilidade</b>.</td></tr></table>
+<h4>Penalidades (art. 127)</h4>
+<table class="tt"><tr><th>Pena</th><th>Quando</th><th>Prescrição</th></tr>
+<tr><td><b>Advertência</b></td><td>Por escrito, violação de proibições leves (art. 117, I a VIII e XIX) e deveres.</td><td><b>180 dias</b></td></tr>
+<tr><td><b>Suspensão</b></td><td>Reincidência em advertência; até <b>90 dias</b>. Pode virar multa de 50% por dia, com o servidor trabalhando.</td><td><b>2 anos</b></td></tr>
+<tr><td><b>Demissão, cassação de aposentadoria, destituição de cargo em comissão</b></td><td>Infrações graves (art. 132).</td><td><b>5 anos</b></td></tr></table>
+<p>A prescrição começa a correr da data em que o fato se tornou <b>conhecido</b>; a abertura de sindicância ou PAD a <b>interrompe</b>. Registros de advertência e suspensão são cancelados após <b>3 e 5 anos</b> de efetivo exercício sem nova infração.</p>
+<h4>Sindicância e PAD</h4>
+<table class="tt"><tr><td><b>Sindicância</b></td><td>Até <b>30 dias</b>, prorrogáveis por igual período. Pode resultar em arquivamento, advertência ou suspensão de até <b>30 dias</b>, ou instauração de PAD.</td></tr>
+<tr><td><b>PAD</b></td><td>Comissão de <b>3 servidores estáveis</b>. Prazo de <b>60 dias</b>, prorrogáveis por mais 60. Obrigatório para suspensão acima de 30 dias, demissão e cassação.</td></tr>
+<tr><td><b>Afastamento preventivo</b></td><td>Até <b>60 dias</b>, prorrogáveis por igual período, <b>sem prejuízo da remuneração</b>.</td></tr>
+<tr><td><b>Julgamento</b></td><td><b>20 dias</b> após receber o processo.</td></tr></table>
+<h4>Responsabilidades</h4>
+<p>Civil, penal e administrativa são <b>independentes</b> e podem se acumular. A absolvição penal só afasta a administrativa se negar a <b>existência do fato</b> ou a <b>autoria</b>. Absolvição por falta de provas não afasta.</p>`,
+q:[['Segundo a Lei 8.112/1990, a posse ocorrerá no prazo de trinta dias contados da publicação do ato de provimento.','C','Art. 13, § 1º.'],
+['O servidor empossado que não entrar em exercício no prazo legal será demitido.','E','Será exonerado (art. 15, § 2º); demissão é penalidade.'],
+['A ação disciplinar prescreve em dois anos quanto às infrações puníveis com suspensão.','C','Art. 142, II.'],
+['A reversão é o retorno à atividade do servidor estável cuja demissão foi invalidada por decisão administrativa ou judicial.','E','Isso é reintegração. Reversão é o retorno do aposentado.'],
+['A absolvição criminal por insuficiência de provas afasta a responsabilidade administrativa do servidor.','E','Só afastam a negativa do fato ou da autoria.'],
+['O afastamento preventivo do servidor durante o PAD pode durar até sessenta dias, sem prejuízo da remuneração.','C','Art. 147.']]},
+
+{id:'adm-impr',s:'adm',temas:['Improbidade'],top:12,t:'Improbidade administrativa (Lei 8.429/1992 com a Lei 14.230/2021)',min:15,h:`
+<h4>O que mudou em 2021 e cai</h4>
+<ul><li>Só existe improbidade <b>dolosa</b>. Não há mais modalidade culposa (nem mesmo no dano ao erário).</li>
+<li>Dolo é a vontade livre e consciente de alcançar o resultado ilícito; o mero exercício da função sem prova de fim ilícito não basta.</li>
+<li>O rol do art. 11 (princípios) passou a ser <b>taxativo</b>.</li>
+<li>O particular responde se <b>induzir ou concorrer dolosamente</b> para o ato (art. 3º).</li></ul>
+<h4>Os três tipos</h4>
+<table class="tt"><tr><th>Tipo</th><th>Exemplo</th><th>Sanções principais</th></tr>
+<tr><td><b>Art. 9º: enriquecimento ilícito</b></td><td>Receber vantagem para facilitar algo.</td><td>Perda dos bens acrescidos, perda da função, suspensão dos direitos políticos <b>até 14 anos</b>, multa de até o valor do acréscimo, proibição de contratar <b>até 14 anos</b>.</td></tr>
+<tr><td><b>Art. 10: prejuízo ao erário</b></td><td>Facilitar desvio de verbas, dispensar licitação indevidamente.</td><td>Ressarcimento, perda da função, suspensão dos direitos políticos <b>até 12 anos</b>, multa até o valor do dano, proibição de contratar <b>até 12 anos</b>.</td></tr>
+<tr><td><b>Art. 11: violação de princípios</b></td><td>Revelar segredo, frustrar concurso, nepotismo.</td><td>Multa de até <b>24 vezes</b> a remuneração e proibição de contratar <b>até 4 anos</b>. <b>Não</b> há suspensão de direitos políticos nem perda da função.</td></tr></table>
+<h4>Prescrição e procedimento</h4>
+<ul><li>Prescreve em <b>8 anos</b>, contados da ocorrência do fato (ou do dia em que cessou a permanência).</li>
+<li>A ação é proposta pelo <b>Ministério Público</b> (o STF reconheceu também a legitimidade da pessoa jurídica lesada).</li>
+<li>Perda da função e suspensão dos direitos políticos só depois do <b>trânsito em julgado</b>.</li>
+<li>Cabe <b>acordo de não persecução civil</b>.</li></ul>`,
+q:[['Após a Lei 14.230/2021, os atos de improbidade administrativa que causam prejuízo ao erário admitem a modalidade culposa.','E','Todas as modalidades exigem dolo.'],
+['O particular que induz ou concorre dolosamente para a prática do ato de improbidade se sujeita às sanções da Lei 8.429/1992.','C','Art. 3º.'],
+['A suspensão dos direitos políticos é sanção aplicável a todos os tipos de improbidade, inclusive aos que atentam contra os princípios da administração.','E','No art. 11 não há suspensão de direitos políticos.'],
+['A ação de improbidade prescreve em oito anos, contados da ocorrência do fato.','C','Art. 23, com redação da Lei 14.230/2021.']]},
+
+{id:'adm-9784',s:'adm',temas:['Lei 9.784/1999'],top:13,t:'Processo administrativo federal (Lei 9.784/1999)',min:15,h:`
+<p class="lead">É a lei que rege os requerimentos e recursos no INSS na via administrativa, de forma subsidiária. Vive de <b>prazos</b>.</p>
+<table class="tt"><tr><th>Prazo</th><th>Para quê</th></tr>
+<tr><td><b>5 dias</b></td><td>Regra geral para atos do processo, se não houver outro prazo (prorrogável até o dobro, com justificativa). Também para a autoridade reconsiderar antes de subir o recurso.</td></tr>
+<tr><td><b>3 dias úteis</b></td><td>Antecedência mínima da intimação para comparecimento.</td></tr>
+<tr><td><b>10 dias</b></td><td>Para <b>interpor recurso</b>, contados da ciência ou divulgação oficial da decisão. Também para alegações finais.</td></tr>
+<tr><td><b>30 dias</b></td><td>Para a administração <b>decidir</b> após concluída a instrução (prorrogável por mais 30, motivadamente). Também para decidir o recurso.</td></tr>
+<tr><td><b>15 dias</b></td><td>Emissão de parecer obrigatório (salvo norma especial).</td></tr>
+<tr><td><b>5 anos</b></td><td>Decadência para anular atos favoráveis ao destinatário, salvo má-fé (art. 54).</td></tr></table>
+<h4>Regras importantes</h4>
+<ul><li>O recurso tramita por no máximo <b>três instâncias</b> administrativas.</li>
+<li>Recurso em regra <b>não tem efeito suspensivo</b>.</li>
+<li>Recurso independe de caução (Súmula Vinculante 21: é inconstitucional exigir depósito prévio).</li>
+<li><b>Reformatio in pejus:</b> no <b>recurso</b>, a decisão pode piorar a situação do recorrente, desde que ele seja avisado para se manifestar. Na <b>revisão</b>, não pode haver agravamento.</li>
+<li><b>Não podem ser delegados</b> (art. 13): edição de atos normativos, decisão de recursos administrativos e matérias de competência exclusiva.</li>
+<li><b>Impedimento</b> (presunção absoluta: tem interesse, participou como perito ou testemunha, litiga com o interessado) × <b>suspeição</b> (presunção relativa: amizade íntima ou inimizade notória).</li>
+<li>Prioridade de tramitação: pessoa com 60 anos ou mais, pessoa com deficiência e portador de doença grave.</li></ul>`,
+q:[['Salvo disposição legal específica, é de dez dias o prazo para interposição de recurso administrativo, contado da ciência ou divulgação oficial da decisão.','C','Art. 59.'],
+['O recurso administrativo tramitará por no máximo quatro instâncias administrativas, salvo disposição legal diversa.','E','Três instâncias (art. 57).'],
+['A decisão de recursos administrativos pode ser objeto de delegação.','E','É uma das matérias indelegáveis (art. 13, II).'],
+['A amizade íntima do servidor com o interessado é hipótese de suspeição, e não de impedimento.','C','Art. 20.']]},
+/* ===== INFORMÁTICA ===== */
+{id:'info-net',s:'info',temas:['Internet e navegadores'],top:[0,1],t:'Internet, intranet, extranet e protocolos',min:15,h:`
+<table class="tt"><tr><th>Rede</th><th>O que é</th></tr>
+<tr><td><b>Internet</b></td><td>Rede mundial, pública, baseada no conjunto de protocolos <b>TCP/IP</b>.</td></tr>
+<tr><td><b>Intranet</b></td><td>Rede <b>privada</b> de uma organização que usa as <b>mesmas tecnologias</b> da internet (TCP/IP, navegador, HTTP). Acesso restrito a quem é autorizado.</td></tr>
+<tr><td><b>Extranet</b></td><td>Parte da intranet aberta a <b>usuários externos autorizados</b> (parceiros, fornecedores, clientes).</td></tr>
+<tr><td><b>VPN</b></td><td>“Túnel” criptografado pela internet que permite acessar a rede da organização de fora, com segurança.</td></tr></table>
+<div class="peg-box">⚠️ A intranet <b>pode</b> ser acessada de fora (por VPN, por exemplo) e <b>pode</b> estar conectada à internet. O que a define é ser privada e usar tecnologia de internet, não estar isolada.</div>
+<h4>Protocolos que caem</h4>
+<table class="tt"><tr><th>Protocolo</th><th>Função</th><th>Porta</th></tr>
+<tr><td><b>HTTP</b></td><td>Transferir páginas web.</td><td>80</td></tr>
+<tr><td><b>HTTPS</b></td><td>HTTP com criptografia (<b>TLS/SSL</b>). Cadeado no navegador.</td><td>443</td></tr>
+<tr><td><b>DNS</b></td><td>Traduz nomes (gov.br) em endereços IP.</td><td>53</td></tr>
+<tr><td><b>IP</b></td><td>Endereça e encaminha os pacotes. IPv4 (32 bits) e IPv6 (128 bits).</td><td>–</td></tr>
+<tr><td><b>TCP</b></td><td>Transporte confiável, com confirmação de entrega. <b>UDP</b>: rápido, sem garantia.</td><td>–</td></tr>
+<tr><td><b>FTP</b></td><td>Transferência de arquivos.</td><td>20/21</td></tr>
+<tr><td><b>SMTP</b></td><td>Envio de e-mail.</td><td>25/587</td></tr>
+<tr><td><b>POP3 / IMAP</b></td><td>Recebimento de e-mail.</td><td>110 / 143</td></tr>
+<tr><td><b>DHCP</b></td><td>Distribui endereços IP automaticamente.</td><td>–</td></tr></table>
+<h4>Partes de uma URL</h4>
+<p class="ex"><b>https</b>://<b>www.gov.br</b>/inss/pt-br/servicos<br>protocolo :// domínio / caminho do recurso</p>
+<h4>Computação em nuvem (NIST)</h4>
+<ul><li><b>Características:</b> autoatendimento sob demanda, amplo acesso pela rede, pool de recursos compartilhados, elasticidade rápida e serviço medido (paga pelo uso).</li>
+<li><b>Modelos de serviço:</b> <b>SaaS</b> (software pronto: Gmail, Office 365), <b>PaaS</b> (plataforma para desenvolver), <b>IaaS</b> (infraestrutura: servidores, armazenamento).</li>
+<li><b>Implantação:</b> pública, privada, comunitária e híbrida.</li>
+<li><b>Armazenamento em nuvem:</b> OneDrive, Google Drive, Dropbox. Sincroniza arquivos entre aparelhos.</li></ul>`,
+q:[['A intranet é uma rede privada que utiliza os mesmos protocolos e tecnologias da internet, como o TCP/IP e o HTTP.','C','Definição clássica de intranet.'],
+['Por ser uma rede privada, a intranet não pode ser acessada a partir de computadores externos à organização em nenhuma hipótese.','E','O acesso externo é possível, por exemplo, via VPN.'],
+['O protocolo DNS é responsável por traduzir nomes de domínio em endereços IP.','C','É a “lista telefônica” da internet.'],
+['O HTTPS utiliza criptografia, por meio do protocolo TLS, para proteger os dados trafegados entre o navegador e o servidor.','C','O S indica a camada de segurança TLS/SSL.'],
+['Em computação em nuvem, o modelo SaaS oferece ao usuário a infraestrutura física, como servidores e redes, para que ele instale seus próprios sistemas operacionais.','E','Isso é IaaS. SaaS oferece o software pronto para uso.']]},
+
+{id:'info-nav',s:'info',temas:['Internet e navegadores'],top:4,t:'Navegadores: recursos e atalhos',min:12,h:`
+<h4>Recursos</h4>
+<table class="tt"><tr><td><b>Cookies</b></td><td>Pequenos arquivos que o site grava no navegador para lembrar preferências, login e carrinho. Podem ser usados para rastrear.</td></tr>
+<tr><td><b>Cache</b></td><td>Cópias de partes de páginas guardadas no computador para carregar mais rápido.</td></tr>
+<tr><td><b>Navegação anônima / privativa / InPrivate</b></td><td>Ao fechar a janela, <b>não guarda</b> histórico, cookies nem dados de formulários. <span class="peg">Não</span> torna o usuário invisível: o provedor, a empresa e os sites ainda veem o acesso. Downloads e favoritos criados permanecem.</td></tr>
+<tr><td><b>Histórico</b></td><td>Lista das páginas visitadas.</td></tr>
+<tr><td><b>Favoritos</b></td><td>Endereços salvos pelo usuário.</td></tr>
+<tr><td><b>Extensões / complementos</b></td><td>Programas pequenos que acrescentam funções ao navegador.</td></tr>
+<tr><td><b>Bloqueador de pop-ups</b></td><td>Impede janelas que se abrem sozinhas.</td></tr>
+<tr><td><b>Cadeado</b></td><td>Conexão HTTPS com certificado digital válido. Indica conexão criptografada, não que o site seja honesto.</td></tr></table>
+<h4>Atalhos comuns (Chrome, Edge e Firefox)</h4>
+<table class="tt"><tr><td>Ctrl + T</td><td>Nova guia</td><td>Ctrl + W</td><td>Fechar guia</td></tr>
+<tr><td>Ctrl + Shift + T</td><td>Reabrir guia fechada</td><td>Ctrl + N</td><td>Nova janela</td></tr>
+<tr><td>Ctrl + H</td><td>Histórico</td><td>Ctrl + J</td><td>Downloads</td></tr>
+<tr><td>Ctrl + D</td><td>Adicionar aos favoritos</td><td>Ctrl + F</td><td>Localizar na página</td></tr>
+<tr><td>F5 ou Ctrl + R</td><td>Atualizar</td><td>F11</td><td>Tela cheia</td></tr>
+<tr><td>Ctrl + L</td><td>Ir para a barra de endereços</td><td>Ctrl + Shift + Del</td><td>Limpar dados de navegação</td></tr>
+<tr><td>Ctrl + Shift + N</td><td>Janela anônima no Chrome e InPrivate no Edge</td><td>Ctrl + Shift + P</td><td>Janela privativa no Firefox</td></tr></table>`,
+q:[['A navegação anônima impede que o provedor de internet e os sites visitados identifiquem o acesso do usuário.','E','Ela só evita que o navegador guarde histórico, cookies e dados após fechar a janela.'],
+['Cookies são pequenos arquivos gravados pelo site no navegador do usuário, que podem armazenar preferências e informações de sessão.','C','Definição correta.'],
+['No Google Chrome, o atalho Ctrl + Shift + T reabre a última guia fechada.','C','Atalho comum aos principais navegadores.'],
+['O cadeado exibido na barra de endereços garante que o site é legítimo e não aplica golpes.','E','Indica conexão criptografada com certificado válido; sites falsos também podem ter HTTPS.']]},
+
+{id:'info-email',s:'info',temas:['Correio eletrônico'],top:4,t:'Correio eletrônico',min:10,h:`
+<table class="tt"><tr><th>Protocolo</th><th>Função</th></tr>
+<tr><td><b>SMTP</b></td><td><b>Envio</b> de mensagens (do cliente para o servidor e entre servidores).</td></tr>
+<tr><td><b>POP3</b></td><td>Recebimento: <b>baixa</b> as mensagens para o computador e, em regra, <b>apaga do servidor</b>.</td></tr>
+<tr><td><b>IMAP</b></td><td>Recebimento: mantém as mensagens <b>no servidor</b> e sincroniza em vários aparelhos (lida no celular aparece lida no PC).</td></tr></table>
+<h4>Campos da mensagem</h4>
+<ul><li><b>Para:</b> destinatário principal.</li>
+<li><b>Cc (com cópia):</b> recebe cópia; todos veem quem está em Cc.</li>
+<li><b>Cco (com cópia oculta):</b> recebe cópia, mas <b>ninguém vê</b> os endereços em Cco. Os destinatários em Cco também não se veem entre si.</li>
+<li><b>Responder:</b> só ao remetente. <b>Responder a todos:</b> remetente + Para + Cc (nunca os de Cco). <b>Encaminhar:</b> envia a outra pessoa, e os anexos seguem junto.</li></ul>
+<h4>Webmail × cliente de e-mail</h4>
+<p><b>Webmail</b> (Gmail, Outlook.com) é acessado pelo navegador, via HTTP/HTTPS. <b>Cliente de e-mail</b> (Outlook, Thunderbird) é programa instalado, que usa SMTP e POP3/IMAP.</p>
+<div class="peg-box">⚠️ O formato do endereço é <b>usuario@dominio</b>. Spam é mensagem não solicitada enviada em massa. Anexos executáveis (.exe) de remetentes desconhecidos são o caminho clássico de vírus.</div>`,
+q:[['O protocolo SMTP é utilizado para o recebimento de mensagens de correio eletrônico pelo cliente.','E','SMTP é de envio. Recebimento: POP3 ou IMAP.'],
+['Ao utilizar o protocolo IMAP, as mensagens permanecem no servidor, o que permite acessá-las de diferentes dispositivos de forma sincronizada.','C','Característica do IMAP.'],
+['Quando o remetente insere destinatários no campo Cco, esses endereços ficam ocultos para os demais destinatários.','C','Cco = cópia oculta.'],
+['Ao clicar em “Responder a todos”, a resposta é enviada também aos destinatários que estavam em cópia oculta na mensagem original.','E','Os destinatários em Cco não aparecem para os demais e não recebem a resposta a todos.']]},
+
+{id:'info-win',s:'info',temas:['Windows 10'],top:3,t:'Windows 10',min:15,h:`
+<h4>Atalhos que mais caem</h4>
+<table class="tt"><tr><td>⊞ Win + D</td><td>Mostrar a área de trabalho</td><td>⊞ Win + E</td><td>Abrir o Explorador de Arquivos</td></tr>
+<tr><td>⊞ Win + L</td><td>Bloquear o computador</td><td>⊞ Win + R</td><td>Executar</td></tr>
+<tr><td>⊞ Win + I</td><td>Configurações</td><td>⊞ Win + Tab</td><td>Visão de Tarefas (áreas de trabalho virtuais)</td></tr>
+<tr><td>Alt + Tab</td><td>Alternar entre janelas</td><td>Ctrl + Shift + Esc</td><td>Gerenciador de Tarefas</td></tr>
+<tr><td>⊞ Win + V</td><td>Histórico da área de transferência</td><td>⊞ Win + Shift + S</td><td>Capturar parte da tela</td></tr>
+<tr><td>⊞ Win + M</td><td>Minimizar todas as janelas</td><td>⊞ Win + ← / →</td><td>Encaixar a janela na metade da tela</td></tr>
+<tr><td>F2</td><td>Renomear</td><td>Alt + F4</td><td>Fechar a janela ou o programa</td></tr>
+<tr><td>Ctrl + C / X / V</td><td>Copiar / Recortar / Colar</td><td>Ctrl + Z</td><td>Desfazer</td></tr></table>
+<h4>Lixeira e exclusão</h4>
+<ul><li><b>Delete:</b> envia para a Lixeira (dá para restaurar).</li>
+<li><b>Shift + Delete:</b> exclui <b>permanentemente</b>, sem passar pela Lixeira.</li>
+<li>Arquivos de <b>pen drive</b> e de <b>rede</b> excluídos em geral <b>não</b> vão para a Lixeira.</li>
+<li>Arquivo maior que o tamanho da Lixeira é excluído direto (com aviso).</li></ul>
+<h4>Arrastar arquivos</h4>
+<ul><li>Arrastar na <b>mesma unidade</b> = mover. Para <b>outra unidade</b> = copiar.</li>
+<li>Ctrl + arrastar = copiar. Shift + arrastar = mover. Alt + arrastar = criar atalho.</li></ul>
+<h4>Ferramentas de segurança</h4>
+<table class="tt"><tr><td><b>Windows Defender / Segurança do Windows</b></td><td>Antivírus e antimalware nativo.</td></tr>
+<tr><td><b>Firewall do Windows</b></td><td>Filtra o tráfego de rede; bloqueia conexões não autorizadas. Não é antivírus.</td></tr>
+<tr><td><b>BitLocker</b></td><td>Criptografa a unidade de disco inteira (não está em todas as edições, como a Home).</td></tr>
+<tr><td><b>Windows Update</b></td><td>Atualizações e correções de segurança.</td></tr>
+<tr><td><b>Histórico de Arquivos</b></td><td>Backup automático de versões dos arquivos.</td></tr></table>
+<h4>Outros pontos</h4>
+<ul><li><b>Extensão</b> indica o tipo do arquivo (.docx, .xlsx, .pdf, .exe). Pode ficar oculta.</li>
+<li>Nomes de arquivo não aceitam: <b>\\ / : * ? " &lt; &gt; |</b>.</li>
+<li><b>Atalho</b> aponta para o arquivo; apagar o atalho não apaga o original.</li>
+<li><b>OneDrive</b> é armazenamento em nuvem integrado ao Windows 10, não navegador.</li>
+<li>Windows 10 de 64 bits roda programas de 32 e 64 bits; o de 32 bits não roda os de 64.</li></ul>`,
+q:[['No Windows 10, o atalho Windows + L bloqueia o computador.','C','Win + L = bloquear.'],
+['A combinação Shift + Delete envia o arquivo selecionado para a Lixeira, de onde pode ser restaurado.','E','Shift + Delete exclui permanentemente, sem passar pela Lixeira.'],
+['O Firewall do Windows tem como principal função remover vírus já instalados no computador.','E','Firewall filtra conexões de rede; quem remove vírus é o antivírus.'],
+['Arrastar um arquivo de uma pasta do disco C para um pen drive, com o mouse, copia o arquivo.','C','Para unidade diferente, arrastar copia.'],
+['O BitLocker é o recurso do Windows que criptografa unidades de disco.','C','Criptografia de unidade inteira.']]},
+
+{id:'info-word',s:'info',temas:['Word e PowerPoint'],top:2,t:'Word e PowerPoint',min:15,h:`
+<h4>Word em português: atalhos clássicos</h4>
+<table class="tt"><tr><td>Ctrl + N</td><td><b>N</b>egrito</td><td>Ctrl + I</td><td><b>I</b>tálico</td><td>Ctrl + S</td><td><b>S</b>ublinhado</td></tr>
+<tr><td>Ctrl + B</td><td>Salvar</td><td>Ctrl + A</td><td>Abrir</td><td>Ctrl + O</td><td>Novo documento</td></tr>
+<tr><td>Ctrl + P</td><td>Imprimir</td><td>Ctrl + T</td><td>Selecionar <b>t</b>udo</td><td>F12</td><td>Salvar como</td></tr>
+<tr><td>Ctrl + E</td><td>Centralizar</td><td>Ctrl + J</td><td>Justificar</td><td>Ctrl + Q / G</td><td>Alinhar à esquerda / à direita</td></tr>
+<tr><td>Ctrl + L</td><td>Localizar</td><td>Ctrl + U</td><td>Substituir</td><td>F7</td><td>Ortografia e gramática</td></tr>
+<tr><td>Ctrl + Z</td><td>Desfazer</td><td>Ctrl + Enter</td><td>Quebra de página</td><td>Shift + F3</td><td>Alternar maiúsculas e minúsculas</td></tr></table>
+<div class="peg-box">⚠️ A banca usa a versão em português: Ctrl + S é <b>sublinhar</b>, não salvar. Ctrl + B é <b>salvar</b>.</div>
+<h4>Word: recursos</h4>
+<ul><li><b>Cabeçalho e rodapé:</b> área repetida em todas as páginas; clique duplo no topo ou na base para editar, ou guia Inserir. Pode variar por seção, primeira página ou páginas pares e ímpares.</li>
+<li><b>Quebra de seção:</b> permite orientação, margens e cabeçalhos diferentes no mesmo documento.</li>
+<li><b>Estilos</b> (Título 1, Título 2…) permitem gerar o <b>sumário automático</b> (guia Referências).</li>
+<li><b>Controlar alterações</b> (guia Revisão): registra o que cada pessoa mudou.</li>
+<li><b>Mala direta</b> (guia Correspondências): cartas iguais para muitos destinatários a partir de uma lista.</li>
+<li><b>Pincel de formatação:</b> copia a formatação de um trecho para outro.</li>
+<li>Formatos: <b>.docx</b> (padrão), .doc (antigo), .dotx (modelo), .pdf (pode salvar como PDF).</li></ul>
+<h4>PowerPoint</h4>
+<ul><li><b>F5:</b> apresentação desde o <b>primeiro</b> slide. <b>Shift + F5:</b> a partir do slide <b>atual</b>. <b>Esc:</b> encerra.</li>
+<li><b>Slide mestre:</b> define o layout, as fontes e os elementos que se repetem em todos os slides (como logotipo).</li>
+<li><b>Transição:</b> efeito <b>entre</b> slides. <b>Animação:</b> efeito em <b>objetos</b> dentro do slide.</li>
+<li><b>Modos de exibição:</b> Normal (edição), Classificação de Slides (miniaturas para reorganizar), Anotações, Modo de Exibição de Leitura e Apresentação de Slides.</li>
+<li><b>Anotações do orador:</b> aparecem para quem apresenta (modo do apresentador), não para a plateia.</li>
+<li>Formatos: <b>.pptx</b> (editável) e <b>.ppsx</b> (abre direto na apresentação).</li></ul>`,
+q:[['No Microsoft Word em português, o atalho Ctrl + S aplica o sublinhado ao texto selecionado.','C','Na versão pt-BR, Ctrl + S = sublinhado; salvar é Ctrl + B.'],
+['No PowerPoint, a tecla F5 inicia a apresentação a partir do slide atualmente selecionado.','E','F5 começa no primeiro slide; Shift + F5 começa no slide atual.'],
+['O slide mestre do PowerPoint permite definir elementos, como logotipo e fontes, que se repetem em todos os slides da apresentação.','C','Essa é a função do slide mestre.'],
+['No Word, o sumário automático é gerado a partir dos estilos de título aplicados no documento.','C','Guia Referências, com base nos estilos Título 1, Título 2 etc.'],
+['No PowerPoint, animação é o efeito visual aplicado na passagem de um slide para o seguinte.','E','Esse é o conceito de transição; animação se aplica a objetos do slide.']]},
+
+{id:'info-excel',s:'info',temas:['Excel'],top:2,t:'Excel: fórmulas, funções e referências',min:20,h:`
+<h4>O básico</h4>
+<ul><li>Toda fórmula começa com <b>=</b> (também aceita + ou −).</li>
+<li><b>:</b> (dois-pontos) = intervalo, “até”. =SOMA(A1:A4) soma A1, A2, A3 e A4.</li>
+<li><b>;</b> (ponto e vírgula) = “e”, separa argumentos. =SOMA(A1;A4) soma só A1 e A4.</li>
+<li><b>&amp;</b> junta textos: =A1&amp;" "&amp;B1.</li>
+<li>Ordem das operações: parênteses, <b>%</b>, <b>^</b> (potência), <b>* e /</b>, <b>+ e −</b>, depois &amp; e comparações. =2+3*2 dá <b>8</b>.</li></ul>
+<h4>Referências: o que mais cai</h4>
+<table class="tt"><tr><td><b>A1</b></td><td>Relativa: muda ao copiar.</td></tr>
+<tr><td><b>$A$1</b></td><td>Absoluta: não muda.</td></tr>
+<tr><td><b>$A1</b> / <b>A$1</b></td><td>Mista: trava só a coluna / só a linha.</td></tr></table>
+<p class="ex">Em C1 está =A1+$B$1. Copiada para <b>D3</b> (1 coluna à direita, 2 linhas abaixo): =<b>B3</b>+$B$1. A parte relativa anda, a absoluta fica.</p>
+<p>Referência a outra planilha: =Plan2!A1. A tecla <b>F4</b> alterna entre os tipos de referência.</p>
+<h4>Funções essenciais (nomes em português)</h4>
+<table class="tt"><tr><td><b>SOMA, MÉDIA, MÁXIMO, MÍNIMO</b></td><td>Óbvias. MÉDIA ignora células vazias e textos.</td></tr>
+<tr><td><b>MED / MODO</b></td><td>Mediana / valor que mais se repete.</td></tr>
+<tr><td><b>MAIOR(int;k) / MENOR(int;k)</b></td><td>k-ésimo maior / menor valor.</td></tr>
+<tr><td><b>CONT.NÚM</b></td><td>Conta células com <b>números</b>.</td></tr>
+<tr><td><b>CONT.VALORES</b></td><td>Conta células <b>não vazias</b> (qualquer conteúdo).</td></tr>
+<tr><td><b>CONTAR.VAZIO</b></td><td>Conta células vazias.</td></tr>
+<tr><td><b>CONT.SE(intervalo;critério)</b></td><td>Conta as que atendem ao critério: =CONT.SE(B1:B10;"&gt;1000").</td></tr>
+<tr><td><b>SOMASE(intervalo;critério;[soma])</b></td><td>Soma as que atendem ao critério.</td></tr>
+<tr><td><b>SE(teste;se_verdadeiro;se_falso)</b></td><td>=SE(A1&gt;=60;"Aprovado";"Reprovado").</td></tr>
+<tr><td><b>PROCV(valor;tabela;coluna;[FALSO])</b></td><td>Procura o valor na <b>1ª coluna</b> da tabela e devolve o dado da coluna indicada. FALSO (ou 0) = correspondência exata.</td></tr>
+<tr><td><b>ARRED(número;casas)</b></td><td>Arredonda.</td></tr>
+<tr><td><b>HOJE() / AGORA()</b></td><td>Data atual / data e hora atuais.</td></tr></table>
+<h4>Erros</h4>
+<table class="tt"><tr><td>#DIV/0!</td><td>Divisão por zero</td><td>#NOME?</td><td>Função escrita errado</td></tr>
+<tr><td>#REF!</td><td>Referência inválida (célula excluída)</td><td>#VALOR!</td><td>Tipo errado (texto em conta)</td></tr>
+<tr><td>#N/D</td><td>Valor não encontrado (PROCV)</td><td>####</td><td>Coluna estreita demais</td></tr></table>
+<h4>Recursos da guia Dados</h4>
+<p><b>Classificar</b> (ordena), <b>Filtro</b> (esconde linhas que não atendem ao critério, sem apagar), <b>Remover Duplicadas</b>, <b>Validação de Dados</b> (limita o que pode ser digitado). A <b>alça de preenchimento</b> (quadradinho no canto da célula) copia fórmulas e completa sequências (jan, fev, mar…).</p>`,
+q:[['No Excel, a fórmula =SOMA(A1:A3) soma os valores das células A1, A2 e A3, enquanto =SOMA(A1;A3) soma apenas A1 e A3.','C','Dois-pontos = intervalo; ponto e vírgula = células separadas.'],
+['Se a célula C1 contém =A1*$B$1 e essa fórmula é copiada para C2, o resultado em C2 será =A2*$B$2.','E','A referência absoluta não muda: =A2*$B$1.'],
+['A função CONT.VALORES conta apenas as células que contêm números.','E','CONT.VALORES conta células não vazias; CONT.NÚM conta números.'],
+['A fórmula =2+3*2 retorna o valor 10.','E','A multiplicação vem primeiro: 2 + 6 = 8.'],
+['O erro #DIV/0! indica tentativa de divisão por zero.','C','Correto.'],
+['Na função PROCV, o valor procurado deve estar na primeira coluna da tabela informada.','C','PROCV pesquisa sempre na primeira coluna do intervalo.']]},
+
+{id:'info-seg',s:'info',temas:['Segurança da informação'],top:5,t:'Segurança da informação, malwares e backup',min:20,h:`
+<h4>Princípios</h4>
+<p class="lead"><b>C</b>onfidencialidade (só quem pode vê), <b>I</b>ntegridade (não foi alterado), <b>D</b>isponibilidade (está acessível quando precisa) e <b>A</b>utenticidade (é quem diz ser). Mais o <b>não repúdio</b> (o autor não pode negar).</p>
+<h4>Pragas virtuais (malwares)</h4>
+<table class="tt"><tr><th>Praga</th><th>Como age</th></tr>
+<tr><td><b>Vírus</b></td><td>Infecta arquivos e programas; <b>precisa de um hospedeiro</b> e de que o usuário execute o arquivo.</td></tr>
+<tr><td><b>Worm</b></td><td>Se propaga <b>sozinho</b> pela rede, explorando falhas, <b>sem</b> hospedeiro; consome a rede.</td></tr>
+<tr><td><b>Cavalo de Troia (trojan)</b></td><td>Programa que parece útil, mas executa ações maliciosas escondidas.</td></tr>
+<tr><td><b>Spyware</b></td><td>Espiona e envia informações. Tipos: <b>keylogger</b> (teclas digitadas), <b>screenlogger</b> (tela e cliques), <b>adware</b> (propaganda).</td></tr>
+<tr><td><b>Ransomware</b></td><td>Criptografa os dados e exige <b>resgate</b>. Melhor defesa: backup atualizado e guardado fora do computador.</td></tr>
+<tr><td><b>Backdoor</b></td><td>Abre uma “porta dos fundos” para o invasor voltar.</td></tr>
+<tr><td><b>Bot / botnet</b></td><td>Computador controlado remotamente; uma rede de bots realiza ataques em massa.</td></tr>
+<tr><td><b>Rootkit</b></td><td>Esconde a presença do invasor e de outros malwares.</td></tr></table>
+<h4>Golpes e ataques</h4>
+<ul><li><b>Phishing:</b> mensagem ou site falso que imita banco, INSS etc. para roubar dados. É <b>engenharia social</b>: depende de enganar o usuário.</li>
+<li><b>Pharming:</b> altera o DNS para levar o usuário a um site falso mesmo digitando o endereço certo.</li>
+<li><b>DoS / DDoS:</b> sobrecarrega um serviço até deixá-lo indisponível (ataca a disponibilidade).</li>
+<li><b>Força bruta:</b> tenta todas as senhas possíveis.</li></ul>
+<h4>Defesas</h4>
+<ul><li><b>Antivírus:</b> detecta e remove malware. <b>Antispyware:</b> foca em espiões.</li>
+<li><b>Firewall:</b> controla o tráfego de rede (entrada e saída). <span class="peg">Não remove vírus.</span></li>
+<li><b>Autenticação em dois fatores</b>: algo que você sabe (senha) + algo que tem (celular, token) ou é (biometria).</li>
+<li><b>Atualizações</b> do sistema e dos programas corrigem falhas exploradas por worms.</li></ul>
+<h4>Criptografia e assinatura</h4>
+<ul><li><b>Simétrica:</b> uma só chave para cifrar e decifrar.</li>
+<li><b>Assimétrica:</b> par de chaves, pública e privada. Para sigilo: cifra com a <b>pública do destinatário</b>. Para <b>assinatura digital</b>: o autor assina com a sua <b>privada</b>, e qualquer um confere com a pública dele.</li>
+<li><b>Assinatura digital</b> garante autenticidade, integridade e não repúdio, mas <b>não</b> confidencialidade.</li>
+<li><b>Certificado digital:</b> documento eletrônico, emitido por uma autoridade certificadora, que liga a chave pública a uma pessoa ou site.</li></ul>
+<h4>Backup</h4>
+<table class="tt"><tr><th>Tipo</th><th>Copia</th><th>Para restaurar</th></tr>
+<tr><td><b>Completo (normal)</b></td><td>Tudo.</td><td>Só o último completo.</td></tr>
+<tr><td><b>Incremental</b></td><td>O que mudou desde o <b>último backup de qualquer tipo</b>. Mais rápido e menor.</td><td>Último completo + <b>todos</b> os incrementais seguintes.</td></tr>
+<tr><td><b>Diferencial</b></td><td>O que mudou desde o <b>último completo</b>. Cresce a cada dia.</td><td>Último completo + <b>só o último</b> diferencial.</td></tr></table>
+<div class="dica">💡 Regra 3-2-1: 3 cópias, em 2 tipos de mídia, 1 fora do local (ou na nuvem).</div>`,
+q:[['Diferentemente do vírus, o worm é capaz de se propagar automaticamente pela rede, sem necessidade de se anexar a outro programa.','C','Worm é autônomo; vírus precisa de hospedeiro.'],
+['O phishing é um golpe baseado em engenharia social, que busca induzir o usuário a fornecer dados pessoais por meio de mensagens ou sites falsos.','C','Depende de enganar a vítima.'],
+['A assinatura digital garante a confidencialidade da mensagem, impedindo que terceiros leiam seu conteúdo.','E','Garante autenticidade, integridade e não repúdio. Sigilo exige cifrar a mensagem.'],
+['Em uma rotina com backup completo no domingo e diferenciais nos demais dias, a restauração na quinta-feira exige o backup completo e todos os diferenciais da semana.','E','Basta o completo e o último diferencial.'],
+['O firewall é capaz de identificar e remover vírus já instalados nos arquivos do computador.','E','Firewall controla o tráfego; remoção é papel do antivírus.'],
+['O keylogger é um tipo de spyware que registra as teclas digitadas pelo usuário.','C','Correto.']]},
+/* ===== RACIOCÍNIO LÓGICO ===== */
+{id:'rl-prop',s:'rl',temas:['Tabela-verdade','Valoração'],top:[0,1],t:'Proposições, conectivos e tabela-verdade',min:20,h:`
+<h4>O que é proposição</h4>
+<p class="lead">Frase <b>declarativa</b> que pode ser julgada como <b>verdadeira (V) ou falsa (F)</b>, nunca as duas.</p>
+<table class="tt"><tr><th>É proposição</th><th>NÃO é proposição</th></tr>
+<tr><td>“O INSS é uma autarquia.”<br>“2 + 2 = 5.” (é falsa, mas é proposição)</td><td>Perguntas: “Você já se aposentou?”<br>Ordens: “Entregue o documento.”<br>Exclamações: “Que fila!”<br><b>Sentenças abertas:</b> “x + 3 = 7”, “Ele é técnico” (quem é ele?)<br>Paradoxos: “Esta frase é falsa.”</td></tr></table>
+<h4>Os conectivos e quando cada um é verdadeiro</h4>
+<table class="tt"><tr><th>Conectivo</th><th>Símbolo</th><th>Regra para decorar</th></tr>
+<tr><td><b>Negação</b> (não p)</td><td>~p ou ¬p</td><td>Inverte o valor.</td></tr>
+<tr><td><b>Conjunção</b> (p e q)</td><td>p ∧ q</td><td>Só é <b>V</b> se <b>as duas forem V</b>.</td></tr>
+<tr><td><b>Disjunção</b> (p ou q)</td><td>p ∨ q</td><td>Só é <b>F</b> se <b>as duas forem F</b>.</td></tr>
+<tr><td><b>Disjunção exclusiva</b> (ou p ou q)</td><td>p ⊻ q</td><td>V quando os valores são <b>diferentes</b>.</td></tr>
+<tr><td><b>Condicional</b> (se p, então q)</td><td>p → q</td><td>Só é <b>F</b> em <b>V → F</b> (“Vera Fischer”).</td></tr>
+<tr><td><b>Bicondicional</b> (p se e somente se q)</td><td>p ↔ q</td><td>V quando os valores são <b>iguais</b>.</td></tr></table>
+<table class="tt tv"><tr><th>p</th><th>q</th><th>p∧q</th><th>p∨q</th><th>p→q</th><th>p↔q</th><th>p⊻q</th></tr>
+<tr><td>V</td><td>V</td><td>V</td><td>V</td><td>V</td><td>V</td><td>F</td></tr>
+<tr><td>V</td><td>F</td><td>F</td><td>V</td><td><b>F</b></td><td>F</td><td>V</td></tr>
+<tr><td>F</td><td>V</td><td>F</td><td>V</td><td>V</td><td>F</td><td>V</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>F</td><td>V</td><td>V</td><td>F</td></tr></table>
+<h4>Número de linhas da tabela-verdade</h4>
+<p><b>2ⁿ</b>, em que n é o número de proposições <b>simples diferentes</b>. Com p, q e r: 2³ = 8 linhas. Repetir p várias vezes não aumenta n.</p>
+<div class="peg-box">⚠️ <b>Pegadinhas de leitura:</b>
+<ul><li>“<b>Mas</b>” e “<b>embora</b>” funcionam como “e” na lógica; “<b>nem</b>” equivale a “e não”.</li>
+<li>“<b>Quando</b> p, q”, “p <b>implica</b> q”, “p é <b>suficiente</b> para q”, “q é <b>necessário</b> para p”, “<b>Todo</b> p é q” = <b>se p, então q</b>.</li>
+<li>“q, <b>se</b> p” também é p → q: a condição vem depois do “se”.</li></ul></div>
+<h4>Valoração: descobrir o valor de cada proposição</h4>
+<p>Quando o item diz que uma composta é verdadeira (ou falsa), comece pelo conectivo que dá <b>um caso só</b>:</p>
+<ul><li>“p ∧ q” é V → p = V e q = V.</li><li>“p ∨ q” é F → p = F e q = F.</li><li>“p → q” é F → p = V e q = F.</li></ul>
+<p>Depois use esses valores nas outras proposições.</p>`,
+q:[['A sentença “Feche a porta ao sair” é uma proposição lógica, pois pode ser julgada como verdadeira ou falsa.','E','Ordens não são proposições: não admitem valor V ou F.'],
+['A proposição “Se o segurado cumpriu a carência, então tem direito ao benefício” é falsa apenas quando o segurado cumpriu a carência e não tem direito ao benefício.','C','A condicional só é falsa em V → F.'],
+['A tabela-verdade da proposição (P ∧ Q) → (R ∨ P) possui 16 linhas.','E','São 3 proposições simples distintas (P, Q, R): 2³ = 8 linhas.'],
+['Se “Ana é técnica ou João é analista” é falsa, então Ana não é técnica.','C','A disjunção só é falsa quando as duas partes são falsas.'],
+['A frase “x é maior que 10” é uma sentença aberta e, por isso, não é proposição.','C','O valor depende de x, que não foi definido.']]},
+
+{id:'rl-equiv',s:'rl',temas:['Negação','Equivalências'],top:2,t:'Negações e equivalências',min:20,h:`
+<p class="lead">É o assunto que <b>mais cai</b> em lógica na Cebraspe. Decore a tabela abaixo.</p>
+<h4>Negações</h4>
+<table class="tt"><tr><th>Proposição</th><th>Negação</th></tr>
+<tr><td>p ∧ q (p e q)</td><td><b>~p ∨ ~q</b> (não p ou não q)</td></tr>
+<tr><td>p ∨ q (p ou q)</td><td><b>~p ∧ ~q</b> (não p e não q)</td></tr>
+<tr><td>p → q (se p, então q)</td><td><b>p ∧ ~q</b> (p e não q) — “mantém a primeira E nega a segunda”</td></tr>
+<tr><td>p ↔ q</td><td>p ⊻ q (ou p ou q)</td></tr>
+<tr><td><b>Todo</b> A é B</td><td><b>Algum</b> A <b>não</b> é B</td></tr>
+<tr><td><b>Nenhum</b> A é B</td><td><b>Algum</b> A é B</td></tr>
+<tr><td><b>Algum</b> A é B</td><td><b>Nenhum</b> A é B</td></tr></table>
+<div class="peg-box">⚠️ A negação da condicional <b>não</b> é outra condicional. “Se chove, então fico em casa” → negação: “<b>Chove e não fico em casa</b>”. A banca oferece “Se não chove, não fico em casa” como negação: <b>errado</b>.</div>
+<div class="peg-box">⚠️ A negação de “Todo servidor é pontual” <b>não</b> é “Nenhum servidor é pontual”. É “<b>Algum servidor não é pontual</b>” (basta um).</div>
+<h4>Equivalências da condicional (as duas que caem)</h4>
+<table class="tt"><tr><td><b>Contrapositiva</b></td><td>p → q ≡ <b>~q → ~p</b> (inverte e nega as duas)</td><td>“Se estudo, passo” ≡ “Se não passo, não estudei”.</td></tr>
+<tr><td><b>Ou</b></td><td>p → q ≡ <b>~p ∨ q</b> (nega a primeira, “ou”, mantém a segunda)</td><td>“Se estudo, passo” ≡ “Não estudo ou passo”.</td></tr></table>
+<p>Não são equivalentes a p → q: <b>q → p</b> (recíproca) e <b>~p → ~q</b> (inversa). A banca vive oferecendo essas duas.</p>
+<h4>Outras equivalências úteis</h4>
+<ul><li>p ↔ q ≡ (p → q) ∧ (q → p)</li>
+<li>~(~p) ≡ p (dupla negação)</li>
+<li>Leis de De Morgan: ~(p ∧ q) ≡ ~p ∨ ~q e ~(p ∨ q) ≡ ~p ∧ ~q</li></ul>
+<div class="dica">💡 Na dúvida, monte a tabela-verdade das duas proposições: se as colunas finais forem iguais em todas as linhas, são equivalentes.</div>`,
+q:[['A negação de “O segurado cumpriu a carência e manteve a qualidade de segurado” é “O segurado não cumpriu a carência ou não manteve a qualidade de segurado”.','C','Lei de De Morgan: ~(p ∧ q) ≡ ~p ∨ ~q.'],
+['A negação de “Se o pedido estiver completo, então será deferido” é “Se o pedido não estiver completo, então não será deferido”.','E','Negação da condicional: “O pedido está completo e não será deferido” (p ∧ ~q).'],
+['A proposição “Se Maria é aposentada, então ela recebe benefício” é equivalente a “Se Maria não recebe benefício, então ela não é aposentada”.','C','Contrapositiva: p → q ≡ ~q → ~p.'],
+['A negação de “Todos os técnicos foram aprovados” é “Nenhum técnico foi aprovado”.','E','A negação correta é “Algum técnico não foi aprovado”.'],
+['“Se chove, a rua molha” é equivalente a “Não chove ou a rua molha”.','C','p → q ≡ ~p ∨ q.']]},
+
+{id:'rl-taut',s:'rl',temas:['Tautologia'],top:2,t:'Tautologia, contradição e contingência',min:10,h:`
+<table class="tt"><tr><th>Tipo</th><th>Definição</th><th>Exemplo</th></tr>
+<tr><td><b>Tautologia</b></td><td>Sempre <b>V</b>, em todas as linhas.</td><td>p ∨ ~p; p → p; (p ∧ q) → p</td></tr>
+<tr><td><b>Contradição</b></td><td>Sempre <b>F</b>, em todas as linhas.</td><td>p ∧ ~p</td></tr>
+<tr><td><b>Contingência</b></td><td>Às vezes V, às vezes F.</td><td>p → q; p ∨ q</td></tr></table>
+<h4>Atalho para provar tautologia</h4>
+<p class="lead">Em vez de montar a tabela inteira, tente <b>fazer a proposição ser falsa</b>. Se for impossível, é tautologia.</p>
+<p class="ex">Exemplo: p → (q → p). Para ser F, precisa p = V e (q → p) = F. Mas q → p só é F se p = F, o que contradiz p = V. <b>Impossível ser F → tautologia.</b></p>
+<h4>Argumento válido</h4>
+<p>Um argumento é <b>válido</b> quando, sendo todas as premissas verdadeiras, a conclusão é <b>obrigatoriamente</b> verdadeira. A validade não depende de as premissas serem verdadeiras no mundo real.</p>
+<ul><li><b>Modus ponens</b> (válido): p → q; p; logo q.</li>
+<li><b>Modus tollens</b> (válido): p → q; ~q; logo ~p.</li>
+<li><b>Falácia da afirmação do consequente</b> (inválido): p → q; q; logo p.</li>
+<li><b>Falácia da negação do antecedente</b> (inválido): p → q; ~p; logo ~q.</li></ul>`,
+q:[['A proposição P ∨ ~P é uma tautologia.','C','Uma das duas partes é sempre verdadeira.'],
+['A proposição (P ∧ Q) → P é uma contingência, pois seu valor depende de Q.','E','Sempre que P ∧ Q é V, P é V; nunca ocorre V → F. É tautologia.'],
+['O argumento “Se estudo, passo. Passei. Logo, estudei” é válido.','E','Afirmação do consequente: falácia.'],
+['O argumento “Se o segurado é inválido, recebe aposentadoria. Ele não recebe aposentadoria. Logo, não é inválido” é válido.','C','Modus tollens.']]},
+
+{id:'rl-conj',s:'rl',temas:['Conjuntos'],top:3,t:'Conjuntos e diagramas',min:15,h:`
+<h4>Operações</h4>
+<table class="tt"><tr><td><b>União</b> A ∪ B</td><td>Elementos de A <b>ou</b> de B (ou dos dois).</td></tr>
+<tr><td><b>Interseção</b> A ∩ B</td><td>Elementos de A <b>e</b> de B ao mesmo tempo.</td></tr>
+<tr><td><b>Diferença</b> A − B</td><td>Elementos de A que <b>não</b> estão em B.</td></tr>
+<tr><td><b>Complementar</b></td><td>O que falta para completar o universo.</td></tr>
+<tr><td><b>Subconjunto</b> A ⊂ B</td><td>Todo elemento de A está em B. O vazio é subconjunto de todos.</td></tr></table>
+<h4>A fórmula que resolve quase tudo</h4>
+<p class="lead">n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</p>
+<p>Com três conjuntos: n(A∪B∪C) = n(A) + n(B) + n(C) − n(A∩B) − n(A∩C) − n(B∩C) + n(A∩B∩C).</p>
+<h4>Método do diagrama (o mais seguro)</h4>
+<ol><li>Desenhe os círculos.</li><li>Preencha <b>de dentro para fora</b>: primeiro a interseção de todos, depois as interseções de dois, por último o “só A”.</li><li>Não esqueça quem está <b>fora</b> de todos os conjuntos.</li></ol>
+<p class="ex">Exemplo: numa agência, 50 segurados pediram aposentadoria, 30 pediram pensão e 10 pediram as duas. Quantos fizeram ao menos um pedido? 50 + 30 − 10 = <b>70</b>. Só aposentadoria: 50 − 10 = <b>40</b>.</p>
+<h4>Número de subconjuntos</h4>
+<p>Um conjunto com n elementos tem <b>2ⁿ</b> subconjuntos (incluindo o vazio e ele mesmo).</p>
+<div class="peg-box">⚠️ “Pelo menos um” = união. “Apenas um” = união menos as interseções. “Ambos” = interseção.</div>`,
+q:[['Se, em um grupo, 40 pessoas leem jornal, 25 leem revista e 10 leem os dois, então 55 pessoas leem pelo menos um deles.','C','40 + 25 − 10 = 55.'],
+['No mesmo grupo, o número de pessoas que leem apenas jornal é 40.','E','Apenas jornal: 40 − 10 = 30.'],
+['O conjunto {1, 2, 3} possui 8 subconjuntos.','C','2³ = 8, incluindo o vazio e o próprio conjunto.'],
+['Se A ⊂ B, então A ∩ B = B.','E','Se A está contido em B, A ∩ B = A (e A ∪ B = B).']]},
+
+{id:'rl-pct',s:'rl',temas:['Porcentagem'],top:4,t:'Porcentagem sem sofrimento',min:15,h:`
+<h4>Fator multiplicador: a ferramenta principal</h4>
+<table class="tt"><tr><th>Situação</th><th>Multiplique por</th></tr>
+<tr><td>Aumento de 10%</td><td>1,10</td></tr><tr><td>Aumento de 25%</td><td>1,25</td></tr>
+<tr><td>Desconto de 10%</td><td>0,90</td></tr><tr><td>Desconto de 30%</td><td>0,70</td></tr></table>
+<h4>Aumentos e descontos sucessivos</h4>
+<p class="lead">Multiplique os fatores. <span class="peg">Nunca some as porcentagens.</span></p>
+<p class="ex">Aumento de 10% seguido de desconto de 10%: 1,10 × 0,90 = 0,99 → <b>queda de 1%</b>, não zero.<br>Dois aumentos de 20%: 1,2 × 1,2 = 1,44 → aumento de <b>44%</b>, não 40%.</p>
+<h4>Variação percentual</h4>
+<p>variação = (valor novo − valor antigo) ÷ valor antigo × 100. Sempre divida pelo valor <b>inicial</b>.</p>
+<p class="ex">Benefício de R$ 1.500 passou para R$ 1.650: (150 ÷ 1.500) × 100 = <b>10%</b>.</p>
+<h4>Cálculo de cabeça</h4>
+<ul><li>10% = divide por 10. 1% = divide por 100. 5% = metade de 10%.</li>
+<li>15% = 10% + 5%. 20% = 10% × 2.</li>
+<li>x% de y = y% de x: 8% de 50 = 50% de 8 = <b>4</b>.</li></ul>
+<h4>Pontos percentuais × porcentagem</h4>
+<p>A taxa subiu de 10% para 12%: subiu <b>2 pontos percentuais</b>, ou <b>20%</b> em termos relativos (2 ÷ 10).</p>
+<div class="peg-box">⚠️ Desconto de 20% sobre um valor que antes subiu 20% <b>não</b> volta ao original: 1,2 × 0,8 = 0,96 (4% a menos).</div>
+<div class="dica">💡 Contribuição de 11% sobre o salário de contribuição: se a contribuição foi R$ 220, o salário de contribuição é 220 ÷ 0,11 = R$ 2.000.</div>`,
+q:[['Um valor que sofre aumento de 10% e, em seguida, desconto de 10% retorna ao valor original.','E','1,1 × 0,9 = 0,99: fica 1% menor.'],
+['Dois aumentos sucessivos de 20% equivalem a um aumento único de 44%.','C','1,2 × 1,2 = 1,44.'],
+['Se um benefício passou de R$ 2.000 para R$ 2.300, o reajuste foi de 15%.','C','300 ÷ 2.000 = 0,15.'],
+['Se uma taxa passou de 8% para 10%, houve aumento de 2%.','E','Aumento de 2 pontos percentuais, que corresponde a 25% em termos relativos (2 ÷ 8).'],
+['Se a contribuição de 20% de um contribuinte individual foi de R$ 300, seu salário de contribuição é de R$ 1.500.','C','300 ÷ 0,20 = 1.500.']]},
+
+];
+TEO.forEach(L=>{L.tops=[].concat(L.top);(L.q||[]).forEach((x,i)=>QB.push({id:'teo-'+L.id+'-'+(i+1),s:L.s,tema:L.temas[0],t:x[0],g:x[1],c:x[2],f:'Aula: '+L.t,aula:L.id}))});
 const NBANK=QB.filter(x=>!x.vr).length, NVAR=QB.length-NBANK, NFAM=FATOS.length;
 const QSUBJ={prev:'Seguridade Social',adm:'Direito Administrativo',const:'Direito Constitucional',etica:'Ética no Serviço Público',port:'Língua Portuguesa',rl:'Raciocínio Lógico',info:'Informática'};
 const QSUBJ_ORD=['prev','port','const','adm','etica','info','rl'];
@@ -3976,7 +5168,7 @@ function renderSession(key){
    ${txBlock(x)}
    <div class="qtxt">${esc(x.t)}</div>
    ${ans?`<div class="qres ${st}"><b>${st==='ok'?'Você acertou.':'Você errou.'}</b> Gabarito: <b>${x.g==='C'?'CERTO':'ERRADO'}</b>${ses.mark?` · você marcou ${ses.mark==='C'?'Certo':'Errado'}`:''}${extra}</div>
-     <div class="qcom">${esc(x.c)}</div><div class="qfund"><b>Fundamento:</b> ${esc(x.f||'')}</div>`
+     <div class="qcom">${esc(x.c)}</div><div class="qfund"><b>Fundamento:</b> ${esc(x.f||'')}</div>${aulaLink(x)}`
     :`<div class="qconf" role="group" aria-label="Grau de certeza"><button class="${ses.guess?'':'on'}" data-qs="cert">✔ Tenho certeza</button><button class="${ses.guess?'on g':''}" data-qs="guess">🎲 Vou chutar <kbd>G</kbd></button></div>
      <div class="qbtns"><button class="qbtn c" data-qr="C">Certo</button><button class="qbtn e" data-qr="E">Errado</button><button class="qbtn b" data-qr="B">Pular</button></div>`}
    ${toolsHTML(x)}
@@ -4192,7 +5384,7 @@ function simResultHTML(){
     <p>${elim}</p>${simExtraHTML()}<table class="qst-t">${Object.entries(by).map(([s,v])=>`<tr><td>${QSUBJ[s]}</td><td>${v.ok} ✓</td><td>${v.er} ✗</td><td>${v.br} branco</td><td><b>líq. ${v.ok-v.er}</b></td></tr>`).join('')}</table>
     <div class="qf-actions"><button class="btn ghost" id="simNew">Novo simulado</button></div></div>
    <h3 class="qh">Correção comentada</h3>${items.map((x,i)=>{const r=SIM.resp[x.id];const st=!r?'br':r===x.g?'ok':'err';
-     return `<details class="card simrev ${st}"><summary><b>${i+1}.</b> ${esc(QSHORT[x.s])} · ${esc(x.tema)} · ${st==='ok'?'✓ acertou':st==='err'?'✗ errou':'— branco'} (gab. ${x.g})</summary>${txBlock(x)}<div class="qtxt">${esc(x.t)}</div><div class="qcom">${esc(x.c)}</div><div class="qfund"><b>Fundamento:</b> ${esc(x.f||'')}</div></details>`}).join('')}`;
+     return `<details class="card simrev ${st}"><summary><b>${i+1}.</b> ${esc(QSHORT[x.s])} · ${esc(x.tema)} · ${st==='ok'?'✓ acertou':st==='err'?'✗ errou':'— branco'} (gab. ${x.g})</summary>${txBlock(x)}<div class="qtxt">${esc(x.t)}</div><div class="qcom">${esc(x.c)}</div><div class="qfund"><b>Fundamento:</b> ${esc(x.f||'')}</div>${aulaLink(x)}</details>`}).join('')}`;
 }
 function simExtraHTML(){
   const {ok,er,gu,end}=SIM.res, done=ok+er, per=done?(end-SIM.start)/done:0, n=SIM.ids.length, proj=per*n;
@@ -4350,8 +5542,8 @@ function pwDayHTML(D,big){
   if(D.sunday)return `<div class="pw-day sun"><div class="pw-lbl">${big?'Hoje · ':''}${WD[0]} ${pd(D.ds).getDate()}/${pd(D.ds).getMonth()+1}</div><b>${esc(D.titulo)}</b><p class="muted">${esc(D.desc)}</p>${big?`<div class="qf-actions"><button class="btn" data-pw="tm-dom">⏱ Iniciar sessão de domingo</button><button class="btn ghost" data-pw="sim">Abrir Simulado</button></div>`:''}</div>`;
   const done=!!PW.done[D.ds];
   return `<div class="pw-day ${done?'ok':''}"><div class="pw-lbl">${big?'Hoje · ':''}${WD[D.wd]} ${pd(D.ds).getDate()}/${pd(D.ds).getMonth()+1}${D.cycle?` · ciclo ${D.cycle+1} (revisão)`:''}${done?' · ✓ feito':''}</div>
-   <div class="pw-blk" style="--c:var(--c-prev)"><span class="pw-min">80 min</span><div><b>Seguridade${D.part?' (continuação)':''}:</b> ${esc(D.B[0])}${big?`<div class="pw-acts"><button class="lnk" data-pw="lei">📖 abrir na Lei Seca</button>${pwQuestions(D.B).length?`<button class="lnk" data-pw="q">▶ ${pwQuestions(D.B).length} questões do bloco</button>`:'<span class="muted">sem questões no app para este bloco: use os 80 min em leitura e resumo</span>'}</div>`:''}</div></div>
-   <div class="pw-blk" style="--c:${D.P.cor}"><span class="pw-min">40 min</span><div><b>${esc(D.P.nome)}:</b> ${esc(D.p1Topic)}${big?`<div class="pw-acts"><button class="lnk" data-pw="p1q">▶ questões de ${esc(QSHORT[D.p1])}</button>${D.p1TopicId?`<button class="lnk" data-pw="p1done" data-tid="${D.p1TopicId}">✓ marcar tópico como estudado</button>`:''}</div>`:''}</div></div>
+   <div class="pw-blk" style="--c:var(--c-prev)"><span class="pw-min">80 min</span><div><b>Seguridade${D.part?' (continuação)':''}:</b> ${esc(D.B[0])}${big?`<div class="pw-acts"><button class="lnk" data-pw="lei">📖 abrir na Lei Seca</button>${aulaBtn(aulaTopic('prev',D.B[1]),'📘 quadro-resumo')}${pwQuestions(D.B).length?`<button class="lnk" data-pw="q">▶ ${pwQuestions(D.B).length} questões do bloco</button>`:'<span class="muted">sem questões no app para este bloco: use os 80 min em leitura e resumo</span>'}</div>`:''}</div></div>
+   <div class="pw-blk" style="--c:${D.P.cor}"><span class="pw-min">40 min</span><div><b>${esc(D.P.nome)}:</b> ${esc(D.p1Topic)}${big?`<div class="pw-acts">${aulaBtn(aulaTid(D.p1,D.p1TopicId),'📘 aula do tópico')}<button class="lnk" data-pw="p1q">▶ questões de ${esc(QSHORT[D.p1])}</button>${D.p1TopicId?`<button class="lnk" data-pw="p1done" data-tid="${D.p1TopicId}">✓ marcar tópico como estudado</button>`:''}</div>`:''}</div></div>
    ${big?`<div class="qf-actions"><button class="btn" data-pw="tm">⏱ Iniciar sessão de 2h</button><button class="btn ghost" data-pw="done">${done?'Desmarcar dia':'✓ Marcar dia como feito'}</button></div>`:''}</div>`;
 }
 function renderPW(){
@@ -4767,6 +5959,72 @@ $('#mkBtn').onclick=e=>{S.mk=!S.mk;LS.set('mk',S.mk);e.currentTarget.classList.t
 $('#memBtn').onclick=e=>{S.memo=!S.memo;e.currentTarget.classList.toggle('on',S.memo);renderLei();if(S.memo)toast('Trechos marcados escondidos. Tente lembrar e toque para conferir.')};
 $('#leiHist').onchange=e=>{S.hf=+e.target.value;renderLei()};
 
+/* ---------- Aulas ---------- */
+let AU_CUR=null, AU_S=LS.get('aus','all');
+const AU_ORD=['prev','port','const','adm','etica','info','rl'];
+const auDone=()=>LS.get('aulas',{});
+function aulaFor(x){if(!x)return null;if(x.aula)return TEO.find(l=>l.id===x.aula)||null;return TEO.find(l=>l.s===x.s&&l.temas.includes(x.tema))||null}
+function aulaLink(x){const L=aulaFor(x);return L?`<button class="lnk au-lnk" data-aula="${L.id}">📘 Rever a teoria: ${esc(L.t)}</button>`:''}
+function aulaTopic(s,i){return i==null?null:TEO.find(l=>l.s===s&&l.tops.includes(+i))||null}
+function aulaTid(s,tid){if(!tid||!String(tid).startsWith(s+'-'))return null;const i=+String(tid).slice(s.length+1);return isNaN(i)?null:aulaTopic(s,i)}
+function aulaBtn(L,txt){return L?`<button class="lnk" data-aula="${L.id}">${txt}</button>`:''}
+function openAula(id){AU_CUR=id;go('aulas')}
+function auPerf(L){let n=0,ok=0;Object.entries(Q.a).forEach(([id,a])=>{const x=qById(id);if(x&&x.s===L.s&&L.temas.includes(x.tema)){n+=a.n||0;ok+=a.ok||0}});return{n,ok,p:n?Math.round(ok/n*100):null}}
+function auQs(L){return QB.filter(x=>x.s===L.s&&L.temas.includes(x.tema)).length}
+function renderAulas(){
+  const box=$('#auBox'),D=auDone();
+  if(AU_CUR){const L=TEO.find(l=>l.id===AU_CUR);if(L)return renderAula(L,box,D);AU_CUR=null}
+  const ord=TEO.slice().sort((a,b)=>AU_ORD.indexOf(a.s)-AU_ORD.indexOf(b.s));
+  const tot=TEO.length, dn=TEO.filter(l=>D[l.id]).length;
+  const chips=['all',...AU_ORD].map(s=>{const ls=s==='all'?TEO:TEO.filter(l=>l.s===s);return `<button data-aus="${s}" class="${AU_S===s?'on':''}">${s==='all'?'Todas':esc(QSHORT[s])}<em>${ls.filter(l=>D[l.id]).length}/${ls.length}</em></button>`}).join('');
+  const grp={};ord.filter(l=>AU_S==='all'||l.s===AU_S).forEach(l=>(grp[l.s]=grp[l.s]||[]).push(l));
+  const cards=Object.entries(grp).map(([s,ls])=>`<div class="au-grp">${esc(QSUBJ[s])}</div><div class="au-list">${ls.map(l=>{const P=subjById(l.s),pf=auPerf(l),weak=pf.n>=4&&pf.p<60;
+    return `<button class="au-card ${D[l.id]?'done':''}" data-aula="${l.id}" style="--c:${P?P.cor:'var(--accent)'}"><span class="au-ic">${D[l.id]?'✓':'📘'}</span><span><b>${esc(l.t)}</b><small>${l.min} min · teste com ${l.q.length} itens${pf.n?` · <span class="${weak?'au-weak':''}">${pf.p}% de acerto${weak?' · ponto fraco':''}</span>`:''}</small></span></button>`}).join('')}</div>`).join('');
+  box.innerHTML=`<h1 class="vt">Aulas</h1>
+  <p class="vs">Teoria direta ao ponto, com as pegadinhas da banca. Leia a aula, faça o teste rápido e depois treine as questões do tema. Na Seguridade, a aula é um quadro-resumo; o texto completo está na Lei Seca.</p>
+  <div class="au-prog"><span><b>${dn}</b> de ${tot} aulas concluídas</span><div class="bar"><i style="width:${Math.round(dn/tot*100)}%"></i></div></div>
+  <div class="au-chips">${chips}</div>${cards}`;
+}
+function renderAula(L,box,D){
+  const P=subjById(L.s), list=TEO.slice().sort((a,b)=>AU_ORD.indexOf(a.s)-AU_ORD.indexOf(b.s)), i=list.indexOf(L), prv=list[i-1], nxt=list[i+1], nq=auQs(L);
+  const qs=L.q.map((x,k)=>{const id='teo-'+L.id+'-'+(k+1);return `<div class="au-q" data-auq="${id}"><p><b>${k+1}.</b> ${esc(x[0])}</p><div class="au-bt"><button data-r="C">Certo</button><button data-r="E">Errado</button></div><div class="au-res"></div></div>`}).join('');
+  box.innerHTML=`<button class="lnk" data-auback="1">← Todas as aulas</button>
+  <div class="au-head" style="margin-top:10px"><span class="tag" style="background:color-mix(in srgb,${P?P.cor:'var(--accent)'} 16%,transparent);color:${P?P.cor:'var(--accent)'}">${esc(QSUBJ[L.s])}</span><span class="muted">${L.min} min de leitura</span>${D[L.id]?'<span class="tag t-hist">✓ concluída</span>':''}</div>
+  <h1 class="vt" style="margin-top:4px">${esc(L.t)}</h1>
+  <div class="au-body">${L.h}</div>
+  <div class="au-quiz"><h2 class="pn-h">Teste rápido <small>· Certo ou Errado, como na prova</small></h2>${qs}</div>
+  <div class="au-acts"><button class="btn" data-audone="${L.id}">${D[L.id]?'✓ Concluída · desmarcar':'✓ Concluí esta aula'}</button>${L.s==='rl'?`<button class="btn ghost" data-autrain="${L.id}">∞ Treinar questões infinitas deste tema</button>`:nq?`<button class="btn ghost" data-autrain="${L.id}">▶ Treinar ${nq} questões deste tema</button>`:''}</div>
+  <div class="au-nav">${prv?`<button class="btn ghost" data-aula="${prv.id}">← ${esc(prv.t)}</button>`:'<span></span>'}${nxt?`<button class="btn ghost" data-aula="${nxt.id}">${esc(nxt.t)} →</button>`:''}</div>`;
+  window.scrollTo({top:0});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-aula]');if(!b)return;e.preventDefault();e.stopPropagation();const dl=b.closest('dialog');if(dl)dl.close();openAula(b.dataset.aula)},true);
+$('#auBox').addEventListener('click',e=>{
+  const c=e.target.closest('[data-aus]');if(c){AU_S=c.dataset.aus;LS.set('aus',AU_S);renderAulas();return}
+  if(e.target.closest('[data-auback]')){AU_CUR=null;renderAulas();window.scrollTo({top:0});return}
+  const d=e.target.closest('[data-audone]');if(d){const D=auDone(),id=d.dataset.audone;if(D[id])delete D[id];else D[id]=Date.now();LS.set('aulas',D);renderAulas();if(D[id])toast('Aula concluída. Agora treine as questões do tema.');return}
+  const t=e.target.closest('[data-autrain]');if(t){const L=TEO.find(l=>l.id===t.dataset.autrain);go('questoes');qTab('resolver');QF=Object.assign({},QF,{s:[L.s],tema:L.temas.slice(),st:'all',o:'all',g:'',kw:'',ord:'new',n:20});saveQF();renderFilters();startResolve();return}
+  const r=e.target.closest('.au-q [data-r]');if(r){const box=r.closest('.au-q'),x=qById(box.dataset.auq);if(!x||box.dataset.done)return;box.dataset.done=1;const ok=r.dataset.r===x.g;
+    record(x,r.dataset.r,{});box.classList.add(ok?'ok':'err');box.querySelectorAll('[data-r]').forEach(b=>b.disabled=true);
+    box.querySelector('.au-res').innerHTML=`<b class="${ok?'ok':'err'}">${ok?'✓ Acertou':'✗ Errou'}</b> · gabarito: ${x.g==='C'?'Certo':'Errado'}. ${esc(x.c)}`}
+});
+function mentorCard(D){
+  const done=auDone(), stat={};
+  Object.entries(Q.a).forEach(([id,a])=>{const x=qById(id);if(!x||!x.tema)return;const k=x.s+'|'+x.tema;const o=stat[k]=stat[k]||{s:x.s,t:x.tema,n:0,ok:0};o.n+=a.n||0;o.ok+=a.ok||0});
+  const weak=Object.values(stat).filter(o=>o.n>=5&&o.ok/o.n<0.7).sort((a,b)=>a.ok/a.n-b.ok/b.n).slice(0,3);
+  const due=allItems().filter(x=>isDue(x.id)).length;
+  const items=[];
+  if(!D.sunday){const L=aulaTid(D.p1,D.p1TopicId);if(L)items.push(`<li>📘 <b>Aula de hoje (P1):</b> ${esc(L.t)}${done[L.id]?' <span class="muted">· já lida, faça só as questões</span>':''}<br>${aulaBtn(L,'abrir a aula')}</li>`);
+    const S=aulaTopic('prev',D.B[1]);if(S)items.push(`<li>⚖️ <b>Quadro-resumo da Seguridade:</b> ${esc(S.t)}<br>${aulaBtn(S,'abrir o quadro')}</li>`)}
+  weak.forEach(o=>{const L=TEO.find(l=>l.s===o.s&&l.temas.includes(o.t));items.push(`<li>⚠️ <b>Ponto fraco:</b> ${esc(o.t)} (${esc(QSHORT[o.s])}) · ${Math.round(o.ok/o.n*100)}% em ${o.n} respostas<br>${L?aulaBtn(L,'rever a aula'):''}<button class="lnk" data-qtrain-pn="${o.s}|${esc(o.t)}">treinar o tema</button></li>`)});
+  if(due)items.push(`<li>🔁 <b>${due} questão(ões) para revisar hoje</b> (erros que voltam no tempo certo)<br><button class="lnk" data-pn-rev="1">abrir a revisão</button></li>`);
+  if(!weak.length)items.push(`<li>🎯 ${Object.keys(Q.a).length<30?'Resolva pelo menos 30 questões para eu apontar seus pontos fracos.':'Nenhum tema abaixo de 70% de acerto. Continue assim e faça o simulado de domingo.'}</li>`);
+  return `<div class="card pad pn-mentor"><h2 class="pn-h">Seu mentor <small>· o que fazer agora</small></h2><ul class="pn-ment">${items.join('')}</ul><p class="muted" style="margin:10px 0 0">Aulas concluídas: ${TEO.filter(l=>done[l.id]).length} de ${TEO.length}</p></div>`;
+}
+$('#pnBox').addEventListener('click',e=>{
+  const t=e.target.closest('[data-qtrain-pn]');if(t){const[s,tema]=t.dataset.qtrainPn.split('|');go('questoes');qTab('resolver');QF=Object.assign({},QF,{s:[s],tema:[tema],st:'all',o:'all',g:'',kw:'',ord:'new',n:20});saveQF();renderFilters();startResolve();return}
+  if(e.target.closest('[data-pn-rev]')){go('questoes');qTab('revisao');try{startReview()}catch(x){}}
+});
+
 /* ---------- Painel ---------- */
 const MAIS_V=['calendario','simulado','metodo','raiox'];
 function pwWeekDays(){
@@ -4797,13 +6055,13 @@ function renderPainel(){
   }else{
     const nq=pwQuestions(D.B).length;
     hoje=`<div class="pn-blk"><div class="pn-bi" style="--c:var(--c-prev)">⚖️</div><div><b>Seguridade · 80 min${D.part?' (continuação)':''}</b><span>${esc(D.B[0])}</span></div></div>
-    <div class="pn-blk"><div class="pn-bi" style="--c:${D.P.cor}">📚</div><div><b>${esc(D.P.nome)} · 40 min</b><span>${esc(D.p1Topic)}</span></div></div>
+    <div class="pn-blk"><div class="pn-bi" style="--c:${D.P.cor}">📚</div><div><b>${esc(D.P.nome)} · 40 min</b><span>${esc(D.p1Topic)}</span>${aulaBtn(aulaTid(D.p1,D.p1TopicId),'📘 Ler a aula deste tópico')}</div></div>
     ${done?`<button class="btn ghost pn-go" data-pn="done">✓ Dia concluído · desfazer</button>`:`<button class="btn pn-go" data-pn="tm">▶ Iniciar sessão de 2h</button>`}
     <details class="pn-how"><summary>Como fazer a sessão?</summary><ol>
       <li><b>Leia a lei</b> do bloco (amarelo = decorar, vermelho = pegadinha).</li>
       <li><b>Faça as questões</b> do mesmo bloco.</li>
       <li><b>Revise os erros</b> voltando ao artigo.</li>
-      <li><b>Repita</b> e termine com a matéria da P1.</li></ol>
+      <li><b>Repita</b> e termine com a matéria da P1: <b>aula</b> do tópico (aba Aulas) e questões.</li></ol>
       <span class="muted">O cronômetro guia cada fase sozinho.</span></details>
     <div class="pn-links"><button class="lnk" data-pn="lei">📖 Abrir a lei de hoje</button>${nq?`<button class="lnk" data-pn="q">✓ ${nq} questões do bloco</button>`:''}${done?'':`<button class="lnk" data-pn="done">Marcar dia como feito</button>`}</div>`;
   }
@@ -4829,6 +6087,7 @@ function renderPainel(){
   <div class="pn-grid">
    <div class="pn-col">
     <div class="card pad pn-today"><h2 class="pn-h">Hoje <small>· ${WD[D.wd]} ${pd(t).getDate()}/${pd(t).getMonth()+1}</small></h2>${hoje}</div>
+    ${mentorCard(D)}
     <div class="card pad pn-chart-c"><h2 class="pn-h">Horas estudadas <small>· por semana</small></h2><div class="pn-chart">${chart}</div></div>
    </div>
    <div class="pn-col">
@@ -4854,8 +6113,9 @@ function go(v){if(v==='mais'){$('#maisDlg').showModal();return}
   if(!document.getElementById('v-'+v))v='painel';
   if(v==='painel')renderPainel();
   if(v==='raiox')renderRaiox();
+  if(v==='aulas')renderAulas();
   $$('#mainNav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(b.dataset.v==='mais'&&MAIS_V.includes(v))));$$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));LS.set('view2',v);window.scrollTo({top:0});const nb=$('#mainNav button.on');if(nb&&nb.parentElement.scrollWidth>nb.parentElement.clientWidth)nb.parentElement.scrollTo({left:nb.offsetLeft-nb.parentElement.clientWidth/2+nb.offsetWidth/2,behavior:'smooth'})}
-$('#mainNav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)});
+$('#mainNav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='aulas')AU_CUR=null;go(b.dataset.v)});
 
 applyTheme(); renderPlano(); renderCalendar(); renderLei(); renderSim(); updateProgress(); initQ(); go(LS.get('view2','painel'));
 </script>
