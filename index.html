@@ -9,9 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f6f2; --surface:#ffffff; --surface-2:#f0f0ea; --line:#e3e3da; --line-2:#d3d3c8;
-  --text:#1c1e1b; --muted:#666b63; --faint:#9a9e95;
-  --accent:#2c6a4e; --accent-ink:#ffffff; --accent-soft:#e2eee7;
+  --bg:#f8f4ec; --surface:#fffdf8; --surface-2:#f3ece0; --line:#ebe2d3; --line-2:#dccfba;
+  --text:#2b1d14; --muted:#75685b; --faint:#a89b8b;
+  --accent:#7b4a22; --accent-ink:#ffffff; --accent-soft:#f5e8d4; --gold:#c8913e; --side:#3a2418;
   --prazo:#fff1d6; --prazo-ink:#8a5300; --pct:#e3ecff; --pct-ink:#1e4fb3; --exc:#fde4e4; --exc-ink:#a4262c;
   --shadow:0 1px 2px rgba(20,20,10,.04),0 4px 16px rgba(20,20,10,.05);
   --radius:14px; --lei-fs:17px;
@@ -21,7 +21,7 @@
 [data-theme="dark"]{
   --bg:#141613; --surface:#1c1f1b; --surface-2:#242823; --line:#2f332e; --line-2:#3d423b;
   --text:#e9ebe6; --muted:#a3a89f; --faint:#757a71;
-  --accent:#6cc39a; --accent-ink:#0d1a13; --accent-soft:#213a2e;
+  --accent:#e0ab62; --accent-ink:#1f140b; --accent-soft:#3a2c1b; --gold:#e0ab62; --side:#1f150f;
   --prazo:#3b2f15; --prazo-ink:#f3c56b; --pct:#1d2a45; --pct-ink:#9dbcff; --exc:#3d1e20; --exc-ink:#ff9a9f;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
 }
@@ -429,10 +429,105 @@ kbd{font-family:ui-monospace,monospace;font-size:11px;border:1px solid var(--lin
 .pw-road ul{margin:4px 0 0;padding-left:18px}.pw-road li li.ok{color:var(--muted);text-decoration:line-through}.pw-road li li.cur{font-weight:700}
 .pw-how{font-size:14px;line-height:1.55;padding-left:18px;margin:0 0 10px}
 .pw-sec{font-size:17px;margin:22px 0 4px}
+
+/* ===== visual clean: menu lateral / barra inferior + painel ===== */
+.gprog{display:none}
+nav.main .ni{font-size:18px;width:22px;text-align:center;line-height:1}
+.side-brand{display:none}
+h1.vt{font-size:30px;font-weight:700;letter-spacing:-.03em}
+.card{box-shadow:0 1px 2px rgba(60,35,10,.04),0 6px 22px rgba(60,35,10,.05)}
+@media (min-width:921px){
+  body{padding-left:236px}
+  aside.side{position:fixed;left:0;top:0;bottom:0;width:236px;background:var(--side);color:#f3e6d6;padding:28px 14px;display:flex;flex-direction:column;z-index:30}
+  .side-brand{display:block;padding:0 12px 22px;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .side-brand b{display:block;font-size:21px;letter-spacing:.04em}
+  .side-brand span{font-size:12px;color:#c9b39b}
+  nav.main{flex-direction:column;gap:4px;padding:0;overflow:visible}
+  nav.main button{display:flex;align-items:center;gap:12px;text-align:left;color:#e7d5c1;padding:11px 14px;border-radius:12px;font-size:15px}
+  nav.main button:hover{background:rgba(255,255,255,.06);color:#fff}
+  nav.main button.on{background:#7b4a22;color:#fff}
+  header.top .brand{visibility:hidden}
+  header.top{border-bottom:0;background:transparent;backdrop-filter:none;position:static}
+  .top-row{justify-content:flex-end}
+}
+@media (max-width:920px){
+  nav.main{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:var(--surface);border-top:1px solid var(--line);padding:6px 2px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(60,35,10,.06)}
+  nav.main button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;padding:6px 2px;border-radius:10px;color:var(--muted)}
+  nav.main button .ni{font-size:20px;width:auto}
+  nav.main button.on{background:transparent;color:var(--accent);font-weight:700}
+  nav.main button:hover{background:transparent}
+  main{padding-bottom:120px}
+  .toast{bottom:86px}
+  .qbtns{bottom:74px}
+  h1.vt{font-size:25px}
+  .top-row{flex-wrap:nowrap;padding:10px 0}
+  #themeBtn span{display:none}
+}
+.qbadge:empty{display:none}
+/* Mais */
+.mais-list{display:grid;gap:6px;padding:10px}
+.mais-list button{display:flex;gap:14px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:14px 16px}
+.mais-list button:hover{border-color:var(--line-2);background:var(--surface-2)}
+.mais-list button b{display:block;font-size:15px}.mais-list button small{color:var(--muted);font-size:12.5px}
+.mais-list .mi{font-size:22px;width:28px;text-align:center}
+#maisDlg{width:min(440px,94vw)}
+/* abas extras de Questões */
+#qTabs .qx{display:none}#qTabs.more .qx,#qTabs .qx.on{display:inline-flex}
+/* Painel */
+.pn-sub{margin:0 0 22px;color:var(--muted);font-size:17px}
+.pn-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.pn-kpi{display:flex;gap:14px;align-items:center;padding:18px}
+.pn-ic{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:20px;flex:none}
+.pn-kpi span{display:block;font-size:13px;color:var(--muted)}
+.pn-kpi b{display:block;font-size:24px;letter-spacing:-.02em;line-height:1.15}
+.pn-kpi small{color:var(--faint);font-size:12px}
+.pn-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}
+.pn-col{display:grid;gap:16px}
+.pn-h{font-size:18px;margin:0 0 14px;letter-spacing:-.01em}
+.pn-h small{font-weight:400;color:var(--muted);font-size:13px}
+.pn-today .pn-blk{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.pn-today .pn-blk:first-of-type{border-top:0}
+.pn-bi{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--c) 14%,transparent);flex:none}
+.pn-blk b{display:block}.pn-blk span{font-size:13px;color:var(--muted)}
+.pn-go{width:100%;justify-content:center;display:flex;gap:10px;align-items:center;font-size:17px;padding:15px;border-radius:14px;margin-top:10px}
+.pn-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.pn-chart{display:flex;align-items:flex-end;gap:14px;height:170px;padding-top:22px}
+.pn-bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-size:12px;color:var(--muted)}
+.pn-bar i{display:block;width:100%;max-width:58px;border-radius:8px 8px 3px 3px;background:color-mix(in srgb,var(--gold) 55%,var(--surface));min-height:3px}
+.pn-bar.cur i{background:var(--accent)}
+.pn-bar em{font-style:normal;font-weight:600;color:var(--text)}
+.pn-subj{display:grid;grid-template-columns:120px 1fr 46px;gap:10px;align-items:center;padding:7px 0;font-size:14px}
+.pn-subj .bar{height:9px}
+.pn-subj .bar>i{background:var(--c)}
+.pn-subj em{font-style:normal;text-align:right;font-weight:600}
+.pn-subj.none em{color:var(--faint);font-weight:400}
+.pn-seq{list-style:none;margin:0;padding:0;position:relative}
+.pn-seq li{display:flex;gap:14px;align-items:flex-start;padding:8px 10px;border-radius:12px;position:relative}
+.pn-seq li:not(:last-child)::after{content:'';position:absolute;left:21px;top:34px;bottom:-8px;width:2px;background:var(--line)}
+.pn-dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line-2);background:var(--surface);flex:none;display:grid;place-items:center;font-size:12px;color:#fff;z-index:1}
+.pn-seq li.ok .pn-dot{background:var(--accent);border-color:var(--accent)}
+.pn-seq li.cur{background:var(--accent-soft)}
+.pn-seq li.cur .pn-dot{border-color:var(--gold);border-width:3px}
+.pn-seq b{display:block;font-size:14px}.pn-seq span{font-size:12.5px;color:var(--muted)}
+@media (max-width:1100px){.pn-kpis{grid-template-columns:repeat(2,1fr)}.pn-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.pn-kpis{gap:10px}.pn-kpi{padding:12px 14px}.pn-ic,.pn-kpi small{display:none}.pn-kpi span{font-size:12px}.pn-kpi b{font-size:22px}.pn-sub{font-size:15px;margin-bottom:16px}.pn-subj{grid-template-columns:96px 1fr 42px}
+  #pnBox{display:flex;flex-direction:column;gap:14px}#pnBox .pn-sub{margin:-12px 0 0}#pnBox .pn-grid,#pnBox .pn-col{display:contents}
+  #pnBox .pn-kpis{order:3;margin:0}#pnBox .pn-today{order:2}#pnBox .pn-seq-c{order:4}#pnBox .pn-chart-c{order:5}#pnBox .pn-subj-c{order:6}
+  header.top .brand span{display:none}}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2c6a4e"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#3a2418"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
+<aside class="side">
+  <div class="side-brand"><b>CADERNO INSS</b><span>Técnico do Seguro Social</span></div>
+  <nav class="main" id="mainNav">
+    <button data-v="painel" class="on"><span class="ni">⌂</span><span>Painel</span></button>
+    <button data-v="plano"><span class="ni">☰</span><span>Plano</span></button>
+    <button data-v="questoes"><span class="ni">✓</span><span>Questões <span class="qbadge" id="navQBadge"></span></span></button>
+    <button data-v="lei"><span class="ni">📖</span><span>Lei seca</span></button>
+    <button data-v="mais"><span class="ni">⋯</span><span>Mais</span></button>
+  </nav>
+</aside>
 <header class="top">
   <div class="wrap">
     <div class="top-row">
@@ -444,32 +539,27 @@ kbd{font-family:ui-monospace,monospace;font-size:11px;border:1px solid var(--lin
       <button class="icon-btn tmbtn" id="tmBtn" title="Cronômetro da sessão de estudo">⏱ <span id="tmMini">Sessão</span></button>
       <button class="icon-btn" id="themeBtn" title="Alternar tema">◐ <span>Tema</span></button>
     </div>
-    <nav class="main" id="mainNav">
-      <button data-v="plano" class="on">Plano de estudos</button>
-      <button data-v="calendario">Calendário</button>
-      <button data-v="lei">Lei seca</button>
-      <button data-v="questoes">Quest&otilde;es <span class="qbadge" id="navQBadge"></span></button>
-      <button data-v="simulado">Simulado</button>
-      <button data-v="metodo">Como estudar</button>
-    </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <!-- PAINEL -->
+  <section class="view on" id="v-painel"><div id="pnBox"></div></section>
+
   <!-- PLANO -->
-  <section class="view on" id="v-plano">
+  <section class="view" id="v-plano">
     <h1 class="vt">Plano de estudos</h1>
     <div id="pwBox"></div>
     <h2 class="pw-sec">Checklist do edital</h2>
-    <p class="vs">Cada aba é uma disciplina do edital. Marque os tópicos conforme estuda: o progresso é salvo neste navegador e alimenta a barra geral e o calendário. Os tópicos seguem o conteúdo programático do Edital nº 1 – INSS, de 12/9/2022 (com a retificação do Edital nº 2), com a numeração do edital.</p>
-    <div class="edital-note"><b>Regras da prova (Edital 2022, cargo Técnico do Seguro Social)</b>
+    <p class="vs">Marque os tópicos do edital conforme estuda.</p>
+    <details class="pw-more edital-note"><summary><b>Regras da prova (Edital 2022)</b></summary>
      <ul>
       <li><b>Formato Cebraspe Certo/Errado:</b> cada item errado anula um certo (+1 / −1; em branco vale 0).</li>
       <li><b>P1 Conhecimentos Básicos:</b> 50 itens, mínimo de 10 pontos. <b>P2 Conhecimentos Específicos:</b> 70 itens, mínimo de 21 pontos. Total mínimo: 36 pontos.</li>
       <li><b>Peso real:</b> Seguridade Social sozinha vale 70 dos 120 itens (≈ 58%). Por isso ela tem peso maior no calendário.</li>
       <li><b>Corte temporal:</b> cobra-se a legislação vigente na publicação do edital (12/9/2022). Jurisprudência vale até 30 dias antes da prova. Alterações posteriores aparecem na Lei Seca como <i>pós-edital</i>.</li>
       <li><b>Fora do edital 2022:</b> LAI (Lei 12.527 e Decreto 7.724), Lei 14.133 e CF arts. 1º a 4º. Ficam na Lei Seca apenas como apoio.</li>
-     </ul></div>
+     </ul></details>
     <div class="subj-tabs" id="subjTabs"></div>
     <div class="card" id="subjPanel"></div>
   </section>
@@ -503,7 +593,7 @@ kbd{font-family:ui-monospace,monospace;font-size:11px;border:1px solid var(--lin
   <!-- LEI SECA -->
   <section class="view" id="v-lei">
     <h1 class="vt">Lei seca para estudo</h1>
-    <p class="vs">Legislação do edital INSS 2022, com estrutura hierárquica, importância por histórico de provas e destaques automáticos para prazos, porcentagens e exceções, pontos que o Cebraspe costuma explorar em itens de Certo/Errado.</p>
+    <p class="vs">A legislação do edital 2022, com os artigos mais cobrados em destaque.</p>
     <div class="note disclaimer"><b>Sobre o texto e os níveis de importância.</b> Os artigos com texto exibido trazem a redação literal vigente conhecida até esta versão; os demais aparecem como <i>pendentes</i>. Para carregar qualquer norma na íntegra, sem cortes, use <b>Importar texto integral</b> e cole o texto compilado do Planalto: o app separa Títulos, Capítulos, Seções, Artigos, §§, incisos e alíneas. Sempre confira a redação no Planalto antes da prova. A importância (1 a 5) combina a contagem real da prova INSS 2022 (selo verde <b>Caiu em 2022</b>, com o número dos itens) com uma estimativa de recorrência temática em provas Cebraspe; sem o selo, é estimativa de estudo.</div>
     <div class="lei-grid" id="leiRoot">
       <aside class="card lei-side">
@@ -532,21 +622,22 @@ kbd{font-family:ui-monospace,monospace;font-size:11px;border:1px solid var(--lin
   <!-- QUESTÕES -->
   <section class="view" id="v-questoes">
     <h1 class="vt">Questões</h1>
-    <p class="vs">Itens Certo/Errado no estilo Cebraspe, com comentário e fundamento, em todas as matérias. Além dos itens escritos, cada fato verificado da lei vira várias questões (valor certo × pegadinhas reais da banca). As que você ainda não viu vêm primeiro e nada se repete até o filtro esgotar. Raciocínio Lógico é infinito. Tudo funciona offline. Atalhos: <kbd>C</kbd> certo, <kbd>E</kbd> errado, <kbd>B</kbd> pular, <kbd>→</kbd> próxima, <kbd>F</kbd> favoritar, <kbd>G</kbd> marcar chute. Na Lei Seca, o botão verde <b>▶ questões</b> em cada artigo abre as questões daquele dispositivo.</p>
+    <p class="vs">Certo ou Errado no estilo Cebraspe. As que você ainda não viu vêm primeiro.</p>
 
     <div class="qtabs" id="qTabs">
       <button data-qt="resolver" class="on">Resolver</button>
       <button data-qt="simulado">Simulado</button>
       <button data-qt="revisao">Revisão <span class="qbadge" id="qDueBadge"></span></button>
       <button data-qt="desempenho">Desempenho</button>
-      <button data-qt="cadernos">Cadernos</button>
-      <button data-qt="prova22">Prova 2022</button>
-      <button data-qt="dados">Backup</button>
+      <button data-qt="cadernos" class="qx">Cadernos</button>
+      <button data-qt="prova22" class="qx">Prova 2022</button>
+      <button data-qt="dados" class="qx">Backup</button>
+      <button id="qMoreBtn" type="button">⋯ Mais</button>
     </div>
 
     <!-- RESOLVER -->
     <div class="qpane on" id="qp-resolver">
-      <details class="card qfilters" id="qFilt" open>
+      <details class="card qfilters" id="qFilt">
         <summary><b>Filtros</b> <span id="qFiltSum" class="muted"></span></summary>
         <div class="qf-body">
           <div class="qf-block"><span class="qf-lbl">Matérias</span><div class="chips" id="qfS"></div></div>
@@ -777,6 +868,14 @@ kbd{font-family:ui-monospace,monospace;font-size:11px;border:1px solid var(--lin
   <div class="df"><button class="icon-btn" id="impClear">Remover importação desta norma</button><button class="icon-btn" id="impCancel">Cancelar</button><button class="btn" id="impOk">Importar</button></div>
 </dialog>
 <div class="toast" id="toast"></div>
+<dialog id="maisDlg"><div class="dh"><h3>Mais</h3></div><div class="mais-list">
+  <button data-mv="calendario"><span class="mi">📅</span><span><b>Calendário</b><small>Distribuição das matérias por dia</small></span></button>
+  <button data-mv="simulado"><span class="mi">📝</span><span><b>Simulado comentado</b><small>Múltipla escolha com gabarito comentado</small></span></button>
+  <button data-mv="metodo"><span class="mi">💡</span><span><b>Como estudar</b><small>Método, revisões e dicas</small></span></button>
+  <button data-mv="prova22"><span class="mi">🗂</span><span><b>Prova 2022</b><small>Gabarito oficial e correção</small></span></button>
+  <button data-mv="dados"><span class="mi">💾</span><span><b>Backup</b><small>Levar o progresso entre PC e celular</small></span></button>
+  <button data-mv="tema"><span class="mi">◐</span><span><b>Tema claro / escuro</b><small>Trocar as cores</small></span></button>
+</div><div class="db" style="padding-top:0"><button class="btn ghost" style="width:100%" onclick="this.closest('dialog').close()">Fechar</button></div></dialog>
 <dialog id="tmDlg" class="tmdlg"><div id="tmBody"></div></dialog>
 
 <script>
@@ -4197,6 +4296,7 @@ function renderPW(){
     <li><b>Plantão:</b> se não der para fazer 2h seguidas, faça em pedaços no celular. O cronômetro pausa e continua de onde parou.</li>
     <li><b>Cada bloco tem 2 dias:</b> no 1º, leia a lei e faça as questões; no 2º, termine a leitura e faça mais questões, inclusive as que errou.</li></ul></details>
   </div>`;
+  try{if($('#v-painel.on'))renderPainel()}catch(e){}
 }
 $('#pwBox').addEventListener('click',e=>{
   const b=e.target.closest('[data-pw]');if(!b)return;const a=b.dataset.pw, D=pwDay(iso(today));
@@ -4294,10 +4394,91 @@ $('#tmDlg').addEventListener('click',e=>{
 });
 if(TM&&!TM.done){if(TM.run)tmRun();else tmRender()}else tmRender();
 
-function go(v){$$('#mainNav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));LS.set('view',v);window.scrollTo({top:0});const nb=$('#mainNav button.on');if(nb&&nb.parentElement.scrollWidth>nb.parentElement.clientWidth)nb.parentElement.scrollTo({left:nb.offsetLeft-nb.parentElement.clientWidth/2+nb.offsetWidth/2,behavior:'smooth'})}
+
+/* ---------- Painel ---------- */
+const MAIS_V=['calendario','simulado','metodo'];
+function pwWeekDays(){
+  const t=iso(today), mon=mondayOf(today), all=[...Array(7)].map((_,i)=>iso(addDays(mon,i)));
+  return all.map(ds=>{
+    if(ds<=t||pd(ds).getDay()===0)return pwDay(ds);
+    const extra=all.filter(x=>x>=t&&x<ds&&pd(x).getDay()!==0&&!PW.done[x]).length;
+    const sim=pwDay(ds), n=sim.n+extra, bi=Math.floor(n/2)%PW_BLOCKS.length;
+    return Object.assign(sim,{n,bi,part:n%2,B:PW_BLOCKS[bi],cycle:Math.floor(n/(PW_BLOCKS.length*2))});
+  });
+}
+function renderPainel(){
+  const box=$('#pnBox'); if(!box)return;
+  const t=iso(today), D=pwDay(t), L=LS.get('tmlog',{});
+  const mon=mondayOf(today), weekMs=[...Array(7)].reduce((a,_,i)=>a+(L[iso(addDays(mon,i))]||0),0);
+  const fh=ms=>{const m=Math.round(ms/60000);return m<60?m+' min':(Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):''))};
+  let n=0,ok=0; const per={}; Object.keys(QSUBJ).forEach(k=>per[k]={n:0,ok:0});
+  Object.entries(Q.a).forEach(([id,a])=>{n+=a.n||0;ok+=a.ok||0;const x=qById(id),k=x?x.s:(id.startsWith('g')?'rl':null);if(k&&per[k]){per[k].n+=a.n||0;per[k].ok+=a.ok||0}});
+  const pct=n?Math.round(ok/n*100):null;
+  const curBi=D.sunday?Math.floor(pwIdxBefore(t)/2)%PW_BLOCKS.length:D.bi;
+  const greet=(h=>h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')(new Date().getHours());
+  const done=!!PW.done[t];
+  // Hoje
+  let hoje;
+  if(D.sunday){
+    hoje=`<div class="pn-blk"><div class="pn-bi" style="--c:var(--gold)">📝</div><div><b>${esc(D.titulo)}</b><span>${esc(D.desc)}</span></div></div>
+    <button class="btn pn-go" data-pn="tm-dom">▶ Iniciar sessão de domingo</button>`;
+  }else{
+    const nq=pwQuestions(D.B).length;
+    hoje=`<div class="pn-blk"><div class="pn-bi" style="--c:var(--c-prev)">⚖️</div><div><b>Seguridade · 80 min${D.part?' (continuação)':''}</b><span>${esc(D.B[0])}</span></div></div>
+    <div class="pn-blk"><div class="pn-bi" style="--c:${D.P.cor}">📚</div><div><b>${esc(D.P.nome)} · 40 min</b><span>${esc(D.p1Topic)}</span></div></div>
+    ${done?`<button class="btn ghost pn-go" data-pn="done">✓ Dia concluído · desfazer</button>`:`<button class="btn pn-go" data-pn="tm">▶ Iniciar sessão de 2h</button>`}
+    <div class="pn-links"><button class="lnk" data-pn="lei">📖 Abrir a lei de hoje</button>${nq?`<button class="lnk" data-pn="q">✓ ${nq} questões do bloco</button>`:''}${done?'':`<button class="lnk" data-pn="done">Marcar dia como feito</button>`}</div>`;
+  }
+  // gráfico: 6 semanas
+  const weeks=[...Array(6)].map((_,w)=>{const m=addDays(mon,-7*(5-w));return{lbl:w===5?'Esta':`${m.getDate()}/${m.getMonth()+1}`,ms:[...Array(7)].reduce((a,_,i)=>a+(L[iso(addDays(m,i))]||0),0),cur:w===5}});
+  const mx=Math.max(14*3600000,...weeks.map(w=>w.ms));
+  const chart=weeks.map(w=>`<div class="pn-bar ${w.cur?'cur':''}"><em>${w.ms?(w.ms/3600000).toFixed(1).replace('.',',')+'h':''}</em><i style="height:${Math.max(2,w.ms/mx*100)}%"></i><span>${w.lbl}</span></div>`).join('');
+  // matérias
+  const subj=Object.keys(QSUBJ).map(k=>{const P=subjById(k),v=per[k],p=v.n?Math.round(v.ok/v.n*100):0;
+    return `<div class="pn-subj ${v.n?'':'none'}" style="--c:${P?P.cor:'var(--accent)'}"><span>${esc(QSHORT[k])}</span><div class="bar"><i style="width:${p}%"></i></div><em>${v.n?p+'%':'—'}</em></div>`}).join('');
+  // semana
+  const seq=pwWeekDays().map(x=>{const d=pd(x.ds), lbl=`${WD[x.wd]} ${d.getDate()}/${d.getMonth()+1}`, ok=!!PW.done[x.ds], cur=x.ds===t;
+    const what=x.sunday?'Simulado + revisão':`Seguridade · ${QSHORT[x.p1]}`;
+    return `<li class="${ok?'ok':''} ${cur?'cur':''}"><span class="pn-dot">${ok?'✓':''}</span><div><b>${lbl}${cur?' · hoje':''}</b><span>${esc(what)}</span></div></li>`}).join('');
+  box.innerHTML=`<h1 class="vt">${greet}! Bora estudar?</h1>
+  <p class="pn-sub">Semana ${D.wk} do plano · 2h por dia</p>
+  <div class="pn-kpis">
+   <div class="card pn-kpi"><div class="pn-ic">⏱</div><div><span>Horas nesta semana</span><b>${fh(weekMs)}</b><small>meta 14h</small></div></div>
+   <div class="card pn-kpi"><div class="pn-ic">✓</div><div><span>Questões resolvidas</span><b>${n.toLocaleString('pt-BR')}</b><small>${QB.length.toLocaleString('pt-BR')} no banco</small></div></div>
+   <div class="card pn-kpi"><div class="pn-ic">📊</div><div><span>Taxa de acertos</span><b>${pct===null?'—':pct+'%'}</b><small>${pct===null?'resolva questões':'em todas as matérias'}</small></div></div>
+   <div class="card pn-kpi"><div class="pn-ic">🎯</div><div><span>Seguridade</span><b>Bloco ${curBi+1}<small style="font-size:14px"> de ${PW_BLOCKS.length}</small></b><small>${Object.keys(PW.done).length} dia(s) concluído(s)</small></div></div>
+  </div>
+  <div class="pn-grid">
+   <div class="pn-col">
+    <div class="card pad pn-today"><h2 class="pn-h">Hoje <small>· ${WD[D.wd]} ${pd(t).getDate()}/${pd(t).getMonth()+1}</small></h2>${hoje}</div>
+    <div class="card pad pn-chart-c"><h2 class="pn-h">Horas estudadas <small>· por semana</small></h2><div class="pn-chart">${chart}</div></div>
+   </div>
+   <div class="pn-col">
+    <div class="card pad pn-seq-c"><h2 class="pn-h">Esta semana</h2><ul class="pn-seq">${seq}</ul></div>
+    <div class="card pad pn-subj-c"><h2 class="pn-h">Acertos por matéria</h2>${subj}</div>
+   </div>
+  </div>`;
+}
+$('#pnBox').addEventListener('click',e=>{
+  const b=e.target.closest('[data-pn]');if(!b)return;const a=b.dataset.pn,t=iso(today),D=pwDay(t);
+  if(a==='tm')tmStart('completo'); else if(a==='tm-dom')tmStart(D.titulo.includes('70')?'longo':'domingo');
+  else if(a==='lei')pwOpenLaw(D.B); else if(a==='q')pwOpenQ(D.B);
+  else if(a==='done'){if(PW.done[t])delete PW.done[t];else PW.done[t]=1;savePW();renderPW();renderPainel()}
+});
+$('#maisDlg').addEventListener('click',e=>{
+  const b=e.target.closest('[data-mv]');if(!b)return;const v=b.dataset.mv;$('#maisDlg').close();
+  if(v==='tema'){$('#themeBtn').click();return}
+  if(v==='prova22'||v==='dados'){go('questoes');qTab(v);return}
+  go(v);
+});
+$('#qMoreBtn').addEventListener('click',()=>$('#qTabs').classList.toggle('more'));
+function go(v){if(v==='mais'){$('#maisDlg').showModal();return}
+  if(!document.getElementById('v-'+v))v='painel';
+  if(v==='painel')renderPainel();
+  $$('#mainNav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(b.dataset.v==='mais'&&MAIS_V.includes(v))));$$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));LS.set('view2',v);window.scrollTo({top:0});const nb=$('#mainNav button.on');if(nb&&nb.parentElement.scrollWidth>nb.parentElement.clientWidth)nb.parentElement.scrollTo({left:nb.offsetLeft-nb.parentElement.clientWidth/2+nb.offsetWidth/2,behavior:'smooth'})}
 $('#mainNav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)});
 
-applyTheme(); renderPlano(); renderCalendar(); renderLei(); renderSim(); updateProgress(); initQ(); go(LS.get('view','plano'));
+applyTheme(); renderPlano(); renderCalendar(); renderLei(); renderSim(); updateProgress(); initQ(); go(LS.get('view2','painel'));
 </script>
 </body>
 </html>
